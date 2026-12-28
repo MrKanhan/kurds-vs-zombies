@@ -7,6 +7,6 @@ if(!okJ(env.JAVA_HOME)){const dirs=['C:/Program Files/Java','C:/Program Files/Ec
 env.ANDROID_HOME??=win?path.join(home,'Android','Sdk'):path.join(os.homedir(),'Android','Sdk');if(!fs.existsSync(env.ANDROID_HOME))throw Error('Install Android Studio first: https://developer.android.com/studio');
 env.KVZ_BUILD??=path.join(home,'kvz-online','android');
 const run=(c,a,o={})=>execFileSync(c,a,{cwd:R,env,stdio:'inherit',...o});
-run(process.execPath,['build.mjs']);run(process.execPath,[path.join('node_modules','@capacitor','cli','bin','capacitor'),'copy','android']);
+run(process.execPath,['build.mjs']);run(process.execPath,[path.join('node_modules','@capacitor','cli','bin','capacitor'),'sync','android']);
 const g=path.join(R,'android'),task=process.argv[2]||'assembleDebug';win?run('cmd',['/c','.\\gradlew.bat',task,'--console=plain','-q'],{cwd:g}):run('sh',['gradlew',task,'--console=plain','-q'],{cwd:g});
 if(task=='assembleDebug'){fs.mkdirSync(path.join(R,'dist'),{recursive:true});const to=path.join(R,'dist','kurds-vs-zombies.apk');fs.copyFileSync(path.join(env.KVZ_BUILD,'app','outputs','apk','debug','app-debug.apk'),to);console.log(`\n  ${to}  ${(fs.statSync(to).size/1e6).toFixed(1)} MB`)}
