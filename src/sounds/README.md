@@ -1,0 +1,1 @@
+All sounds are CC0 1.0 (free for commercial games, no credit needed). They come from the npm package game-sound-effects 0.2.6, which collects recordings by Kenney, OpenGameArt authors and Freesound authors. `build.py` puts them inside index.html, so the demo also works offline.

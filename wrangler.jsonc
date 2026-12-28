@@ -1,0 +1,11 @@
+{
+  "name": "kurds-vs-zombies",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./www", "binding": "ASSETS", "run_worker_first": ["/ws"] },
+  "durable_objects": { "bindings": [{ "name": "WORLD", "class_name": "World" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["World"] }],
+  // 1 = the real clock: 12 minutes of day, 12 minutes of night
+  "vars": { "SCALE": "1" },
+  "observability": { "enabled": true }
+}

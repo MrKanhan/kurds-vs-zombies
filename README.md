@@ -1,0 +1,93 @@
+# Kurds vs Zombies
+
+A multiplayer base-building survival game set in Kurdistan. By day you build, trade and join clans. When night falls, it falls for every player at once, and the dead come down from the hills.
+
+It is a 3D game that runs in the browser, in English and Central Kurdish (Sorani, right to left).
+
+![A player's base by day](docs/home.jpg)
+
+| | |
+|---|---|
+| ![Night attack](docs/night.jpg) | ![Raiding another player's base](docs/raid.jpg) |
+| ![Two clan members in one rally](docs/rally.jpg) | ![Player market](docs/market.jpg) |
+| ![The shared map](docs/map.jpg) | ![The game in Kurdish](docs/kurdish.jpg) |
+
+## What you can do
+
+- **Build a base** with walls, towers and workshops, and give your people jobs.
+- **Survive the night.** A full day lasts 24 minutes: 12 of light, 12 of dark. There are 19 zombie types and 3 bosses.
+- **Share one map** of Duhok, Erbil and Sulaymaniyah with every other player.
+- **Raid** zombie hordes and other players' real bases. A base that was raided gets an 8-hour shield.
+- **Trade** on a market where players sell to each other.
+- **Join a clan** with text chat, voice rooms and rallies, where 2 to 5 players fight the same battle together.
+- **Free the quest roads**, 30 real towns on the way to the three cities.
+- **Take the castle.** After 30 days, the strongest player in each city governs it.
+
+## Status
+
+The game is in development and runs on your own computer. There is no public server yet.
+
+| Part | State |
+|---|---|
+| Web version and game server | Working, tested locally with two players |
+| Android app (APK) | In progress |
+| iPhone app (IPA) | Planned. Building it needs a Mac or a macOS build service |
+| Public server | Planned, on Cloudflare |
+
+Known limits:
+
+- Battles run on the player's device. The server decides what can be attacked and caps rewards and losses, but this is not complete cheat protection.
+- Voice goes directly between players and has no relay server, so it can fail on some mobile networks.
+- There is no way to report or block players yet.
+- The Kurdish text still needs a review by a native speaker.
+
+## Play it on your computer
+
+You need [Node.js](https://nodejs.org) 22.13 or newer.
+
+```
+git clone https://github.com/MrKanhan/kurds-vs-zombies.git
+cd kurds-vs-zombies
+npm install
+npm start
+```
+
+Then open http://localhost:8787. On Windows you can double-click `PLAY.bat` instead of using the commands.
+
+To play with others on the same Wi-Fi, open the second address that the window prints. Browsers only allow the microphone on `localhost` or HTTPS, so voice does not work through that address.
+
+To see a night quickly, make the days 20 times faster: `SCALE=20 npm start` (in PowerShell: `$env:SCALE=20; npm start`).
+
+## How it works
+
+- **Client:** JavaScript and three.js, built into one HTML page.
+- **Server:** a Cloudflare Worker with one SQLite-backed Durable Object that holds the world. `npm start` runs the same code locally.
+- **Shared rules:** the build copies the game rules from `src/` into the server. A tap runs at once on the player's device and again on the server, and the server's result wins.
+
+| Path | Contents |
+|---|---|
+| `src/` | The game: rules, 3D scenes, screens, languages, textures, sounds |
+| `src/net.js` | The online part of the client |
+| `server/world.js` | Accounts, map, market, clans, raids, rallies, seasons |
+| `server/worker.js` | The Cloudflare entry point |
+| `build.mjs` | Writes `www/index.html` and `server/rules.gen.js` |
+| `tools/test.mjs` | Server tests with simulated players |
+| `GAME_SPEC.md` | The original design document. Its Unity plan was replaced by this web version |
+| `game-data.json` | Numbers for buildings, units, items and prices |
+
+Run the tests with `npm test`. Every new English text needs a line `English|Kurdish` in `src/ku.txt`.
+
+## Credits and licences
+
+- three.js: MIT.
+- Fonts Lalezar, Rubik and Vazirmatn: SIL Open Font License 1.1.
+- Sounds: CC0.
+- Town positions: GeoNames, CC BY 4.0. Province outlines: Natural Earth.
+- Map heights: Mapzen, and [the sources listed by Tilezen](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+- Map colour: contains modified Copernicus Sentinel data 2022 to 2024.
+- Character bodies: made from the MakeHuman base mesh, CC0.
+- Hero, zombie, weapon, item, castle and story pictures: AI-generated with Qwen-Image (Apache-2.0). Models, seeds and prompts are in [art/CREDITS.md](art/CREDITS.md).
+
+Details are in [src/LICENSES.md](src/LICENSES.md).
+
+No licence has been chosen for the game's own code and design, so all rights are reserved for now. The parts listed above keep their own licences.

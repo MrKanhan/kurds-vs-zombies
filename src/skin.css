@@ -1,0 +1,57 @@
+/* ===== skin 4: carved wood, brass and parchment. Loaded last, so it wins over the rules above. =====
+   --woodh, --plaster and --cloth are small textures that gfx.js (uiSkin) makes from the 3D surface set at start. */
+:root{--o:#0b1a20;
+--brass:linear-gradient(180deg,#fff7c9,#f9d262 20%,#c58a1d 50%,#f0bb45 68%,#7a480b);
+--brassr:conic-gradient(from 200deg,#7a480b,#f9d262 12%,#fff7c9 22%,#f0bb45 34%,#8a5510 50%,#f9d262 64%,#fff3b0 72%,#c58a1d 86%,#7a480b);
+--ol:.07em 0 0 var(--o),-.07em 0 0 var(--o),0 .07em 0 var(--o),0 -.07em 0 var(--o),.05em .05em 0 var(--o),-.05em .05em 0 var(--o),.05em -.05em 0 var(--o),-.05em -.05em 0 var(--o),0 .15em 0 var(--o);
+--parch:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,0) 24%,rgba(150,96,30,.2)) padding-box,linear-gradient(rgba(253,236,198,.74),rgba(253,236,198,.74)) padding-box,var(--plaster,none) 0 0/260px padding-box,linear-gradient(#fdebc0,#fdebc0) padding-box}
+
+/* panels: woven teal field in a cast brass frame */
+.pn{border:3px solid transparent;background:radial-gradient(90% 70% at 50% 0,rgba(150,230,240,.3),transparent 70%) padding-box,var(--cloth,none) 0 0/170px padding-box,linear-gradient(#2c8aa8,#0d3442) padding-box,var(--brass) border-box;background-blend-mode:normal,multiply,normal,normal;box-shadow:0 0 0 1.5px var(--o),0 10px 20px rgba(0,0,0,.5),inset 0 0 0 1.5px rgba(0,0,0,.5),inset 0 3.5px 0 rgba(255,255,255,.24),inset 0 -10px 22px rgba(0,0,0,.3)}
+#hudtop.night{background:radial-gradient(90% 70% at 50% 0,rgba(170,170,255,.3),transparent 70%) padding-box,var(--cloth,none) 0 0/170px padding-box,linear-gradient(#5352b4,#17184e) padding-box,var(--brass) border-box;background-blend-mode:normal,multiply,normal,normal}
+#hudtop,#raidtop{border-top-width:0}
+#pane{inset:10px 22px;border-width:4px;box-shadow:0 0 0 2px var(--o),0 0 0 100vmax rgba(4,12,18,.72),inset 0 0 0 1.5px rgba(0,0,0,.55)}
+#sheet{inset-inline-end:13px;top:11px;bottom:11px;width:258px}
+.body{box-shadow:inset 0 10px 10px -8px rgba(0,0,0,.6)}
+
+/* the bar on top of a panel is a carved plank */
+#pane>header{background:linear-gradient(rgba(255,232,180,.32),rgba(255,255,255,0) 42%,rgba(0,0,0,.42)),var(--woodh,none) 0 0/320px 160px,#a8692f;background-blend-mode:normal,multiply,normal;box-shadow:inset 0 2px 0 rgba(255,226,170,.5),inset 0 -2px 0 rgba(0,0,0,.5)}
+#pane>header h2{--o:#3a1c08;color:#fff;text-shadow:var(--ol)}
+#pane>header nav button{color:#f8e3c0;background:rgba(40,16,2,.55);box-shadow:inset 0 2px 4px rgba(0,0,0,.65),0 1px 0 rgba(255,220,160,.3);text-shadow:0 1.5px 0 rgba(0,0,0,.6)}
+#pane>header nav .on{color:#3a2206;background:linear-gradient(#fff5c0,#f7cb55 45%,#e3a024);box-shadow:0 0 0 2px #3a1c08,inset 0 2px 0 rgba(255,255,255,.85),inset 0 -3px 0 #a8660e,0 3px 5px rgba(0,0,0,.45);text-shadow:0 1px 0 rgba(255,255,255,.55)}
+#pane>header .purse{background:rgba(40,16,2,.55);border-radius:10px;padding-block:3px;padding-inline:5px 11px;box-shadow:inset 0 2px 4px rgba(0,0,0,.65),0 1px 0 rgba(255,220,160,.3)}
+
+/* cards, rows and pop-ups are aged paper */
+.card,.li,.offer,#quest>div{background:var(--parch);background-blend-mode:normal,normal,multiply,normal}
+.card{box-shadow:0 0 0 2px var(--o),0 0 0 4.5px var(--f),0 0 0 6px var(--o),inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(120,76,20,.4),0 10px 14px rgba(0,0,0,.45)}
+.li{box-shadow:0 0 0 2px var(--o),inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(120,76,20,.35),0 4px 7px rgba(0,0,0,.35)}
+.box{border:4px solid transparent;background:var(--parch),var(--brass) border-box;background-blend-mode:normal,normal,multiply,normal,normal;box-shadow:0 0 0 2px var(--o),0 18px 40px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(90,50,10,.55),inset 0 3px 0 rgba(255,255,255,.7)}
+#modal.win .box{background:var(--brass) border-box}
+#modal.win .box:after{background:var(--parch);background-blend-mode:normal,normal,multiply,normal}
+
+/* buttons: enamel with a glass highlight and outlined lettering */
+.b{--o:#0b2a36;text-shadow:var(--ol);background:radial-gradient(130% 78% at 50% -12%,rgba(255,255,255,.62),rgba(255,255,255,.1) 60%,transparent 62%),linear-gradient(rgba(255,255,255,.1),transparent 50%,rgba(0,0,0,.2)) var(--c);box-shadow:0 0 0 2px var(--o),0 0 0 3.5px rgba(255,236,170,.7),inset 0 2px 0 rgba(255,255,255,.8),inset 0 -5px 0 var(--e),0 6px 9px rgba(0,0,0,.42)}
+.b.green{--o:#0f3a0b}.b.red{--o:#560b07}.b.dim{--o:#27333a}
+.b.sun{--o:#5a3408;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.b:active{box-shadow:0 0 0 2px var(--o),inset 0 2px 0 rgba(255,255,255,.3),inset 0 -2px 0 var(--e)}
+header .x,#sheet .x{background:radial-gradient(120% 70% at 50% -10%,rgba(255,255,255,.55),transparent 60%),linear-gradient(#f4604d,#c0261c);box-shadow:0 0 0 2px #4a0a06,0 0 0 3.5px rgba(255,236,170,.7),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -4px 0 #7d120e,0 4px 6px rgba(0,0,0,.4)}
+.step button{background:radial-gradient(120% 70% at 50% -10%,rgba(255,255,255,.5),transparent 60%),linear-gradient(#41a3ba,#17596b);box-shadow:0 0 0 2px var(--o),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 #0e3e4c,0 3px 5px rgba(0,0,0,.3)}
+
+/* round and square HUD buttons sit in a brass ring */
+.rnd{position:relative}
+.nav:before,.rnd:before,.big1:before,#res>span:before{content:"";position:absolute;inset:-5px;border-radius:19.5px;padding:4px;background:var(--brass);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.rnd:before{border-radius:50%;background:var(--brassr);inset:-4.5px;padding:3.5px}
+.big1:before{inset:-8.5px;padding:7px;border-radius:50%;background:var(--brassr)}
+#res>span:before{inset:-4px;padding:2.5px;border-radius:13px}
+.nav{box-shadow:0 0 0 6px var(--o),inset 0 0 0 1.5px rgba(0,0,0,.4),inset 0 -6px 0 rgba(0,0,0,.28),0 9px 13px rgba(0,0,0,.45);text-shadow:var(--ol)}
+.rnd{box-shadow:0 0 0 5.5px var(--o),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -4px 0 rgba(0,0,0,.25),0 6px 9px rgba(0,0,0,.4)}
+.big1{box-shadow:0 0 0 10px var(--o),inset 0 -8px 0 rgba(0,0,0,.25),inset 0 4px 6px rgba(255,255,255,.45),0 12px 18px rgba(0,0,0,.5)}
+#res>span{box-shadow:0 0 0 5px var(--o),inset 0 3px 5px rgba(0,0,0,.65),0 4px 6px rgba(0,0,0,.35)}
+#res b,.purse b{--o:#06171d;text-shadow:var(--ol)}
+#sheet .go .b.lg:disabled{font-size:18px}
+
+/* online: connection line, account fields */
+#netbar{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;padding:6px 14px;border-radius:14px;background:rgba(8,26,34,.92);border:2px solid #e9c46a;color:#fff3d0;font-size:13px;max-width:92%}
+#netbar[hidden]{display:none}#netbar>i{width:10px;height:10px;border-radius:50%;background:#ffb03a;animation:nbl 1s infinite alternate}@keyframes nbl{to{opacity:.25}}
+.nf{display:grid;gap:4px;text-align:start;margin:8px 0 12px;font-weight:600}.nf input{width:100%;height:44px;box-sizing:border-box;border-radius:10px;border:2px solid #7a480b;background:#fffaf0;color:#0b1a20;font:600 17px Rubik,Vazirmatn,sans-serif;padding:0 12px;user-select:text;-webkit-user-select:text}
+.code{font:700 17px Rubik,monospace;letter-spacing:.06em;direction:ltr;text-align:center;padding:9px;margin:6px 0;border-radius:10px;background:#0b1a20;color:#ffe9b0;user-select:text;-webkit-user-select:text}

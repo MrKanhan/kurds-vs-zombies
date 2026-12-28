@@ -1,0 +1,4341 @@
+{
+ "buildings": {
+  "hq": {
+   "n": "Shelter hall",
+   "cost": 900,
+   "hp": 1600,
+   "d": "Heart of your base. Its level caps every other building.",
+   "max": 1,
+   "size": 4
+  },
+  "fire": {
+   "n": "Newroz fire",
+   "cost": 400,
+   "hp": 700,
+   "d": "Zombies fear fire. Burns slow every zombie nearby.",
+   "max": 1,
+   "size": 2
+  },
+  "tower": {
+   "n": "Guard tower",
+   "cost": 350,
+   "hp": 620,
+   "r": 7.5,
+   "dmg": 26,
+   "rate": 0.75,
+   "d": "A rifle guard who shoots far.",
+   "use": 1,
+   "size": 2
+  },
+  "turret": {
+   "n": "Machine gun nest",
+   "cost": 650,
+   "hp": 560,
+   "r": 6,
+   "dmg": 9,
+   "rate": 0.16,
+   "d": "Shreds crowds and eats bullets.",
+   "use": 1,
+   "size": 2
+  },
+  "cannon": {
+   "n": "Heavy cannon",
+   "cost": 1100,
+   "hp": 900,
+   "r": 7.5,
+   "dmg": 170,
+   "rate": 2.2,
+   "sp": 1.1,
+   "k": "big",
+   "am": 3,
+   "d": "One shell stops an Iron Dead.",
+   "use": 1,
+   "size": 2
+  },
+  "mortar": {
+   "n": "Mortar pit",
+   "cost": 1300,
+   "hp": 620,
+   "r": 11,
+   "min": 3,
+   "dmg": 110,
+   "rate": 3.2,
+   "sp": 1.9,
+   "k": "big",
+   "am": 4,
+   "d": "Drops shells on crowds far away.",
+   "use": 1,
+   "size": 2
+  },
+  "flamer": {
+   "n": "Flame tower",
+   "cost": 950,
+   "hp": 760,
+   "r": 3.8,
+   "dmg": 13,
+   "rate": 0.13,
+   "sp": 0.8,
+   "k": "flame",
+   "am": 0.3,
+   "d": "Burns everything close to the wall.",
+   "use": 1,
+   "size": 2
+  },
+  "rocketb": {
+   "n": "Rocket battery",
+   "cost": 2400,
+   "hp": 680,
+   "r": 10,
+   "dmg": 80,
+   "rate": 0.28,
+   "burst": 6,
+   "wait": 6,
+   "sp": 1.4,
+   "k": "rocket",
+   "am": 2,
+   "d": "Six rockets in one salvo.",
+   "use": 1,
+   "size": 2
+  },
+  "house": {
+   "n": "Stone house",
+   "cost": 220,
+   "hp": 420,
+   "d": "Room for 6 more people.",
+   "out": "people",
+   "size": 2
+  },
+  "farm": {
+   "n": "Farm",
+   "cost": 180,
+   "hp": 300,
+   "d": "Grows food for your people.",
+   "out": "food",
+   "size": 3
+  },
+  "workshop": {
+   "n": "Workshop",
+   "cost": 420,
+   "hp": 520,
+   "d": "Turns ruins into scrap for walls.",
+   "out": "scrap",
+   "size": 3
+  },
+  "ammo": {
+   "n": "Bullet press",
+   "cost": 480,
+   "hp": 460,
+   "d": "Presses new bullets all day.",
+   "out": "ammo",
+   "size": 2
+  },
+  "clinic": {
+   "n": "Clinic",
+   "cost": 380,
+   "hp": 420,
+   "d": "Saves half of your fallen guards each night.",
+   "size": 2
+  },
+  "stall": {
+   "n": "Bazaar stall",
+   "cost": 300,
+   "hp": 380,
+   "d": "Earns coins and opens the player market.",
+   "out": "coins",
+   "size": 3
+  },
+  "store": {
+   "n": "Storage silos",
+   "cost": 260,
+   "hp": 520,
+   "d": "Halves the coins you lose if your hall falls.",
+   "size": 2
+  },
+  "gen": {
+   "n": "Power station",
+   "cost": 360,
+   "hp": 360,
+   "d": "Machine guns fire far slower without it.",
+   "size": 2
+  },
+  "radio": {
+   "n": "Radio tower",
+   "cost": 450,
+   "hp": 320,
+   "d": "Calls survivors to your shelter.",
+   "size": 2
+  },
+  "wall": {
+   "n": "Wall",
+   "cost": 40,
+   "hp": 340,
+   "d": "Slows zombies while your guards shoot.",
+   "size": 1
+  },
+  "gate": {
+   "n": "Gate",
+   "cost": 60,
+   "hp": 420,
+   "d": "The way in and out.",
+   "size": 1
+  },
+  "nest": {
+   "n": "Zombie nest",
+   "cost": 0,
+   "hp": 1500,
+   "d": "Burn it down and the horde dies.",
+   "size": 3
+  }
+ },
+ "units": {
+  "walker": {
+   "hp": 60,
+   "sp": 0.62,
+   "dmg": 14,
+   "rate": 1,
+   "c": 6
+  },
+  "runner": {
+   "hp": 42,
+   "sp": 1.5,
+   "dmg": 10,
+   "rate": 0.7,
+   "c": 8
+  },
+  "crawler": {
+   "hp": 38,
+   "sp": 0.95,
+   "dmg": 12,
+   "rate": 0.9,
+   "c": 7
+  },
+  "spitter": {
+   "hp": 70,
+   "sp": 0.6,
+   "dmg": 16,
+   "rate": 1.6,
+   "rg": 3.6,
+   "c": 14
+  },
+  "screamer": {
+   "hp": 80,
+   "sp": 0.7,
+   "dmg": 8,
+   "rate": 1,
+   "c": 16
+  },
+  "digger": {
+   "hp": 110,
+   "sp": 0.6,
+   "dmg": 20,
+   "rate": 1,
+   "c": 18
+  },
+  "armored": {
+   "hp": 260,
+   "sp": 0.45,
+   "dmg": 26,
+   "rate": 1.2,
+   "c": 30
+  },
+  "brute": {
+   "hp": 420,
+   "sp": 0.42,
+   "dmg": 60,
+   "rate": 1.5,
+   "c": 45
+  },
+  "giant": {
+   "hp": 2200,
+   "sp": 0.34,
+   "dmg": 150,
+   "rate": 1.7,
+   "c": 400
+  },
+  "rifle": {
+   "hp": 120,
+   "sp": 1.15,
+   "dmg": 20,
+   "rate": 0.6,
+   "rg": 3.6
+  },
+  "breaker": {
+   "hp": 200,
+   "sp": 1,
+   "dmg": 130,
+   "rate": 1.9,
+   "rg": 2.4,
+   "sp2": 0.9,
+   "s": "rocket"
+  },
+  "sniper": {
+   "hp": 80,
+   "sp": 0.95,
+   "dmg": 75,
+   "rate": 1.7,
+   "rg": 6.5
+  },
+  "shotgun": {
+   "hp": 190,
+   "sp": 1.15,
+   "dmg": 58,
+   "rate": 1.1,
+   "rg": 2.1,
+   "sp2": 0.7
+  },
+  "gunner": {
+   "hp": 160,
+   "sp": 0.8,
+   "dmg": 12,
+   "rate": 0.15,
+   "rg": 4.6
+  },
+  "medic": {
+   "hp": 130,
+   "sp": 1.15,
+   "dmg": 10,
+   "rate": 0.8,
+   "rg": 3,
+   "heal": 16
+  },
+  "torch": {
+   "hp": 210,
+   "sp": 1,
+   "dmg": 15,
+   "rate": 0.16,
+   "rg": 2.1,
+   "sp2": 0.7,
+   "s": "flame"
+  },
+  "grenadier": {
+   "hp": 140,
+   "sp": 1,
+   "dmg": 70,
+   "rate": 1.9,
+   "rg": 4.8,
+   "sp2": 1.4,
+   "s": "big"
+  },
+  "technical": {
+   "hp": 700,
+   "sp": 1.7,
+   "dmg": 19,
+   "rate": 0.14,
+   "rg": 5,
+   "m": 1
+  },
+  "armor": {
+   "hp": 1700,
+   "sp": 1.1,
+   "dmg": 36,
+   "rate": 0.28,
+   "rg": 4.8,
+   "m": 1
+  },
+  "tank": {
+   "hp": 3200,
+   "sp": 0.75,
+   "dmg": 340,
+   "rate": 2.3,
+   "rg": 6.5,
+   "sp2": 1.5,
+   "s": "big",
+   "m": 1
+  },
+  "launcher": {
+   "hp": 620,
+   "sp": 0.85,
+   "dmg": 115,
+   "rate": 0.32,
+   "burst": 8,
+   "wait": 6,
+   "rg": 9.5,
+   "sp2": 1.5,
+   "s": "rocket",
+   "m": 1
+  },
+  "drone": {
+   "hp": 190,
+   "sp": 2.3,
+   "dmg": 95,
+   "rate": 1.5,
+   "rg": 3.4,
+   "sp2": 1.1,
+   "s": "big",
+   "m": 1,
+   "fly": 1
+  },
+  "hound": {
+   "hp": 46,
+   "sp": 1.9,
+   "dmg": 12,
+   "rate": 0.6,
+   "c": 9
+  },
+  "bomber": {
+   "hp": 190,
+   "sp": 0.55,
+   "dmg": 20,
+   "rate": 1,
+   "c": 22
+  },
+  "burner": {
+   "hp": 130,
+   "sp": 0.95,
+   "dmg": 18,
+   "rate": 0.7,
+   "c": 20
+  },
+  "frost": {
+   "hp": 170,
+   "sp": 0.6,
+   "dmg": 18,
+   "rate": 1,
+   "c": 22
+  },
+  "shield": {
+   "hp": 210,
+   "sp": 0.5,
+   "dmg": 18,
+   "rate": 1.1,
+   "c": 26
+  },
+  "leaper": {
+   "hp": 95,
+   "sp": 1.25,
+   "dmg": 20,
+   "rate": 0.8,
+   "c": 20
+  },
+  "caller": {
+   "hp": 240,
+   "sp": 0.5,
+   "dmg": 14,
+   "rate": 1.8,
+   "rg": 4,
+   "c": 60,
+   "sum": [
+    "walker",
+    6
+   ]
+  },
+  "ogre": {
+   "hp": 2700,
+   "sp": 0.42,
+   "dmg": 110,
+   "rate": 1.7,
+   "c": 600,
+   "cl": 1.7
+  },
+  "crusher": {
+   "hp": 2600,
+   "sp": 0.42,
+   "dmg": 130,
+   "rate": 1.8,
+   "c": 600,
+   "cl": 1.6
+  },
+  "brood": {
+   "hp": 2300,
+   "sp": 0.5,
+   "dmg": 90,
+   "rate": 1.3,
+   "c": 600,
+   "sum": [
+    "hound",
+    5.5
+   ]
+  },
+  "none": {
+   "hp": 60,
+   "sp": 0.62,
+   "dmg": 0,
+   "rate": 9
+  },
+  "kawan": {
+   "hp": 950,
+   "sp": 1.15,
+   "dmg": 95,
+   "rate": 1.05,
+   "cl": 1.3
+  },
+  "rojda": {
+   "hp": 420,
+   "sp": 1.05,
+   "dmg": 135,
+   "rate": 1.3,
+   "rg": 7.5
+  },
+  "siyar": {
+   "hp": 760,
+   "sp": 1.9,
+   "dmg": 34,
+   "rate": 0.34,
+   "rg": 3.8
+  },
+  "zerin": {
+   "hp": 520,
+   "sp": 1.2,
+   "dmg": 20,
+   "rate": 0.5,
+   "rg": 3.4,
+   "heal": 32
+  },
+  "baz": {
+   "hp": 520,
+   "sp": 1,
+   "dmg": 120,
+   "rate": 1.7,
+   "rg": 5.6,
+   "sp2": 1.5,
+   "s": "rocket"
+  },
+  "shilan": {
+   "hp": 600,
+   "sp": 0.95,
+   "dmg": 18,
+   "rate": 0.13,
+   "rg": 4.8
+  },
+  "hemin": {
+   "hp": 680,
+   "sp": 1.05,
+   "dmg": 72,
+   "rate": 0.9,
+   "rg": 2.6,
+   "sp2": 0.9
+  },
+  "nazdar": {
+   "hp": 580,
+   "sp": 2,
+   "dmg": 15,
+   "rate": 0.16,
+   "rg": 3.6
+  },
+  "eagle": {
+   "hp": 900,
+   "sp": 3,
+   "dmg": 105,
+   "rate": 1.5,
+   "rg": 0.8,
+   "sp2": 0,
+   "m": 1,
+   "fly": 1,
+   "cl": 0.9
+  }
+ },
+ "guns": {
+  "pistol": {
+   "n": "Pistol",
+   "d": 12,
+   "c": 200,
+   "x": "Light and cheap"
+  },
+  "hunt": {
+   "n": "Hunting rifle",
+   "d": 24,
+   "c": 600,
+   "x": "Straight and steady"
+  },
+  "smg": {
+   "n": "Submachine gun",
+   "d": 11,
+   "c": 900,
+   "b": 3,
+   "x": "3 bullets a tap"
+  },
+  "shot": {
+   "n": "Shotgun",
+   "d": 34,
+   "c": 1100,
+   "sp": 0.9,
+   "x": "Hits a small group"
+  },
+  "ak": {
+   "n": "Assault rifle",
+   "d": 30,
+   "c": 1600,
+   "x": "Strong all round"
+  },
+  "carbine": {
+   "n": "Red dot carbine",
+   "d": 24,
+   "c": 2400,
+   "b": 2,
+   "x": "2 bullets a tap"
+  },
+  "sniper": {
+   "n": "Sniper rifle",
+   "d": 110,
+   "c": 3200,
+   "x": "One huge hit"
+  },
+  "mg": {
+   "n": "Machine gun",
+   "d": 20,
+   "c": 4800,
+   "b": 4,
+   "x": "4 bullets a tap"
+  },
+  "gl": {
+   "n": "Grenade launcher",
+   "d": 95,
+   "c": 5400,
+   "sp": 1.7,
+   "k": "big",
+   "am": 3,
+   "x": "Blasts a wide circle"
+  },
+  "flame": {
+   "n": "Flamethrower",
+   "d": 20,
+   "c": 6200,
+   "b": 3,
+   "sp": 1.1,
+   "k": "flame",
+   "am": 2,
+   "x": "Burns whole crowds"
+  },
+  "rpg": {
+   "n": "Rocket launcher",
+   "d": 220,
+   "c": 7500,
+   "sp": 1.9,
+   "k": "rocket",
+   "am": 5,
+   "x": "Flattens Brutes"
+  },
+  "mini": {
+   "n": "Minigun",
+   "d": 19,
+   "c": 12500,
+   "b": 9,
+   "x": "9 bullets a tap"
+  }
+ },
+ "shop": [
+  {
+   "item": "ammo",
+   "amount": 100,
+   "cost": 120,
+   "name": "Box of bullets"
+  },
+  {
+   "item": "ammo",
+   "amount": 500,
+   "cost": 520,
+   "name": "Bullet crate"
+  },
+  {
+   "item": "food",
+   "amount": 200,
+   "cost": 140,
+   "name": "Flour and rice"
+  },
+  {
+   "item": "scrap",
+   "amount": 200,
+   "cost": 260,
+   "name": "Scrap bundle"
+  },
+  {
+   "item": "med",
+   "amount": 5,
+   "cost": 300,
+   "name": "Medicine pack"
+  },
+  {
+   "item": "fuel",
+   "amount": 3,
+   "cost": 240,
+   "name": "Fuel cans"
+  }
+ ],
+ "items": {
+  "ammo": {
+   "n": "Bullets",
+   "i": "ammo",
+   "r": 0,
+   "t": "mat",
+   "v": 1,
+   "d": "Your guns and towers eat these all night."
+  },
+  "food": {
+   "n": "Food",
+   "i": "food",
+   "r": 0,
+   "t": "mat",
+   "v": 0.7,
+   "d": "Two meals a day for everyone."
+  },
+  "scrap": {
+   "n": "Scrap",
+   "i": "scrap",
+   "r": 0,
+   "t": "mat",
+   "v": 1.2,
+   "d": "Upgrades walls."
+  },
+  "med": {
+   "n": "Medicine",
+   "i": "med",
+   "r": 1,
+   "t": "war",
+   "v": 55,
+   "d": "Heals fighters in battle."
+  },
+  "fuel": {
+   "n": "Fuel can",
+   "i": "fuel",
+   "r": 1,
+   "t": "mat",
+   "v": 70,
+   "d": "Trucks need it to gather on the map."
+  },
+  "gear": {
+   "n": "Gun parts",
+   "i": "gear",
+   "r": 1,
+   "t": "mat",
+   "v": 90,
+   "d": "For research and gear."
+  },
+  "steel": {
+   "n": "Steel bars",
+   "i": "steel",
+   "r": 2,
+   "t": "mat",
+   "v": 160,
+   "d": "For your helmet."
+  },
+  "cloth": {
+   "n": "Kurdish cloth",
+   "i": "cloth",
+   "r": 1,
+   "t": "mat",
+   "v": 80,
+   "d": "For your vest and boots."
+  },
+  "battery": {
+   "n": "Truck battery",
+   "i": "battery",
+   "r": 2,
+   "t": "mat",
+   "v": 190,
+   "d": "Finishes a radar mission at once."
+  },
+  "grenade": {
+   "n": "Grenade",
+   "i": "grenade",
+   "r": 1,
+   "t": "war",
+   "v": 110,
+   "d": "Throw it in battle. Hits a circle."
+  },
+  "molotov": {
+   "n": "Fire bottle",
+   "i": "molotov",
+   "r": 1,
+   "t": "war",
+   "v": 120,
+   "d": "Burns the ground for five seconds."
+  },
+  "strike": {
+   "n": "Air strike",
+   "i": "strike",
+   "r": 3,
+   "t": "war",
+   "v": 520,
+   "d": "Nine bombs on one spot."
+  },
+  "torch": {
+   "n": "Newroz torch",
+   "i": "torch",
+   "r": 2,
+   "t": "war",
+   "v": 240,
+   "d": "Fire scares the dead. They slow down."
+  },
+  "kilim": {
+   "n": "Kilim rug",
+   "i": "kilim",
+   "r": 2,
+   "t": "trade",
+   "v": 680,
+   "d": "Woven by hand. Traders love it."
+  },
+  "honey": {
+   "n": "Mountain honey",
+   "i": "honey",
+   "r": 2,
+   "t": "trade",
+   "v": 170,
+   "d": "From the high villages."
+  },
+  "tea": {
+   "n": "Glass of tea",
+   "i": "tea",
+   "r": 0,
+   "t": "trade",
+   "v": 40,
+   "d": "No deal without tea."
+  },
+  "pom": {
+   "n": "Pomegranate",
+   "i": "pom",
+   "r": 1,
+   "t": "trade",
+   "v": 75,
+   "d": "Sweet, red and rare in winter."
+  },
+  "silver": {
+   "n": "Silver necklace",
+   "i": "silver",
+   "r": 3,
+   "t": "trade",
+   "v": 900,
+   "d": "Old silver. Also makes a medal."
+  },
+  "walnut": {
+   "n": "Walnuts",
+   "i": "walnut",
+   "r": 0,
+   "t": "trade",
+   "v": 45,
+   "d": "From Hawraman trees."
+  },
+  "saffron": {
+   "n": "Saffron",
+   "i": "saffron",
+   "r": 3,
+   "t": "trade",
+   "v": 620,
+   "d": "Worth more than bullets."
+  },
+  "hour": {
+   "n": "Hourglass",
+   "i": "hour",
+   "r": 2,
+   "t": "boost",
+   "v": 260,
+   "d": "Finishes a building or research at once."
+  },
+  "xp": {
+   "n": "Hero book",
+   "i": "xp",
+   "r": 1,
+   "t": "boost",
+   "v": 140,
+   "d": "Levels up heroes."
+  },
+  "key": {
+   "n": "Radio key",
+   "i": "key",
+   "r": 2,
+   "t": "boost",
+   "v": 400,
+   "d": "Calls a hero on the radio tower."
+  },
+  "chest1": {
+   "n": "Wooden chest",
+   "i": "chest1",
+   "r": 0,
+   "t": "chest",
+   "v": 200,
+   "d": "Open it for supplies."
+  },
+  "chest2": {
+   "n": "Iron chest",
+   "i": "chest2",
+   "r": 1,
+   "t": "chest",
+   "v": 600,
+   "d": "Better supplies and a hero book."
+  },
+  "chest3": {
+   "n": "Royal chest",
+   "i": "chest3",
+   "r": 3,
+   "t": "chest",
+   "v": 1500,
+   "d": "Rare goods and hero shards."
+  }
+ },
+ "cities": {
+  "duhok": {
+   "name": "Duhok",
+   "kurdish": "Dihok",
+   "castle": "Duhok Castle",
+   "x": 159,
+   "y": 158
+  },
+  "erbil": {
+   "name": "Erbil",
+   "kurdish": "Hewlêr",
+   "castle": "Erbil Citadel",
+   "x": 366,
+   "y": 327
+  },
+  "slemani": {
+   "name": "Sulaymaniyah",
+   "kurdish": "Slêmanî",
+   "castle": "Goizha Castle",
+   "x": 654,
+   "y": 486
+  }
+ },
+ "towns": [
+  {
+   "name": "Zakho",
+   "x": 99,
+   "y": 89
+  },
+  {
+   "name": "Amedi",
+   "x": 261,
+   "y": 102
+  },
+  {
+   "name": "Akre",
+   "x": 343,
+   "y": 190
+  },
+  {
+   "name": "Soran",
+   "x": 474,
+   "y": 212
+  },
+  {
+   "name": "Shaqlawa",
+   "x": 430,
+   "y": 275
+  },
+  {
+   "name": "Koya",
+   "x": 491,
+   "y": 354
+  },
+  {
+   "name": "Ranya",
+   "x": 543,
+   "y": 311
+  },
+  {
+   "name": "Halabja",
+   "x": 766,
+   "y": 581
+  },
+  {
+   "name": "Chamchamal",
+   "x": 532,
+   "y": 493
+  },
+  {
+   "name": "Kalar",
+   "x": 631,
+   "y": 717
+  }
+ ],
+ "provinces": {
+  "duhok": [
+   [
+    117,
+    31
+   ],
+   [
+    122,
+    33
+   ],
+   [
+    124,
+    38
+   ],
+   [
+    149,
+    45
+   ],
+   [
+    171,
+    35
+   ],
+   [
+    185,
+    32
+   ],
+   [
+    216,
+    48
+   ],
+   [
+    230,
+    45
+   ],
+   [
+    259,
+    64
+   ],
+   [
+    269,
+    62
+   ],
+   [
+    282,
+    68
+   ],
+   [
+    313,
+    67
+   ],
+   [
+    326,
+    75
+   ],
+   [
+    332,
+    71
+   ],
+   [
+    343,
+    69
+   ],
+   [
+    362,
+    47
+   ],
+   [
+    371,
+    45
+   ],
+   [
+    378,
+    47
+   ],
+   [
+    377,
+    50
+   ],
+   [
+    382,
+    56
+   ],
+   [
+    380,
+    67
+   ],
+   [
+    384,
+    69
+   ],
+   [
+    384,
+    72
+   ],
+   [
+    376,
+    81
+   ],
+   [
+    375,
+    85
+   ],
+   [
+    367,
+    89
+   ],
+   [
+    361,
+    97
+   ],
+   [
+    353,
+    101
+   ],
+   [
+    354,
+    103
+   ],
+   [
+    342,
+    108
+   ],
+   [
+    339,
+    115
+   ],
+   [
+    329,
+    122
+   ],
+   [
+    342,
+    129
+   ],
+   [
+    349,
+    130
+   ],
+   [
+    365,
+    142
+   ],
+   [
+    368,
+    148
+   ],
+   [
+    366,
+    150
+   ],
+   [
+    372,
+    151
+   ],
+   [
+    376,
+    160
+   ],
+   [
+    387,
+    160
+   ],
+   [
+    416,
+    176
+   ],
+   [
+    425,
+    191
+   ],
+   [
+    408,
+    213
+   ],
+   [
+    391,
+    225
+   ],
+   [
+    368,
+    219
+   ],
+   [
+    342,
+    226
+   ],
+   [
+    318,
+    214
+   ],
+   [
+    300,
+    190
+   ],
+   [
+    293,
+    168
+   ],
+   [
+    259,
+    160
+   ],
+   [
+    237,
+    144
+   ],
+   [
+    227,
+    141
+   ],
+   [
+    221,
+    145
+   ],
+   [
+    213,
+    155
+   ],
+   [
+    202,
+    178
+   ],
+   [
+    199,
+    181
+   ],
+   [
+    193,
+    184
+   ],
+   [
+    158,
+    188
+   ],
+   [
+    141,
+    197
+   ],
+   [
+    134,
+    197
+   ],
+   [
+    130,
+    202
+   ],
+   [
+    123,
+    194
+   ],
+   [
+    112,
+    197
+   ],
+   [
+    111,
+    193
+   ],
+   [
+    118,
+    190
+   ],
+   [
+    111,
+    187
+   ],
+   [
+    99,
+    175
+   ],
+   [
+    83,
+    178
+   ],
+   [
+    74,
+    166
+   ],
+   [
+    61,
+    162
+   ],
+   [
+    62,
+    160
+   ],
+   [
+    68,
+    159
+   ],
+   [
+    64,
+    153
+   ],
+   [
+    65,
+    145
+   ],
+   [
+    61,
+    145
+   ],
+   [
+    62,
+    132
+   ],
+   [
+    58,
+    136
+   ],
+   [
+    55,
+    136
+   ],
+   [
+    43,
+    126
+   ],
+   [
+    32,
+    98
+   ],
+   [
+    73,
+    88
+   ],
+   [
+    104,
+    36
+   ],
+   [
+    117,
+    31
+   ]
+  ],
+  "erbil": [
+   [
+    378,
+    47
+   ],
+   [
+    401,
+    55
+   ],
+   [
+    412,
+    66
+   ],
+   [
+    414,
+    83
+   ],
+   [
+    402,
+    93
+   ],
+   [
+    400,
+    103
+   ],
+   [
+    413,
+    131
+   ],
+   [
+    424,
+    133
+   ],
+   [
+    433,
+    114
+   ],
+   [
+    456,
+    106
+   ],
+   [
+    473,
+    89
+   ],
+   [
+    487,
+    80
+   ],
+   [
+    517,
+    85
+   ],
+   [
+    519,
+    90
+   ],
+   [
+    516,
+    99
+   ],
+   [
+    519,
+    105
+   ],
+   [
+    524,
+    107
+   ],
+   [
+    526,
+    114
+   ],
+   [
+    534,
+    113
+   ],
+   [
+    544,
+    121
+   ],
+   [
+    540,
+    133
+   ],
+   [
+    544,
+    147
+   ],
+   [
+    543,
+    153
+   ],
+   [
+    531,
+    173
+   ],
+   [
+    536,
+    180
+   ],
+   [
+    551,
+    181
+   ],
+   [
+    557,
+    187
+   ],
+   [
+    566,
+    190
+   ],
+   [
+    573,
+    203
+   ],
+   [
+    575,
+    213
+   ],
+   [
+    569,
+    236
+   ],
+   [
+    565,
+    238
+   ],
+   [
+    567,
+    248
+   ],
+   [
+    564,
+    255
+   ],
+   [
+    558,
+    258
+   ],
+   [
+    539,
+    255
+   ],
+   [
+    515,
+    264
+   ],
+   [
+    492,
+    264
+   ],
+   [
+    473,
+    283
+   ],
+   [
+    473,
+    288
+   ],
+   [
+    486,
+    309
+   ],
+   [
+    491,
+    306
+   ],
+   [
+    505,
+    321
+   ],
+   [
+    503,
+    326
+   ],
+   [
+    489,
+    338
+   ],
+   [
+    491,
+    343
+   ],
+   [
+    518,
+    361
+   ],
+   [
+    541,
+    387
+   ],
+   [
+    560,
+    397
+   ],
+   [
+    562,
+    401
+   ],
+   [
+    556,
+    406
+   ],
+   [
+    538,
+    401
+   ],
+   [
+    539,
+    407
+   ],
+   [
+    533,
+    412
+   ],
+   [
+    530,
+    405
+   ],
+   [
+    525,
+    410
+   ],
+   [
+    521,
+    406
+   ],
+   [
+    515,
+    408
+   ],
+   [
+    512,
+    405
+   ],
+   [
+    503,
+    407
+   ],
+   [
+    501,
+    403
+   ],
+   [
+    491,
+    404
+   ],
+   [
+    488,
+    398
+   ],
+   [
+    479,
+    409
+   ],
+   [
+    474,
+    408
+   ],
+   [
+    473,
+    412
+   ],
+   [
+    469,
+    409
+   ],
+   [
+    465,
+    410
+   ],
+   [
+    460,
+    408
+   ],
+   [
+    449,
+    410
+   ],
+   [
+    441,
+    417
+   ],
+   [
+    431,
+    414
+   ],
+   [
+    422,
+    419
+   ],
+   [
+    398,
+    414
+   ],
+   [
+    394,
+    416
+   ],
+   [
+    389,
+    428
+   ],
+   [
+    383,
+    430
+   ],
+   [
+    375,
+    430
+   ],
+   [
+    354,
+    415
+   ],
+   [
+    346,
+    414
+   ],
+   [
+    344,
+    419
+   ],
+   [
+    316,
+    448
+   ],
+   [
+    323,
+    458
+   ],
+   [
+    324,
+    463
+   ],
+   [
+    316,
+    471
+   ],
+   [
+    310,
+    491
+   ],
+   [
+    297,
+    496
+   ],
+   [
+    286,
+    496
+   ],
+   [
+    281,
+    500
+   ],
+   [
+    277,
+    511
+   ],
+   [
+    261,
+    513
+   ],
+   [
+    250,
+    518
+   ],
+   [
+    234,
+    510
+   ],
+   [
+    237,
+    509
+   ],
+   [
+    238,
+    500
+   ],
+   [
+    238,
+    478
+   ],
+   [
+    235,
+    471
+   ],
+   [
+    231,
+    468
+   ],
+   [
+    231,
+    463
+   ],
+   [
+    227,
+    454
+   ],
+   [
+    229,
+    444
+   ],
+   [
+    226,
+    433
+   ],
+   [
+    231,
+    420
+   ],
+   [
+    238,
+    416
+   ],
+   [
+    240,
+    411
+   ],
+   [
+    242,
+    393
+   ],
+   [
+    241,
+    387
+   ],
+   [
+    235,
+    386
+   ],
+   [
+    232,
+    378
+   ],
+   [
+    262,
+    362
+   ],
+   [
+    272,
+    333
+   ],
+   [
+    278,
+    329
+   ],
+   [
+    283,
+    320
+   ],
+   [
+    295,
+    305
+   ],
+   [
+    309,
+    295
+   ],
+   [
+    321,
+    282
+   ],
+   [
+    326,
+    271
+   ],
+   [
+    325,
+    262
+   ],
+   [
+    331,
+    261
+   ],
+   [
+    335,
+    257
+   ],
+   [
+    335,
+    248
+   ],
+   [
+    344,
+    247
+   ],
+   [
+    346,
+    239
+   ],
+   [
+    349,
+    241
+   ],
+   [
+    353,
+    238
+   ],
+   [
+    364,
+    225
+   ],
+   [
+    369,
+    223
+   ],
+   [
+    368,
+    219
+   ],
+   [
+    371,
+    222
+   ],
+   [
+    377,
+    222
+   ],
+   [
+    376,
+    227
+   ],
+   [
+    378,
+    228
+   ],
+   [
+    380,
+    224
+   ],
+   [
+    385,
+    222
+   ],
+   [
+    391,
+    225
+   ],
+   [
+    408,
+    213
+   ],
+   [
+    425,
+    191
+   ],
+   [
+    416,
+    176
+   ],
+   [
+    387,
+    160
+   ],
+   [
+    376,
+    160
+   ],
+   [
+    372,
+    151
+   ],
+   [
+    366,
+    150
+   ],
+   [
+    368,
+    148
+   ],
+   [
+    365,
+    142
+   ],
+   [
+    349,
+    130
+   ],
+   [
+    342,
+    129
+   ],
+   [
+    329,
+    122
+   ],
+   [
+    339,
+    115
+   ],
+   [
+    342,
+    108
+   ],
+   [
+    354,
+    103
+   ],
+   [
+    353,
+    101
+   ],
+   [
+    361,
+    97
+   ],
+   [
+    367,
+    89
+   ],
+   [
+    375,
+    85
+   ],
+   [
+    376,
+    81
+   ],
+   [
+    384,
+    73
+   ],
+   [
+    384,
+    69
+   ],
+   [
+    380,
+    67
+   ],
+   [
+    382,
+    56
+   ],
+   [
+    377,
+    50
+   ],
+   [
+    378,
+    47
+   ]
+  ],
+  "slemani": [
+   [
+    568,
+    246
+   ],
+   [
+    574,
+    251
+   ],
+   [
+    583,
+    272
+   ],
+   [
+    589,
+    274
+   ],
+   [
+    611,
+    270
+   ],
+   [
+    615,
+    274
+   ],
+   [
+    618,
+    297
+   ],
+   [
+    623,
+    306
+   ],
+   [
+    619,
+    309
+   ],
+   [
+    626,
+    318
+   ],
+   [
+    628,
+    340
+   ],
+   [
+    637,
+    353
+   ],
+   [
+    630,
+    372
+   ],
+   [
+    635,
+    380
+   ],
+   [
+    644,
+    379
+   ],
+   [
+    658,
+    372
+   ],
+   [
+    676,
+    377
+   ],
+   [
+    697,
+    392
+   ],
+   [
+    707,
+    405
+   ],
+   [
+    712,
+    418
+   ],
+   [
+    718,
+    422
+   ],
+   [
+    725,
+    420
+   ],
+   [
+    735,
+    422
+   ],
+   [
+    744,
+    416
+   ],
+   [
+    770,
+    416
+   ],
+   [
+    781,
+    411
+   ],
+   [
+    792,
+    413
+   ],
+   [
+    795,
+    421
+   ],
+   [
+    802,
+    426
+   ],
+   [
+    815,
+    424
+   ],
+   [
+    825,
+    418
+   ],
+   [
+    830,
+    418
+   ],
+   [
+    835,
+    424
+   ],
+   [
+    832,
+    432
+   ],
+   [
+    817,
+    446
+   ],
+   [
+    805,
+    446
+   ],
+   [
+    790,
+    453
+   ],
+   [
+    772,
+    454
+   ],
+   [
+    767,
+    465
+   ],
+   [
+    768,
+    482
+   ],
+   [
+    760,
+    480
+   ],
+   [
+    765,
+    492
+   ],
+   [
+    761,
+    499
+   ],
+   [
+    764,
+    509
+   ],
+   [
+    777,
+    530
+   ],
+   [
+    793,
+    545
+   ],
+   [
+    794,
+    553
+   ],
+   [
+    789,
+    562
+   ],
+   [
+    789,
+    566
+   ],
+   [
+    803,
+    571
+   ],
+   [
+    795,
+    592
+   ],
+   [
+    799,
+    597
+   ],
+   [
+    798,
+    600
+   ],
+   [
+    788,
+    604
+   ],
+   [
+    782,
+    603
+   ],
+   [
+    770,
+    610
+   ],
+   [
+    751,
+    603
+   ],
+   [
+    748,
+    613
+   ],
+   [
+    743,
+    615
+   ],
+   [
+    740,
+    620
+   ],
+   [
+    742,
+    638
+   ],
+   [
+    735,
+    652
+   ],
+   [
+    727,
+    649
+   ],
+   [
+    726,
+    646
+   ],
+   [
+    724,
+    624
+   ],
+   [
+    725,
+    621
+   ],
+   [
+    733,
+    621
+   ],
+   [
+    715,
+    600
+   ],
+   [
+    709,
+    598
+   ],
+   [
+    701,
+    613
+   ],
+   [
+    697,
+    615
+   ],
+   [
+    696,
+    613
+   ],
+   [
+    694,
+    616
+   ],
+   [
+    696,
+    621
+   ],
+   [
+    690,
+    630
+   ],
+   [
+    694,
+    633
+   ],
+   [
+    694,
+    637
+   ],
+   [
+    686,
+    649
+   ],
+   [
+    679,
+    654
+   ],
+   [
+    675,
+    660
+   ],
+   [
+    662,
+    689
+   ],
+   [
+    657,
+    707
+   ],
+   [
+    651,
+    712
+   ],
+   [
+    642,
+    713
+   ],
+   [
+    617,
+    743
+   ],
+   [
+    610,
+    747
+   ],
+   [
+    609,
+    741
+   ],
+   [
+    604,
+    739
+   ],
+   [
+    606,
+    732
+   ],
+   [
+    605,
+    722
+   ],
+   [
+    610,
+    714
+   ],
+   [
+    605,
+    681
+   ],
+   [
+    601,
+    674
+   ],
+   [
+    589,
+    670
+   ],
+   [
+    578,
+    673
+   ],
+   [
+    559,
+    658
+   ],
+   [
+    559,
+    634
+   ],
+   [
+    539,
+    618
+   ],
+   [
+    501,
+    616
+   ],
+   [
+    478,
+    593
+   ],
+   [
+    487,
+    585
+   ],
+   [
+    505,
+    578
+   ],
+   [
+    504,
+    566
+   ],
+   [
+    512,
+    560
+   ],
+   [
+    516,
+    548
+   ],
+   [
+    516,
+    528
+   ],
+   [
+    527,
+    510
+   ],
+   [
+    516,
+    492
+   ],
+   [
+    519,
+    467
+   ],
+   [
+    523,
+    454
+   ],
+   [
+    521,
+    449
+   ],
+   [
+    502,
+    428
+   ],
+   [
+    491,
+    404
+   ],
+   [
+    501,
+    403
+   ],
+   [
+    503,
+    407
+   ],
+   [
+    512,
+    405
+   ],
+   [
+    516,
+    408
+   ],
+   [
+    521,
+    406
+   ],
+   [
+    526,
+    410
+   ],
+   [
+    530,
+    405
+   ],
+   [
+    533,
+    412
+   ],
+   [
+    539,
+    407
+   ],
+   [
+    538,
+    401
+   ],
+   [
+    556,
+    406
+   ],
+   [
+    561,
+    404
+   ],
+   [
+    562,
+    400
+   ],
+   [
+    560,
+    397
+   ],
+   [
+    541,
+    387
+   ],
+   [
+    518,
+    361
+   ],
+   [
+    491,
+    343
+   ],
+   [
+    489,
+    338
+   ],
+   [
+    503,
+    326
+   ],
+   [
+    505,
+    321
+   ],
+   [
+    491,
+    306
+   ],
+   [
+    486,
+    309
+   ],
+   [
+    474,
+    291
+   ],
+   [
+    473,
+    283
+   ],
+   [
+    492,
+    264
+   ],
+   [
+    515,
+    264
+   ],
+   [
+    539,
+    255
+   ],
+   [
+    558,
+    258
+   ],
+   [
+    564,
+    255
+   ],
+   [
+    568,
+    246
+   ]
+  ]
+ },
+ "keys": {
+  "n": "name",
+  "d": "damage or description",
+  "c": "price, or coins for a kill",
+  "r": "range in tiles",
+  "rg": "range in tiles",
+  "sp": "speed in tiles a second; splash radius on buildings and guns",
+  "sp2": "splash radius",
+  "am": "bullets used a shot",
+  "b": "bullets a tap",
+  "k": "shot type",
+  "s": "shot type"
+ },
+ "zombieNames": {
+  "walker": "Walker",
+  "runner": "Runner",
+  "crawler": "Crawler",
+  "spitter": "Spitter",
+  "screamer": "Screamer",
+  "digger": "Digger",
+  "brute": "Brute",
+  "armored": "Iron Dead",
+  "giant": "Zuhak",
+  "hound": "Ghoul Hound",
+  "bomber": "Bloater",
+  "burner": "Ember Dead",
+  "frost": "Frost Dead",
+  "shield": "Shield Dead",
+  "leaper": "Leaper",
+  "caller": "Bone Caller",
+  "ogre": "Snow Ogre",
+  "crusher": "Stone Crusher",
+  "brood": "Brood Queen"
+ },
+ "heroes": {
+  "kawan": {
+   "n": "Kawan",
+   "t": "The blacksmith",
+   "f": "Fighter",
+   "r": 3,
+   "s": "Forge slam",
+   "d": "Strikes the ground and crushes every zombie around him.",
+   "i": "hammer"
+  },
+  "rojda": {
+   "n": "Rojda",
+   "t": "Eyes of the mountain",
+   "f": "Shooter",
+   "r": 3,
+   "s": "One breath",
+   "d": "One perfect shot at the strongest enemy.",
+   "i": "sword"
+  },
+  "siyar": {
+   "n": "Siyar",
+   "t": "The horseman",
+   "f": "Rider",
+   "r": 2,
+   "s": "Cavalry charge",
+   "d": "Tramples enemies and speeds up everyone near him.",
+   "i": "boots"
+  },
+  "zerin": {
+   "n": "Zerin",
+   "t": "Field doctor",
+   "f": "Fighter",
+   "r": 2,
+   "s": "Field hospital",
+   "d": "Heals half the health of all your fighters.",
+   "i": "med"
+  },
+  "baz": {
+   "n": "Baz",
+   "t": "The falcon",
+   "f": "Shooter",
+   "r": 3,
+   "s": "Rocket rain",
+   "d": "Fires eight rockets across the battlefield.",
+   "i": "strike"
+  },
+  "shilan": {
+   "n": "Shilan",
+   "t": "Iron storm",
+   "f": "Shooter",
+   "r": 3,
+   "s": "Bullet storm",
+   "d": "Shoots three times faster for six seconds.",
+   "i": "ammo"
+  },
+  "hemin": {
+   "n": "Hemin",
+   "t": "The engineer",
+   "f": "Fighter",
+   "r": 2,
+   "s": "Drone launch",
+   "d": "Sends up an attack drone that fights beside you.",
+   "i": "battery"
+  },
+  "nazdar": {
+   "n": "Nazdar",
+   "t": "Night rider",
+   "f": "Rider",
+   "r": 3,
+   "s": "Smoke ride",
+   "d": "Blinds and slows every enemy around her.",
+   "i": "torch"
+  }
+ },
+ "heroStart": {
+  "kawan": {
+   "l": 5,
+   "st": 2,
+   "sh": 14,
+   "own": 1
+  },
+  "rojda": {
+   "l": 4,
+   "st": 1,
+   "sh": 9,
+   "own": 1
+  },
+  "siyar": {
+   "l": 3,
+   "st": 1,
+   "sh": 6,
+   "own": 1
+  },
+  "zerin": {
+   "l": 1,
+   "st": 1,
+   "sh": 27
+  },
+  "baz": {
+   "l": 1,
+   "st": 1,
+   "sh": 8
+  },
+  "shilan": {
+   "l": 1,
+   "st": 1,
+   "sh": 18
+  },
+  "hemin": {
+   "l": 1,
+   "st": 1,
+   "sh": 33
+  },
+  "nazdar": {
+   "l": 1,
+   "st": 1,
+   "sh": 4
+  }
+ },
+ "research": {
+  "ball": {
+   "n": "Sharper bullets",
+   "i": "ammo",
+   "g": "war",
+   "d": "Gunmen hit 5% harder per level",
+   "l": 2
+  },
+  "steel": {
+   "n": "Steel plating",
+   "i": "steel",
+   "g": "war",
+   "d": "War machines get 8% more health per level",
+   "l": 1
+  },
+  "hero": {
+   "n": "Hero training",
+   "i": "xp",
+   "g": "war",
+   "d": "Heroes are 6% stronger per level",
+   "l": 0
+  },
+  "seed": {
+   "n": "Better seeds",
+   "i": "food",
+   "g": "eco",
+   "d": "Farms grow 10% more per level",
+   "l": 3
+  },
+  "trade": {
+   "n": "Bazaar roads",
+   "i": "coin",
+   "g": "eco",
+   "d": "Stalls earn 10% more per level",
+   "l": 1
+  },
+  "press": {
+   "n": "Bullet line",
+   "i": "gear",
+   "g": "eco",
+   "d": "Presses make 10% more per level",
+   "l": 0
+  },
+  "wall": {
+   "n": "Thick walls",
+   "i": "rock",
+   "g": "surv",
+   "d": "Buildings take 6% less damage per level",
+   "l": 1
+  },
+  "medic": {
+   "n": "Field medicine",
+   "i": "med",
+   "g": "surv",
+   "d": "Saves 10% of fallen raiders per level",
+   "l": 0
+  },
+  "scope": {
+   "n": "Range finders",
+   "i": "radar",
+   "g": "surv",
+   "d": "Towers hit 6% harder per level",
+   "l": 0
+  }
+ },
+ "gear": {
+  "helmet": {
+   "n": "Helmet",
+   "l": 2,
+   "d": "+4% fighter health per level",
+   "m": "steel"
+  },
+  "vest": {
+   "n": "Armor vest",
+   "l": 1,
+   "d": "+5% hero health per level",
+   "m": "cloth"
+  },
+  "boots": {
+   "n": "Mountain boots",
+   "l": 1,
+   "d": "+4% faster energy on the road per level",
+   "m": "cloth"
+  },
+  "medal": {
+   "n": "Medal",
+   "l": 0,
+   "d": "+4% loot per level",
+   "m": "silver"
+  }
+ },
+ "roadEnergyCost": {
+  "rifle": 2,
+  "shotgun": 2,
+  "gunner": 3,
+  "sniper": 3,
+  "breaker": 3,
+  "grenadier": 3,
+  "torch": 3,
+  "medic": 3,
+  "technical": 4,
+  "drone": 5,
+  "armor": 6,
+  "launcher": 7,
+  "tank": 8
+ },
+ "roads": {
+  "duhok": {
+   "name": "Road to Duhok",
+   "boss": "ogre",
+   "heroShard": "hemin",
+   "zombiesUnlockedInOrder": [
+    "walker",
+    "hound",
+    "runner",
+    "frost",
+    "crawler",
+    "leaper",
+    "bomber",
+    "shield",
+    "caller"
+   ],
+   "stops": [
+    {
+     "en": "Zakho",
+     "ckb": "زاخۆ",
+     "mapX": 98,
+     "mapY": 88,
+     "weather": "clear",
+     "darkness": 0,
+     "level": 1,
+     "zombies": 17,
+     "waves": 3,
+     "kinds": [
+      "walker"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       420
+      ],
+      [
+       "xp",
+       2
+      ],
+      [
+       "shard:shilan",
+       4
+      ],
+      [
+       "steel",
+       1
+      ],
+      [
+       "silver",
+       1
+      ]
+     ]
+    },
+    {
+     "en": "Batifa",
+     "ckb": "باتیفا",
+     "mapX": 164,
+     "mapY": 81,
+     "weather": "clear",
+     "darkness": 0,
+     "level": 2,
+     "zombies": 22,
+     "waves": 3,
+     "kinds": [
+      "walker",
+      "hound"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       590
+      ],
+      [
+       "xp",
+       3
+      ],
+      [
+       "shard:kawan",
+       5
+      ],
+      [
+       "steel",
+       1
+      ],
+      [
+       "honey",
+       1
+      ]
+     ]
+    },
+    {
+     "en": "Bamarni",
+     "ckb": "بامەرنێ",
+     "mapX": 214,
+     "mapY": 97,
+     "weather": "clear",
+     "darkness": 0,
+     "level": 3,
+     "zombies": 27,
+     "waves": 3,
+     "kinds": [
+      "walker",
+      "hound",
+      "runner"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       760
+      ],
+      [
+       "xp",
+       3
+      ],
+      [
+       "shard:hemin",
+       5
+      ],
+      [
+       "med",
+       1
+      ],
+      [
+       "tea",
+       1
+      ]
+     ]
+    },
+    {
+     "en": "Amedi",
+     "ckb": "ئامێدی",
+     "mapX": 262,
+     "mapY": 100,
+     "weather": "snow",
+     "darkness": 0.2,
+     "level": 4,
+     "zombies": 32,
+     "waves": 4,
+     "kinds": [
+      "walker",
+      "hound",
+      "runner",
+      "frost"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       930
+      ],
+      [
+       "xp",
+       4
+      ],
+      [
+       "shard:hemin",
+       6
+      ],
+      [
+       "molotov",
+       2
+      ],
+      [
+       "pom",
+       2
+      ]
+     ]
+    },
+    {
+     "en": "Akre",
+     "ckb": "ئاکرێ",
+     "mapX": 343,
+     "mapY": 190,
+     "weather": "clear",
+     "darkness": 0,
+     "level": 5,
+     "zombies": 37,
+     "waves": 4,
+     "kinds": [
+      "walker",
+      "hound",
+      "runner",
+      "frost",
+      "crawler"
+     ],
+     "boss": "brute",
+     "reward": [
+      [
+       "coins",
+       1100
+      ],
+      [
+       "xp",
+       4
+      ],
+      [
+       "shard:rojda",
+       6
+      ],
+      [
+       "steel",
+       2
+      ],
+      [
+       "pom",
+       2
+      ]
+     ]
+    },
+    {
+     "en": "Bardarash",
+     "ckb": "بەردەڕەش",
+     "mapX": 279,
+     "mapY": 250,
+     "weather": "dust",
+     "darkness": 0.35,
+     "level": 6,
+     "zombies": 42,
+     "waves": 4,
+     "kinds": [
+      "walker",
+      "runner",
+      "frost",
+      "crawler",
+      "leaper"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       1270
+      ],
+      [
+       "xp",
+       5
+      ],
+      [
+       "shard:hemin",
+       7
+      ],
+      [
+       "grenade",
+       2
+      ],
+      [
+       "saffron",
+       2
+      ]
+     ]
+    },
+    {
+     "en": "Shekhan",
+     "ckb": "شێخان",
+     "mapX": 233,
+     "mapY": 205,
+     "weather": "clear",
+     "darkness": 0,
+     "level": 7,
+     "zombies": 47,
+     "waves": 4,
+     "kinds": [
+      "walker",
+      "frost",
+      "crawler",
+      "leaper",
+      "bomber"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       1440
+      ],
+      [
+       "xp",
+       5
+      ],
+      [
+       "shard:nazdar",
+       7
+      ],
+      [
+       "molotov",
+       2
+      ],
+      [
+       "walnut",
+       2
+      ]
+     ]
+    },
+    {
+     "en": "Zawita",
+     "ckb": "زاویتە",
+     "mapX": 205,
+     "mapY": 148,
+     "weather": "clear",
+     "darkness": 0.8,
+     "level": 8,
+     "zombies": 52,
+     "waves": 5,
+     "kinds": [
+      "walker",
+      "crawler",
+      "leaper",
+      "bomber",
+      "shield"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       1610
+      ],
+      [
+       "xp",
+       6
+      ],
+      [
+       "shard:siyar",
+       8
+      ],
+      [
+       "torch",
+       3
+      ],
+      [
+       "honey",
+       3
+      ]
+     ]
+    },
+    {
+     "en": "Semel",
+     "ckb": "سێمێل",
+     "mapX": 114,
+     "mapY": 176,
+     "weather": "dust",
+     "darkness": 0.4,
+     "level": 9,
+     "zombies": 57,
+     "waves": 5,
+     "kinds": [
+      "walker",
+      "leaper",
+      "bomber",
+      "shield",
+      "caller"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       1780
+      ],
+      [
+       "xp",
+       6
+      ],
+      [
+       "shard:hemin",
+       8
+      ],
+      [
+       "grenade",
+       3
+      ],
+      [
+       "walnut",
+       3
+      ]
+     ]
+    },
+    {
+     "en": "Duhok",
+     "ckb": "دهۆک",
+     "mapX": 159,
+     "mapY": 158,
+     "weather": "ash",
+     "darkness": 0.9,
+     "level": 10,
+     "zombies": 62,
+     "waves": 5,
+     "kinds": [
+      "walker",
+      "bomber",
+      "shield",
+      "caller"
+     ],
+     "boss": "ogre",
+     "reward": [
+      [
+       "coins",
+       1950
+      ],
+      [
+       "xp",
+       7
+      ],
+      [
+       "shard:kawan",
+       9
+      ],
+      [
+       "steel",
+       3
+      ],
+      [
+       "saffron",
+       3
+      ]
+     ]
+    }
+   ]
+  },
+  "erbil": {
+   "name": "Road to Erbil",
+   "boss": "crusher",
+   "heroShard": "zerin",
+   "zombiesUnlockedInOrder": [
+    "walker",
+    "runner",
+    "crawler",
+    "bomber",
+    "spitter",
+    "burner",
+    "shield",
+    "leaper",
+    "armored"
+   ],
+   "stops": [
+    {
+     "en": "Choman",
+     "ckb": "چۆمان",
+     "mapX": 543,
+     "mapY": 216,
+     "weather": "snow",
+     "darkness": 0,
+     "level": 1,
+     "zombies": 17,
+     "waves": 3,
+     "kinds": [
+      "walker"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       420
+      ],
+      [
+       "xp",
+       2
+      ],
+      [
+       "shard:shilan",
+       4
+      ],
+      [
+       "steel",
+       1
+      ],
+      [
+       "silver",
+       1
+      ]
+     ]
+    },
+    {
+     "en": "Rawanduz",
+     "ckb": "ڕەواندز",
+     "mapX": 466,
+     "mapY": 238,
+     "weather": "clear",
+     "darkness": 0,
+     "level": 2,
+     "zombies": 22,
+     "waves": 3,
+     "kinds": [
+      "walker",
+      "runner"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       590
+      ],
+      [
+       "xp",
+       3
+      ],
+      [
+       "shard:kawan",
+       5
+      ],
+      [
+       "steel",
+       1
+      ],
+      [
+       "honey",
+       1
+      ]
+     ]
+    },
+    {
+     "en": "Soran",
+     "ckb": "سۆران",
+     "mapX": 482,
+     "mapY": 200,
+     "weather": "clear",
+     "darkness": 0,
+     "level": 3,
+     "zombies": 27,
+     "waves": 3,
+     "kinds": [
+      "walker",
+      "runner",
+      "crawler"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       760
+      ],
+      [
+       "xp",
+       3
+      ],
+      [
+       "shard:zerin",
+       5
+      ],
+      [
+       "med",
+       1
+      ],
+      [
+       "tea",
+       1
+      ]
+     ]
+    },
+    {
+     "en": "Mergasor",
+     "ckb": "مێرگەسۆر",
+     "mapX": 425,
+     "mapY": 165,
+     "weather": "clear",
+     "darkness": 0.8,
+     "level": 4,
+     "zombies": 32,
+     "waves": 4,
+     "kinds": [
+      "walker",
+      "runner",
+      "crawler",
+      "bomber"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       930
+      ],
+      [
+       "xp",
+       4
+      ],
+      [
+       "shard:hemin",
+       6
+      ],
+      [
+       "molotov",
+       2
+      ],
+      [
+       "pom",
+       2
+      ]
+     ]
+    },
+    {
+     "en": "Harir",
+     "ckb": "هەریر",
+     "mapX": 434,
+     "mapY": 237,
+     "weather": "clear",
+     "darkness": 0,
+     "level": 5,
+     "zombies": 37,
+     "waves": 4,
+     "kinds": [
+      "walker",
+      "runner",
+      "crawler",
+      "bomber",
+      "spitter"
+     ],
+     "boss": "brute",
+     "reward": [
+      [
+       "coins",
+       1100
+      ],
+      [
+       "xp",
+       4
+      ],
+      [
+       "shard:rojda",
+       6
+      ],
+      [
+       "steel",
+       2
+      ],
+      [
+       "pom",
+       2
+      ]
+     ]
+    },
+    {
+     "en": "Shaqlawa",
+     "ckb": "شەقڵاوە",
+     "mapX": 427,
+     "mapY": 274,
+     "weather": "clear",
+     "darkness": 0.3,
+     "level": 6,
+     "zombies": 42,
+     "waves": 4,
+     "kinds": [
+      "walker",
+      "crawler",
+      "bomber",
+      "spitter",
+      "burner"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       1270
+      ],
+      [
+       "xp",
+       5
+      ],
+      [
+       "shard:zerin",
+       7
+      ],
+      [
+       "grenade",
+       2
+      ],
+      [
+       "saffron",
+       2
+      ]
+     ]
+    },
+    {
+     "en": "Koya",
+     "ckb": "کۆیە",
+     "mapX": 491,
+     "mapY": 354,
+     "weather": "clear",
+     "darkness": 0.4,
+     "level": 7,
+     "zombies": 47,
+     "waves": 4,
+     "kinds": [
+      "walker",
+      "bomber",
+      "spitter",
+      "burner",
+      "shield"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       1440
+      ],
+      [
+       "xp",
+       5
+      ],
+      [
+       "shard:nazdar",
+       7
+      ],
+      [
+       "molotov",
+       2
+      ],
+      [
+       "walnut",
+       2
+      ]
+     ]
+    },
+    {
+     "en": "Qushtapa",
+     "ckb": "قوشتەپە",
+     "mapX": 371,
+     "mapY": 378,
+     "weather": "dust",
+     "darkness": 0,
+     "level": 8,
+     "zombies": 52,
+     "waves": 5,
+     "kinds": [
+      "walker",
+      "spitter",
+      "burner",
+      "shield",
+      "leaper"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       1610
+      ],
+      [
+       "xp",
+       6
+      ],
+      [
+       "shard:siyar",
+       8
+      ],
+      [
+       "torch",
+       3
+      ],
+      [
+       "honey",
+       3
+      ]
+     ]
+    },
+    {
+     "en": "Binaslawa",
+     "ckb": "بنەسڵاوە",
+     "mapX": 407,
+     "mapY": 341,
+     "weather": "dust",
+     "darkness": 0.45,
+     "level": 9,
+     "zombies": 57,
+     "waves": 5,
+     "kinds": [
+      "walker",
+      "burner",
+      "shield",
+      "leaper",
+      "armored"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       1780
+      ],
+      [
+       "xp",
+       6
+      ],
+      [
+       "shard:zerin",
+       8
+      ],
+      [
+       "grenade",
+       3
+      ],
+      [
+       "walnut",
+       3
+      ]
+     ]
+    },
+    {
+     "en": "Erbil",
+     "ckb": "هەولێر",
+     "mapX": 366,
+     "mapY": 327,
+     "weather": "ash",
+     "darkness": 0.9,
+     "level": 10,
+     "zombies": 62,
+     "waves": 5,
+     "kinds": [
+      "walker",
+      "shield",
+      "leaper",
+      "armored"
+     ],
+     "boss": "crusher",
+     "reward": [
+      [
+       "coins",
+       1950
+      ],
+      [
+       "xp",
+       7
+      ],
+      [
+       "shard:kawan",
+       9
+      ],
+      [
+       "steel",
+       3
+      ],
+      [
+       "saffron",
+       3
+      ]
+     ]
+    }
+   ]
+  },
+  "slemani": {
+   "name": "Road to Sulaymaniyah",
+   "boss": "brood",
+   "heroShard": "shilan",
+   "zombiesUnlockedInOrder": [
+    "walker",
+    "crawler",
+    "hound",
+    "spitter",
+    "leaper",
+    "bomber",
+    "burner",
+    "caller",
+    "brute"
+   ],
+   "stops": [
+    {
+     "en": "Ranya",
+     "ckb": "ڕانیە",
+     "mapX": 541,
+     "mapY": 311,
+     "weather": "clear",
+     "darkness": 0,
+     "level": 1,
+     "zombies": 17,
+     "waves": 3,
+     "kinds": [
+      "walker"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       420
+      ],
+      [
+       "xp",
+       2
+      ],
+      [
+       "shard:nazdar",
+       4
+      ],
+      [
+       "med",
+       1
+      ],
+      [
+       "tea",
+       1
+      ]
+     ]
+    },
+    {
+     "en": "Qaladze",
+     "ckb": "قەڵادزێ",
+     "mapX": 592,
+     "mapY": 329,
+     "weather": "clear",
+     "darkness": 0,
+     "level": 2,
+     "zombies": 22,
+     "waves": 3,
+     "kinds": [
+      "walker",
+      "crawler"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       590
+      ],
+      [
+       "xp",
+       3
+      ],
+      [
+       "shard:siyar",
+       5
+      ],
+      [
+       "cloth",
+       1
+      ],
+      [
+       "pom",
+       1
+      ]
+     ]
+    },
+    {
+     "en": "Dukan",
+     "ckb": "دووکان",
+     "mapX": 562,
+     "mapY": 391,
+     "weather": "clear",
+     "darkness": 0.35,
+     "level": 3,
+     "zombies": 27,
+     "waves": 3,
+     "kinds": [
+      "walker",
+      "crawler",
+      "hound"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       760
+      ],
+      [
+       "xp",
+       3
+      ],
+      [
+       "shard:shilan",
+       5
+      ],
+      [
+       "gear",
+       1
+      ],
+      [
+       "saffron",
+       1
+      ]
+     ]
+    },
+    {
+     "en": "Chamchamal",
+     "ckb": "چەمچەماڵ",
+     "mapX": 532,
+     "mapY": 492,
+     "weather": "dust",
+     "darkness": 0,
+     "level": 4,
+     "zombies": 32,
+     "waves": 4,
+     "kinds": [
+      "walker",
+      "crawler",
+      "hound",
+      "spitter"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       930
+      ],
+      [
+       "xp",
+       4
+      ],
+      [
+       "shard:kawan",
+       6
+      ],
+      [
+       "steel",
+       2
+      ],
+      [
+       "honey",
+       2
+      ]
+     ]
+    },
+    {
+     "en": "Kalar",
+     "ckb": "کەلار",
+     "mapX": 631,
+     "mapY": 717,
+     "weather": "dust",
+     "darkness": 0.4,
+     "level": 5,
+     "zombies": 37,
+     "waves": 4,
+     "kinds": [
+      "walker",
+      "crawler",
+      "hound",
+      "spitter",
+      "leaper"
+     ],
+     "boss": "brute",
+     "reward": [
+      [
+       "coins",
+       1100
+      ],
+      [
+       "xp",
+       4
+      ],
+      [
+       "shard:zerin",
+       6
+      ],
+      [
+       "gear",
+       2
+      ],
+      [
+       "saffron",
+       2
+      ]
+     ]
+    },
+    {
+     "en": "Darbandikhan",
+     "ckb": "دەربەندیخان",
+     "mapX": 704,
+     "mapY": 597,
+     "weather": "clear",
+     "darkness": 0,
+     "level": 6,
+     "zombies": 42,
+     "waves": 4,
+     "kinds": [
+      "walker",
+      "hound",
+      "spitter",
+      "leaper",
+      "bomber"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       1270
+      ],
+      [
+       "xp",
+       5
+      ],
+      [
+       "shard:shilan",
+       7
+      ],
+      [
+       "molotov",
+       2
+      ],
+      [
+       "silver",
+       2
+      ]
+     ]
+    },
+    {
+     "en": "Sayid Sadiq",
+     "ckb": "سەیدسادق",
+     "mapX": 741,
+     "mapY": 537,
+     "weather": "clear",
+     "darkness": 0.8,
+     "level": 7,
+     "zombies": 47,
+     "waves": 4,
+     "kinds": [
+      "walker",
+      "spitter",
+      "leaper",
+      "bomber",
+      "burner"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       1440
+      ],
+      [
+       "xp",
+       5
+      ],
+      [
+       "shard:rojda",
+       7
+      ],
+      [
+       "molotov",
+       2
+      ],
+      [
+       "honey",
+       2
+      ]
+     ]
+    },
+    {
+     "en": "Penjwen",
+     "ckb": "پێنجوێن",
+     "mapX": 757,
+     "mapY": 470,
+     "weather": "snow",
+     "darkness": 0.2,
+     "level": 8,
+     "zombies": 52,
+     "waves": 5,
+     "kinds": [
+      "walker",
+      "leaper",
+      "bomber",
+      "burner",
+      "caller"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       1610
+      ],
+      [
+       "xp",
+       6
+      ],
+      [
+       "shard:baz",
+       8
+      ],
+      [
+       "molotov",
+       3
+      ],
+      [
+       "honey",
+       3
+      ]
+     ]
+    },
+    {
+     "en": "Chwarta",
+     "ckb": "چوارتا",
+     "mapX": 692,
+     "mapY": 436,
+     "weather": "snow",
+     "darkness": 0.7,
+     "level": 9,
+     "zombies": 57,
+     "waves": 5,
+     "kinds": [
+      "walker",
+      "bomber",
+      "burner",
+      "caller",
+      "brute"
+     ],
+     "boss": null,
+     "reward": [
+      [
+       "coins",
+       1780
+      ],
+      [
+       "xp",
+       6
+      ],
+      [
+       "shard:shilan",
+       8
+      ],
+      [
+       "med",
+       3
+      ],
+      [
+       "walnut",
+       3
+      ]
+     ]
+    },
+    {
+     "en": "Sulaymaniyah",
+     "ckb": "سلێمانی",
+     "mapX": 654,
+     "mapY": 486,
+     "weather": "ash",
+     "darkness": 0.9,
+     "level": 10,
+     "zombies": 62,
+     "waves": 5,
+     "kinds": [
+      "walker",
+      "burner",
+      "caller",
+      "brute"
+     ],
+     "boss": "brood",
+     "reward": [
+      [
+       "coins",
+       1950
+      ],
+      [
+       "xp",
+       7
+      ],
+      [
+       "shard:siyar",
+       9
+      ],
+      [
+       "steel",
+       3
+      ],
+      [
+       "honey",
+       3
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "dailyTasks": [
+  [
+   "road",
+   "Win a road battle",
+   1,
+   20,
+   "flag"
+  ],
+  [
+   "kill",
+   "Kill 60 zombies",
+   60,
+   20,
+   "skull"
+  ],
+  [
+   "raid",
+   "Win a raid or rally",
+   1,
+   20,
+   "sword"
+  ],
+  [
+   "up",
+   "Upgrade a building",
+   1,
+   15,
+   "hammer"
+  ],
+  [
+   "train",
+   "Train 3 fighters",
+   3,
+   15,
+   "helmet"
+  ],
+  [
+   "gather",
+   "Send a truck to gather",
+   1,
+   15,
+   "fuel"
+  ],
+  [
+   "help",
+   "Help your clan",
+   1,
+   10,
+   "medal"
+  ],
+  [
+   "voice",
+   "Join a clan voice room",
+   1,
+   10,
+   "radar"
+  ],
+  [
+   "buy",
+   "Buy from another player",
+   1,
+   10,
+   "coin"
+  ]
+ ],
+ "dailyChests": [
+  [
+   30,
+   "chest1"
+  ],
+  [
+   70,
+   "chest2"
+  ],
+  [
+   110,
+   "chest3"
+  ]
+ ],
+ "hunt": [
+  [
+   100,
+   [
+    [
+     "xp",
+     2
+    ]
+   ]
+  ],
+  [
+   250,
+   [
+    [
+     "chest1",
+     2
+    ]
+   ]
+  ],
+  [
+   500,
+   [
+    [
+     "key",
+     1
+    ],
+    [
+     "coins",
+     800
+    ]
+   ]
+  ],
+  [
+   900,
+   [
+    [
+     "chest2",
+     2
+    ]
+   ]
+  ],
+  [
+   1500,
+   [
+    [
+     "chest3",
+     1
+    ],
+    [
+     "shard:baz",
+     20
+    ]
+   ]
+  ]
+ ],
+ "radar": [
+  {
+   "t": "rescue",
+   "n": "Family in a cellar",
+   "w": "Koya",
+   "l": 3,
+   "men": 4,
+   "dur": 18,
+   "r": [
+    [
+     "coins",
+     240
+    ]
+   ],
+   "pp": 3,
+   "i": "people",
+   "id": 0,
+   "st": 0
+  },
+  {
+   "t": "supply",
+   "n": "Broken army truck",
+   "w": "Taqtaq road",
+   "l": 4,
+   "men": 5,
+   "dur": 24,
+   "r": [
+    [
+     "steel",
+     2
+    ],
+    [
+     "gear",
+     3
+    ],
+    [
+     "ammo",
+     200
+    ]
+   ],
+   "i": "wreck",
+   "id": 1,
+   "st": 0
+  },
+  {
+   "t": "supply",
+   "n": "Pharmacy in the ruins",
+   "w": "Harir",
+   "l": 2,
+   "men": 3,
+   "dur": 14,
+   "r": [
+    [
+     "med",
+     4
+    ],
+    [
+     "xp",
+     2
+    ]
+   ],
+   "i": "med",
+   "id": 2,
+   "st": 0
+  },
+  {
+   "t": "hunt",
+   "n": "Bone Caller nest",
+   "w": "Akre",
+   "l": 6,
+   "r": [
+    [
+     "chest2",
+     1
+    ],
+    [
+     "key",
+     1
+    ]
+   ],
+   "i": "skull",
+   "z": "caller",
+   "id": 3,
+   "st": 0
+  }
+ ],
+ "gatherSites": [
+  {
+   "n": "Wheat fields",
+   "k": "food",
+   "q": 900,
+   "x": 352,
+   "y": 392,
+   "m": [
+    "b",
+    "farm"
+   ],
+   "s": 0.42,
+   "id": 0,
+   "left": 1
+  },
+  {
+   "n": "Fuel depot",
+   "k": "fuel",
+   "q": 6,
+   "x": 440,
+   "y": 322,
+   "m": [
+    "i",
+    "fuel"
+   ],
+   "s": 1.5,
+   "id": 1,
+   "left": 1
+  },
+  {
+   "n": "Scrap yard",
+   "k": "scrap",
+   "q": 1100,
+   "x": 250,
+   "y": 232,
+   "m": [
+    "i",
+    "wreck"
+   ],
+   "s": 1,
+   "id": 2,
+   "left": 1
+  },
+  {
+   "n": "Steel works",
+   "k": "steel",
+   "q": 5,
+   "x": 588,
+   "y": 440,
+   "m": [
+    "i",
+    "steel"
+   ],
+   "s": 1.5,
+   "id": 3,
+   "left": 1
+  },
+  {
+   "n": "Walnut trees",
+   "k": "walnut",
+   "q": 9,
+   "x": 520,
+   "y": 262,
+   "m": [
+    "i",
+    "walnut"
+   ],
+   "s": 1.4,
+   "id": 4,
+   "left": 1
+  },
+  {
+   "n": "Old armory",
+   "k": "ammo",
+   "q": 800,
+   "x": 300,
+   "y": 190,
+   "m": [
+    "b",
+    "ammo"
+   ],
+   "s": 0.55,
+   "id": 5,
+   "left": 1
+  },
+  {
+   "n": "Village market",
+   "k": "cloth",
+   "q": 7,
+   "x": 612,
+   "y": 560,
+   "m": [
+    "i",
+    "cloth"
+   ],
+   "s": 1.4,
+   "id": 6,
+   "left": 1
+  },
+  {
+   "n": "Bee hives",
+   "k": "honey",
+   "q": 5,
+   "x": 190,
+   "y": 122,
+   "m": [
+    "i",
+    "honey"
+   ],
+   "s": 1.4,
+   "id": 7,
+   "left": 1
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+node_modules/
+node_modules
+.wrangler/
+.dev.vars*
+.env*
+# made by build.mjs
+www/
+server/rules.gen.js
+# phone builds and signing keys
+*.apk
+*.aab
+*.ipa
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+*.log
+.DS_Store

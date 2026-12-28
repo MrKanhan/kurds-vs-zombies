@@ -1,0 +1,993 @@
+Shelter hall|هۆڵی پەناگە
+Heart of your base. Its level caps every other building.|دڵی بنکەکەت. ئاستی هیچ بینایەک لە ئاستی ئەو تێناپەڕێت.
+Newroz fire|ئاگری نەورۆز
+Zombies fear fire. Burns slow every zombie nearby.|زۆمبی لە ئاگر دەترسێت. هەموو زۆمبییەکی نزیک خاو دەکاتەوە.
+Guard tower|قوللەی پاسەوان
+A rifle guard who shoots far.|پاسەوانێکی تفەنگدار کە دوور دەپێکێت.
+Machine gun nest|سەنگەری ڕەشاش
+Shreds crowds and eats bullets.|کۆمەڵ لەناو دەبات و فیشەکی زۆر دەوێت.
+Heavy cannon|تۆپی قورس
+One shell stops an Iron Dead.|یەک گوللە مردووی ئاسنین دەوەستێنێت.
+Mortar pit|سەنگەری هاوەن
+Drops shells on crowds far away.|گوللە بەسەر کۆمەڵی دووردا دەبارێنێت.
+Flame tower|قوللەی ئاگرهاوێژ
+Burns everything close to the wall.|هەرچی نزیک شوورا بێت دەیسووتێنێت.
+Rocket battery|مووشەکهاوێژ
+Six rockets in one salvo.|شەش مووشەک بە یەک جار.
+Stone house|خانووی بەردین
+Room for # more people.|جێگای # کەسی تر.
+Farm|کێڵگە
+Grows food for your people.|خۆراک بۆ خەڵکەکەت دەچێنێت.
+Workshop|وەرشە
+Turns ruins into scrap for walls.|وێرانە دەکات بە ئاسن بۆ شوورا.
+Bullet press|کارگەی فیشەک
+Presses new bullets all day.|هەموو ڕۆژەکە فیشەکی نوێ دروست دەکات.
+Clinic|نەخۆشخانە
+Saves half of your fallen guards each night.|هەموو شەوێک نیوەی پاسەوانە کەوتووەکانت ڕزگار دەکات.
+Bazaar stall|دوکانی بازاڕ
+Earns coins and opens the player market.|سکە پەیدا دەکات و بازاڕی یاریزانان دەکاتەوە.
+Storage silos|سایلۆی کۆگا
+Halves the coins you lose if your hall falls.|ئەگەر هۆڵەکەت بکەوێت، تەنها نیوەی سکەکان لەدەست دەدەیت.
+Power station|وێستگەی کارەبا
+Machine guns fire far slower without it.|بەبێ ئەمە ڕەشاشەکان زۆر خاوتر تەقە دەکەن.
+Radio tower|قوللەی ڕادیۆ
+Calls survivors to your shelter.|ڕزگاربووان بۆ پەناگەکەت بانگ دەکات.
+Wall|شوورا
+Slows zombies while your guards shoot.|زۆمبییەکان ڕادەگرێت تا پاسەوانەکانت تەقە دەکەن.
+Gate|دەروازە
+The way in and out.|ڕێگای هاتن و چوون.
+Zombie nest|هێلانەی زۆمبی
+Burn it down and the horde dies.|بیسووتێنە و لەشکرەکە لەناو دەچێت.
+Outpost|مۆڵگە
+Your camp on the road.|مۆڵگەی تۆ لەسەر ڕێگا.
+Barricade|سەنگەر
+Holds the dead in front of your guns.|مردووەکان لەبەردەم چەکەکانت ڕادەگرێت.
+Rifle fighter|تفەنگدار
+Steady all-round shooter.|جێگیر و باش بۆ هەموو شەڕێک.
+Shotgunner|ساچمەزەندار
+Deadly up close. Hits several at once.|لە نزیکەوە کوشندەیە. چەند دانەیەک پێکەوە دەپێکێت.
+Machine gunner|ڕەشاشدار
+Slow, but never stops shooting.|خاوە، بەڵام هەرگیز لە تەقە ناوەستێت.
+Sniper|قەناس
+Hits from very far, but fragile.|لە زۆر دوورەوە دەپێکێت، بەڵام ناسکە.
+Wall breaker|شووراشکێن
+Carries rockets. Blows holes in walls.|مووشەکی پێیە. شوورا دەتەقێنێتەوە.
+Grenadier|نارنجۆکهاوێژ
+Lobs grenades over the wall.|نارنجۆک بەسەر شوورادا دەهاوێژێت.
+Flame fighter|ئاگرهاوێژ
+Burns crowds at close range.|لە نزیکەوە کۆمەڵ دەسووتێنێت.
+Medic|پزیشک
+Heals everyone nearby.|هەموو کەسێکی نزیک چارەسەر دەکات.
+Gun truck|پیکابی چەکدار
+Fast pickup with a heavy machine gun.|پیکابێکی خێرا بە دۆشکەوە.
+Attack drone|درۆنی هێرش
+Flies over walls and drops bombs.|بەسەر شوورادا دەفڕێت و بۆمب بەردەداتەوە.
+Armored carrier|زرێپۆش
+Thick steel and an autocannon.|پۆڵای ئەستوور و تۆپی خێرا.
+Rocket truck|لۆری مووشەک
+Eight rockets from very far away.|هەشت مووشەک لە زۆر دوورەوە.
+Battle tank|تانکی جەنگ
+Crushes walls, bases and Brutes.|شوورا و بنکە و زەبەلاحەکان تێکدەشکێنێت.
+Walker|ڕێکەر
+Runner|ڕاکەر
+Crawler|خشۆک
+Spitter|تفکەر
+Screamer|هاوارکەر
+Digger|هەڵکەنەر
+Brute|زەبەلاح
+Iron Dead|مردووی ئاسنین
+Zuhak|زوحاک
+Ghoul Hound|سەگی مردوو
+Bloater|ئاوساو
+Ember Dead|مردووی پشکۆ
+Frost Dead|مردووی سەهۆڵ
+Shield Dead|مردووی قەڵغاندار
+Leaper|بازدەر
+Bone Caller|بانگکەری ئێسک
+Snow Ogre|دێوی بەفر
+Stone Crusher|بەردشکێن
+Brood Queen|شاژنی هێلانە
+Pistol|دەمانچە
+Light and cheap|سووک و هەرزان
+Hunting rifle|تفەنگی ڕاو
+Straight and steady|ڕاست و جێگیر
+Submachine gun|نیمچە ڕەشاش
+# bullets a tap|# فیشەک بۆ هەر لێدانێک
+Shotgun|ساچمەزەن
+Hits a small group|گرووپێکی بچووک دەپێکێت
+Assault rifle|تفەنگی هێرش
+Strong all round|بۆ هەموو شتێک بەهێزە
+Red dot carbine|تفەنگی خاڵی سوور
+Sniper rifle|تفەنگی قەناس
+One huge hit|یەک لێدانی گەورە
+Machine gun|ڕەشاش
+Grenade launcher|نارنجۆکهاوێژ
+Blasts a wide circle|بازنەیەکی فراوان دەتەقێنێتەوە
+Flamethrower|ئاگرهاوێژ
+Burns whole crowds|کۆمەڵی تەواو دەسووتێنێت
+Rocket launcher|ئاڕپیجی
+Flattens Brutes|زەبەلاحەکان دەخات
+Minigun|مینیگەن
+Box of bullets|سندوقی فیشەک
+Bullet crate|سندوقی گەورەی فیشەک
+Flour and rice|ئارد و برنج
+Scrap bundle|بەستەی ئاسن
+Medicine pack|جانتای دەرمان
+Fuel cans|گاڵۆنی سووتەمەنی
+Rojin|ڕۆژین
+Baran|باران
+Zelal|زەلال
+Dara|دارا
+Hana|هانا
+Serhat|سەرهات
+Lana|لانا
+Aram|ئارام
+Hawre|هاوڕێ
+Zozan|زۆزان
+Karwan|کاروان
+Avin|ئەڤین
+Dilan|دیلان
+Nalin|ناڵین
+Sherko|شێرکۆ
+Shno|شنۆ
+Rebin|ڕێبین
+Gulan|گوڵان
+Bahar|بەهار
+Hejar|هەژار
+Rezan|ڕێزان
+Azad|ئازاد
+Ronahi|ڕۆناهی
+Kawa|کاوە
+Berivan|بێریڤان
+Diyar|دیار
+Peshang|پێشەنگ
+Sirwan|سیروان
+Rozerin|ڕۆژەرین
+Bakhtyar|بەختیار
+Tariq|تاریق
+Shop|دوکان
+Player market|بازاڕی یاریزانان
+Sell|فرۆشتن
+You need # more {}|# {} تر پێویستە
+Coins|سکە
+coins|سکە
+food|خۆراک
+scrap|ئاسن
+bullets|فیشەک
+Get more coins|سکەی زیاتر
+Bullets|فیشەک
+Buy # bullets|کڕینی # فیشەک
+Food|خۆراک
+Scrap|ئاسن
+until dawn|تا بەیانی
+until night|تا شەو
+Night|شەو
+Day|ڕۆژ
+Night #|شەوی #
+Day #|ڕۆژی #
+# zombies attacking. Tap to shoot.|# زۆمبی هێرش دەکەن. پەنجە بنێ بۆ تەقە.
+# zombie attacking. Tap to shoot.|# زۆمبی هێرش دەکات. پەنجە بنێ بۆ تەقە.
+More are coming. Reload now.|زیاتر دێن. ئێستا فیشەک پڕ بکەرەوە.
+Buy bullets|فیشەک بکڕە
+Repair|چاککردنەوە
+Repair #|چاککردنەوە #
+Your wall is broken. Repair it before dark.|شوورات شکاوە. پێش تاریکبوون چاکی بکەرەوە.
+Low on bullets for tonight.|فیشەکی ئەمشەو کەمە.
+Buy # for|# بکڕە بە
+Buy # for #|# بکڕە بە #
+# people have no job.|# کەس بێ کارن.
+Give jobs|کاریان پێ بدە
+A horde holds {}. Free the town.|لەشکرێک {}ی گرتووە. شارەکە ڕزگار بکە.
+Go to the road|بڕۆ بۆ ڕێگا
+A weak horde is near. Raid it for coins.|لەشکرێکی لاواز نزیکە. هێرشی بکە سەر بۆ سکە.
+Raid|هێرش
+Drag it to a free spot|ڕایبکێشە بۆ شوێنێکی بەتاڵ
+Place|دایبنێ
+Cancel|هەڵوەشاندنەوە
+# damage a second|# زیان لە چرکەیەکدا
++# {} a minute|+# {} لە خولەکێکدا
+Building…|دروست دەکرێت…
+Finish now|ئێستا تەواوی بکە
+Upgrade all walls|هەموو شوورا بەرز بکەرەوە
+Upgrade|پەرەپێدان
+Trade|بازرگانی
+People|خەڵک
+Machines|ئامێر
+Move|جێگۆڕکێ
+Close|داخستن
+Level #|ئاستی #
+Level|ئاست
+Health|تەندروستی
+Power|هێز
+Range|مەودا
+Workshop level # first|سەرەتا وەرشەی ئاستی #
+ready|ئامادەیە
+Build|بنیاتنان
+Train|ڕاهێنان
+Less|کەمتر
+More|زیاتر
+Defense|بەرگری
+Economy|ئابووری
+Max reached|گەیشتە سنوور
+# of # built|# لە # دروستکراوە
+Walls|شوورا
+Wood, stone, brick, then steel. All walls upgrade together.|دار، بەرد، خشت، پاشان پۆڵا. هەموو شوورا پێکەوە بەرز دەبنەوە.
+Army|سوپا
+Guns|چەک
+Gunmen|چەکدار
+War machines|ئامێری جەنگ
+Night defense|بەرگریی شەو
+damage|زیان
+In your hands|لە دەستتدایە
+Equip|هەڵیبگرە
+Not owned|نیتە
+# in your army|# لە سوپاکەتدا
+None yet|هێشتا نییە
+Get|بیکڕە
+Choose who fights at home when night falls. Anyone who dies on the wall is gone. Everyone can still join a raid by day.|هەڵبژێرە کێ بە شەو لە ماڵەوە شەڕ بکات. ئەوەی لەسەر شوورا بمرێت ناگەڕێتەوە. بە ڕۆژ هەموویان دەتوانن بچنە هێرش.
+Bazaar|بازاڕ
+Sell your items|کاڵاکانت بفرۆشە
+You have #|# دانەت هەیە
+Sold by {}|فرۆشیار: {}
+Everything is sold. New offers arrive at dawn.|هەمووی فرۆشرا. کاڵای نوێ بەیانی دێت.
+# coins|# سکە
+Take back|وەریبگرەوە
+Nothing yet. Pick an item and set a price.|هێشتا هیچ نییە. کاڵایەک هەڵبژێرە و نرخی دابنێ.
+Amount #|بڕ #
+Price in coins #|نرخ بە سکە #
+Amount|بڕ
+Price in coins|نرخ بە سکە
+Put on sale|بیخەرە فرۆشتن
+The city keeps #% tax.|شار #٪ باج وەردەگرێت.
+On sale now|ئێستا لە فرۆشتندایە
+Your people|خەڵکەکەت
+Guards|پاسەوان
+Fight inside the walls|لەناو شوورادا شەڕ دەکەن
+Farmers|جووتیار
+Grow food|خۆراک دەچێنن
+Scavengers|گەڕیدە
+Bring back scrap|ئاسن دەهێننەوە
+Bullet makers|فیشەکساز
+Press bullets|فیشەک دروست دەکەن
+Builders|وەستا
+Finish upgrades faster|بنیاتنان خێراتر تەواو دەکەن
+of # beds full|لە # جێگا پڕن
+without a job|بێ کار
+food eaten a day|خۆراک لە ڕۆژێکدا دەخورێت
+People join a safe base. A radio tower, food and strong walls bring more each dawn.|خەڵک دێنە بنکەی پارێزراو. قوللەی ڕادیۆ و خۆراک و شوورای بەهێز هەموو بەیانییەک زیاتر دەهێنێت.
+Send a radio call|بانگەوازی ڕادیۆ
+Castles|قەڵاکان
+Duhok|دهۆک
+Erbil|هەولێر
+Sulaymaniyah|سلێمانی
+Halabja|هەڵەبجە
+Preview day # as winner|ڕۆژی # وەک براوە ببینە
+Your base is in {}, so you compete there.|بنکەکەت لە {}ە، بۆیە لەوێ پێشبڕکێ دەکەیت.
+{}, {} in Kurdish|{}
+Claimed in # days|لە # ڕۆژدا دەگیرێت
+After one month, the most powerful player in the city takes the castle and governs everyone in it.|دوای یەک مانگ، بەهێزترین یاریزانی شار قەڵاکە دەگرێت و فەرمانڕەوایی هەمووان دەکات.
+Survival book|کتێبی مانەوە
+Story|چیرۆک
+Zombies|زۆمبی
+One month|یەک مانگ
+How to play|چۆن یاری بکەم
+Slow, but comes in crowds.|خاوە، بەڵام بە کۆمەڵ دێت.
+Fast. Reaches the wall first.|خێرایە. یەکەم کەس دەگاتە شوورا.
+Low and hard to hit.|نزمە و پێکانی ئەستەمە.
+Spits acid over the wall.|تێزاب بەسەر شوورادا دەهاوێژێت.
+Her scream makes others faster.|هاوارەکەی ئەوانی تر خێراتر دەکات.
+Digs under walls.|ژێر شوورا هەڵدەکەنێت.
+Wears riot armor. Use rockets.|زرێی لەبەردایە. مووشەک بەکاربهێنە.
+Smashes a wall in a few hits.|بە چەند لێدانێک شوورا دەڕووخێنێت.
+Runs in packs. Faster than anyone.|بە گەلە ڕادەکات. لە هەمووان خێراترە.
+Bursts when it dies. Shoot it far away.|کە دەمرێت دەتەقێتەوە. لە دوورەوە بیپێکە.
+Jumps over your walls.|بەسەر شووراکانتدا باز دەدات.
+Burns what it touches. Fire does not hurt it.|دەست لە هەرچی بدات دەیسووتێنێت. ئاگر کاری تێناکات.
+Its cold hands slow your fighters.|دەستە ساردەکانی جەنگاوەرەکانت خاو دەکەنەوە.
+Bullets bounce off. Use fire or grenades.|فیشەک کاری تێناکات. ئاگر یان نارنجۆک بەکاربهێنە.
+Raises new dead every few seconds.|هەر چەند چرکەیەک مردووی نوێ هەڵدەستێنێتەوە.
+Boss of the road to Duhok. Freezes a whole group.|سەرکردەی ڕێگای دهۆک. گرووپێکی تەواو دەیبەستێت.
+Boss of the road to Erbil. Stone fists hit everyone near.|سەرکردەی ڕێگای هەولێر. مشتی بەردینی لە هەموو نزیکەکان دەدات.
+Boss of the road to Sulaymaniyah. Calls ghoul hounds.|سەرکردەی ڕێگای سلێمانی. سەگە مردووەکان بانگ دەکات.
+The serpent king. Comes on night #.|پاشای مارەکان. شەوی # دێت.
+From night #|لە شەوی #ـەوە
+Road boss|سەرکردەی ڕێگا
+Speed|خێرایی
+Damage|زیان
+Week #|هەفتەی #
+Week #, now|هەفتەی #، ئێستا
+Weeks # and #|هەفتەی # و #
+First fires|یەکەم ئاگر
+Land at a random place. Build walls, light the Newroz fire and take in people.|لە شوێنێکی هەڕەمەکی دادەبەزیت. شوورا دروست بکە، ئاگری نەورۆز دابگیرسێنە و خەڵک وەربگرە.
+The roads open|ڕێگاکان دەکرێنەوە
+Trade with other players. Raid hordes and enemy bases. Runners and spitters appear.|لەگەڵ یاریزانان بازرگانی بکە. هێرش بکە سەر لەشکر و بنکەی دوژمن. ڕاکەر و تفکەر دەردەکەون.
+The hungry weeks|هەفتەکانی برسێتی
+Food runs short and raids pay double. Diggers go under weak walls.|خۆراک کەم دەبێت و هێرش دوو ئەوەندە دەدات. هەڵکەنەرەکان لە ژێر شوورای لاوازەوە دێن.
+Race for the castles|پێشبڕکێی قەڵاکان
+Each city ranks its strongest players. Iron Dead and Brutes come every night.|هەر شارێک بەهێزترین یاریزانەکانی ڕیز دەکات. مردووی ئاسنین و زەبەلاح هەموو شەوێک دێن.
+Zuhak wakes|زوحاک هەڵدەستێت
+Every player in a city fights the boss together. The most powerful one takes the castle.|هەموو یاریزانانی شار پێکەوە لەگەڵ سەرکردەکە دەجەنگن. بەهێزترینیان قەڵاکە دەگرێت.
+Skip to dawn|بازدان بۆ بەیانی
+Skip to nightfall|بازدان بۆ شەو
+# minutes of day.|# خولەک ڕۆژ.
+Collect coins, build, trade, train and raid. Twist two fingers to turn the camera.|سکە کۆبکەرەوە، بنیات بنێ، بازرگانی بکە، ڕابهێنە و هێرش بکە. بۆ سووڕاندنی کامێرا دوو پەنجە بسووڕێنە.
+# minutes of night.|# خولەک شەو.
+Tap zombies to shoot, or hold to keep firing. Your towers, gunmen and war machines fight beside you.|پەنجە لە زۆمبی بدە بۆ تەقە، یان ڕایبگرە بۆ تەقەی بەردەوام. قوللە و چەکدار و ئامێرەکانت لەگەڵت شەڕ دەکەن.
+Dawn.|بەیانی.
+Count your losses, welcome new people and repair.|زیانەکانت بژمێرە، پێشوازی لە خەڵکی نوێ بکە و چاک بکەرەوە.
+The road.|ڕێگا.
+Ten towns lead to each city. Place fighters with energy, and tap a glowing hero to use the skill.|دە شارۆچکە دەگەنە هەر شارێک. بە وزە جەنگاوەر دابنێ، و پەنجە لە پاڵەوانی درەوشاوە بدە بۆ توانا تایبەتەکەی.
+The clan.|کلان.
+Talk in a voice room and start a rally so two to five players attack together.|لە ژووری دەنگی قسە بکە و هێرشی هاوبەش دەست پێ بکە، با دوو تا پێنج یاریزان پێکەوە هێرش بکەن.
+Demo clock|کاتژمێری نموونە
+The real game runs at #×. This demo runs faster so you can see a whole day.|یارییە ڕاستەقینەکە بە #× دەڕوات. ئەم نموونەیە خێراترە تا ڕۆژێکی تەواو ببینیت.
+Speed #×|خێرایی #×
+Other players, offers and rankings here are sample data.|یاریزانان و کاڵا و ڕیزبەندییەکانی ئێرە تەنها نموونەن.
+The night Zuhak came back|ئەو شەوەی زوحاک گەڕایەوە
+In the old story, Kawa the blacksmith struck down the serpent king Zuhak and lit a fire on the mountain. That fire became Newroz.|لە چیرۆکە کۆنەکەدا، کاوەی ئاسنگەر زوحاکی پاشای مارەکانی کوشت و لەسەر چیا ئاگری کردەوە. ئەو ئاگرە بوو بە نەورۆز.
+Now the dead walk from the lowlands to the peaks, and something with two snakes on its shoulders is calling them. Erbil, Duhok and Sulaymaniyah went dark in one night.|ئێستا مردووەکان لە گەرمیانەوە تا لووتکەکان دەڕۆن، و شتێک بە دوو مار لەسەر شانی بانگیان دەکات. هەولێر و دهۆک و سلێمانی لە یەک شەودا تاریک بوون.
+You wake somewhere in Kurdistan with one rifle, a few people and a torch. Light the fire. Hold the wall. Take back the castles.|لە شوێنێکی کوردستان بەئاگا دێیتەوە، بە یەک تفەنگ و چەند کەسێک و مەشخەڵێک. ئاگرەکە دابگیرسێنە. شوورا بپارێزە. قەڵاکان وەربگرەوە.
+Players are angry. Rebels gather.|یاریزانان تووڕەن. یاخیبووان کۆدەبنەوە.
+Players accept this.|یاریزانان بەمە ڕازین.
+Night curfew|قەدەغەی هاتوچۆی شەو
+# city guards join every base at night|بە شەو # پاسەوانی شار دێنە هەر بنکەیەک
+City truce|ئاگربەستی شار
+Nobody inside this city can raid another|لەم شارەدا کەس ناتوانێت هێرش بکاتە سەر کەسی تر
+Zombie bounty|خەڵاتی زۆمبی
+The treasury pays # extra coins a kill|گەنجینە بۆ هەر زۆمبییەک # سکەی زیادە دەدات
+Governor {}|فەرمانڕەوا {}
+{}, preview of day #|{}، پێشبینینی ڕۆژی #
+Crush the rebel camp|کەمپی یاخیبووان تێکبشکێنە
+City treasury|گەنجینەی شار
+Pay city guards|مووچەی پاسەوانان بدە
+Market tax|باجی بازاڕ
+City laws|یاساکانی شار
+You land near {}|لە نزیک {} دادەبەزیت
+This is {} province.|ئێرە پارێزگای {}یە.
+The strongest player here will hold {} at the end of the month.|بەهێزترین یاریزانی ئێرە لە کۆتایی مانگدا {} دەگرێت.
+Light the fire|ئاگرەکە دابگیرسێنە
+Zombie horde|لەشکری زۆمبی
+Player base|بنکەی یاریزان
+Attack horde|هێرش بۆ لەشکر
+Raid base|هێرش بۆ بنکە
+{}, level #|{}، ئاستی #
+Loot|دەسکەوت
+Your chance|دەرفەتی تۆ
+Rally with clan|هێرشی هاوبەش لەگەڵ کلان
+Rifle|تفەنگدار
+Gunner|ڕەشاش
+Breaker|شووراشکێن
+Grenade|نارنجۆک
+Flame|ئاگر
+Truck|پیکاب
+Drone|درۆن
+Carrier|زرێپۆش
+Rockets|مووشەک
+Tank|تانک
+Zuhak is here. Everyone to the wall!|زوحاک هات. هەمووتان بۆ سەر شوورا!
+Night falls. They are coming.|شەو داهات. وا دێن.
+Sold for # coins: {}|بە # سکە فرۆشرا: {}
+Dawn of day #. Your base needs you.|بەیانیی ڕۆژی #. بنکەکەت پێویستی بە تۆیە.
+people lost|کەس لەدەستچوو
+people joined|کەس هاتن
+# structures fell.|# بینا ڕووخا.
+# structure fell.|# بینا ڕووخا.
+Every structure still stands.|هەموو بیناکان هێشتا لەسەر پێن.
+You lost {} on the wall.|لەسەر شوورا {} لەدەست دا.
+{} and {}|{} و {}
+# fighters|# جەنگاوەر
+# fighter|# جەنگاوەر
+# war machines|# ئامێری جەنگ
+# war machine|# ئامێری جەنگ
+# new people followed your fire here.|# کەسی نوێ بەدوای ئاگرەکەتدا هاتن.
+Repair everything|هەمووی چاک بکەرەوە
+You survived the night|لە شەوەکە ڕزگارت بوو
+killed|کوژراو
+fired|تەقێنراو
+Repairs will cost # coins.|چاککردنەوە # سکەی دەوێت.
+Look around|سەیری دەوروبەر بکە
+{} destroyed|{} ڕووخا
+Your shelter hall fell|هۆڵی پەناگەکەت کەوت
+The dead took #% of your coins. Your people hid in the hills and will return at dawn.|مردووەکان #٪ی سکەکانتیان برد. خەڵکەکەت لە چیا خۆیان شاردەوە و بەیانی دەگەڕێنەوە.
+Wait for dawn|چاوەڕێی بەیانی بە
+Nothing is damaged|هیچ شتێک تێکنەچووە
+You have no coins|سکەت نییە
+Repaired what you could afford|ئەوەندەی سکەت هەبوو چاک کرایەوە
+Everything repaired|هەمووی چاک کرایەوە
+Walls are at the top level|شوورا لە بەرزترین ئاستدایە
+Walls are now level #|شوورا ئێستا ئاستی #ـە
+Upgrade your shelter hall first|سەرەتا هۆڵی پەناگەکەت بەرز بکەرەوە
+Repair it first|سەرەتا چاکی بکەرەوە
+Already at the top level|لە بەرزترین ئاستدایە
+{} repaired|{} چاک کرایەوە
+Your bullet store is full|کۆگای فیشەکەکەت پڕە
++# bullets|+# فیشەک
+That spot is taken|ئەو شوێنە گیراوە
+{} equipped|{} هەڵگیرا
+Top level|بەرزترین ئاست
+{} is now level #|{} ئێستا ئاستی #ـە
+{} bought|{} کڕدرا
+Bought from {}|لە {} کڕدرا
+You do not have that many|ئەوەندەت نییە
+You can sell # things at once|دەتوانیت # شت پێکەوە بفرۆشیت
+On sale. Other players can buy it now.|لە فرۆشتندایە. ئێستا یاریزانانی تر دەتوانن بیکڕن.
+Everyone has a job|هەموو کەس کاری هەیە
+No free beds. Build a stone house.|جێگای بەتاڵ نییە. خانووی بەردین دروست بکە.
+# people heard you and came|# کەس دەنگتیان بیست و هاتن
+# person heard you and came|# کەس دەنگتی بیست و هات
+You now govern {}|ئێستا تۆ فەرمانڕەوای {}یت
+# city guards joined your squad|# پاسەوانی شار هاتنە ناو دەستەکەت
+Rebel camp of Baran|کەمپی یاخیبووانی باران
+Your city truce forbids this raid|ئاگربەستی شار ڕێگە لەم هێرشە دەگرێت
+Settings|ڕێکخستنەکان
+Language|زمان
+Sound|دەنگ
+On|کراوە
+Off|کوژاوە
+No bullets. Buy some now.|فیشەک نەما. ئێستا بکڕە.
+A gift from your people|دیارییەک لە خەڵکەکەتەوە
+They found this in the ruins and want you to have it.|ئەمەیان لە وێرانەکاندا دۆزییەوە و دەیانەوێت بۆ تۆ بێت.
+Kawan|کاوان
+The blacksmith|ئاسنگەرەکە
+Fighter|شەڕڤان
+Forge slam|زەبری ئاسنگەر
+Strikes the ground and crushes every zombie around him.|لە زەوی دەدات و هەموو زۆمبییەکی دەوروبەری تێکدەشکێنێت.
+Rojda|ڕۆژدا
+Eyes of the mountain|چاوی چیا
+Shooter|نیشانشکێن
+One breath|یەک هەناسە
+One perfect shot at the strongest enemy.|یەک تەقەی تەواو بۆ بەهێزترین دوژمن.
+Siyar|سیار
+The horseman|سوارەکە
+Rider|سوار
+Cavalry charge|هێرشی سوارە
+Tramples enemies and speeds up everyone near him.|دوژمن پێشێل دەکات و هاوڕێ نزیکەکانی خێرا دەکات.
+Zerin|زێرین
+Field doctor|پزیشکی مەیدان
+Field hospital|نەخۆشخانەی مەیدان
+Heals half the health of all your fighters.|نیوەی تەندروستیی هەموو جەنگاوەرەکانت دەگەڕێنێتەوە.
+Baz|باز
+The falcon|بازەکە
+Rocket rain|بارانی مووشەک
+Fires eight rockets across the battlefield.|هەشت مووشەک بەسەر مەیدانەکەدا دەهاوێژێت.
+Shilan|شیلان
+Iron storm|زریانی ئاسن
+Bullet storm|زریانی فیشەک
+Shoots three times faster for six seconds.|بۆ شەش چرکە سێ جار خێراتر تەقە دەکات.
+Hemin|هێمن
+The engineer|ئەندازیارەکە
+Drone launch|هەڵدانی درۆن
+Sends up an attack drone that fights beside you.|درۆنێکی هێرش هەڵدەدات کە لەگەڵت شەڕ دەکات.
+Nazdar|نازدار
+Night rider|سواری شەو
+Smoke ride|سواری دووکەڵ
+Blinds and slows every enemy around her.|هەموو دوژمنێکی دەوروبەری کوێر و خاو دەکات.
+Guardian eagle|هەڵۆی پاسەوان
+Eagle|هەڵۆ
+Sharper bullets|فیشەکی تیژتر
+Gunmen hit #% harder per level|چەکدار بۆ هەر ئاستێک #٪ بەهێزتر لێدەدات
+Steel plating|زرێی پۆڵا
+War machines get #% more health per level|ئامێری جەنگ بۆ هەر ئاستێک #٪ بەرگەگرتر دەبێت
+Hero training|ڕاهێنانی پاڵەوان
+Heroes are #% stronger per level|پاڵەوان بۆ هەر ئاستێک #٪ بەهێزتر دەبێت
+Better seeds|تۆوی باشتر
+Farms grow #% more per level|کێڵگە بۆ هەر ئاستێک #٪ زیاتر دەدات
+Bazaar roads|ڕێگای بازاڕ
+Stalls earn #% more per level|دوکان بۆ هەر ئاستێک #٪ زیاتر پەیدا دەکات
+Bullet line|هێڵی فیشەک
+Presses make #% more per level|کارگە بۆ هەر ئاستێک #٪ زیاتر دروست دەکات
+Thick walls|شوورای ئەستوور
+Buildings take #% less damage per level|بینا بۆ هەر ئاستێک #٪ کەمتر زیانی پێدەگات
+Field medicine|دەرمانی مەیدان
+Saves #% of fallen raiders per level|بۆ هەر ئاستێک #٪ی کەوتووانی هێرش ڕزگار دەکات
+Range finders|مەوداپێو
+Towers hit #% harder per level|قوللە بۆ هەر ئاستێک #٪ بەهێزتر لێدەدات
+Helmet|کڵاوی ئاسنین
++#% fighter health per level|+#٪ تەندروستیی جەنگاوەر بۆ هەر ئاستێک
+Armor vest|زرێپۆشاک
++#% hero health per level|+#٪ تەندروستیی پاڵەوان بۆ هەر ئاستێک
+Mountain boots|پۆتینی چیا
++#% faster energy on the road per level|+#٪ وزەی خێراتر لە ڕێگا بۆ هەر ئاستێک
+Medal|میدالیا
++#% loot per level|+#٪ دەسکەوت بۆ هەر ئاستێک
+Fire bottle|شووشەی ئاگر
+Air strike|لێدانی ئاسمانی
+Medicine|دەرمان
+Newroz torch|مەشخەڵی نەورۆز
+Your guns and towers eat these all night.|چەک و قوللەکانت هەموو شەوەکە بەکاری دەهێنن.
+Two meals a day for everyone.|ڕۆژی دوو ژەم بۆ هەمووان.
+Upgrades walls.|بۆ بەرزکردنەوەی شوورا.
+Heals fighters in battle.|لە شەڕدا جەنگاوەران چارەسەر دەکات.
+Fuel can|گاڵۆنی سووتەمەنی
+Trucks need it to gather on the map.|لۆرییەکان بۆ کۆکردنەوە لەسەر نەخشە پێویستیانە.
+Gun parts|پارچەی چەک
+For research and gear.|بۆ توێژینەوە و کەلوپەل.
+Steel bars|شیشی پۆڵا
+For your helmet.|بۆ کڵاوەکەت.
+Kurdish cloth|قوماشی کوردی
+For your vest and boots.|بۆ زرێپۆشاک و پۆتینەکەت.
+Truck battery|پاتری لۆری
+Finishes a radar mission at once.|یەکسەر ئەرکێکی ڕادار تەواو دەکات.
+Throw it in battle. Hits a circle.|لە شەڕدا بیهاوێژە. بازنەیەک دەپێکێت.
+Burns the ground for five seconds.|پێنج چرکە زەوییەکە دەسووتێنێت.
+Nine bombs on one spot.|نۆ بۆمب لە یەک شوێن.
+Fire scares the dead. They slow down.|ئاگر مردووەکان دەترسێنێت. خاو دەبنەوە.
+Kilim rug|بەڕەی کوردی
+Woven by hand. Traders love it.|دەستچنە. بازرگانان حەزی لێدەکەن.
+Mountain honey|هەنگوینی چیا
+From the high villages.|لە گوندە بەرزەکانەوە.
+Glass of tea|پیاڵە چا
+No deal without tea.|بێ چا مامەڵە نییە.
+Pomegranate|هەنار
+Sweet, red and rare in winter.|شیرین و سوور، زستانان دەگمەنە.
+Silver necklace|ملوانکەی زیو
+Old silver. Also makes a medal.|زیوی کۆن. میدالیاشی لێ دروست دەکرێت.
+Walnuts|گوێز
+From Hawraman trees.|لە دارەکانی هەورامانەوە.
+Saffron|زەعفەران
+Worth more than bullets.|لە فیشەک بەنرختر.
+Hourglass|کاتژمێری لمین
+Finishes a building or research at once.|یەکسەر بینایەک یان توێژینەوەیەک تەواو دەکات.
+Hero book|کتێبی پاڵەوان
+Levels up heroes.|ئاستی پاڵەوان بەرز دەکاتەوە.
+Radio key|کلیلی ڕادیۆ
+Calls a hero on the radio tower.|لە قوللەی ڕادیۆوە پاڵەوانێک بانگ دەکات.
+Wooden chest|سندوقی دارین
+Open it for supplies.|بیکەرەوە بۆ پێداویستی.
+Iron chest|سندوقی ئاسنین
+Better supplies and a hero book.|پێداویستیی باشتر و کتێبێکی پاڵەوان.
+Royal chest|سندوقی شاهانە
+Rare goods and hero shards.|کاڵای دەگمەن و پارچەی پاڵەوان.
+Grenades|نارنجۆک
+Fire bottles|شووشەی ئاگر
+Hero books|کتێبی پاڵەوان
+{} shards|پارچەکانی {}
+shards|پارچە
+Collect|وەرگرتن
+Win a road battle|شەڕێکی ڕێگا ببەرەوە
+Kill # zombies|# زۆمبی بکوژە
+Win a raid or rally|هێرشێک یان هێرشێکی هاوبەش ببەرەوە
+Upgrade a building|بینایەک بەرز بکەرەوە
+Train # fighters|# جەنگاوەر ڕابهێنە
+Send a truck to gather|لۆرییەک بنێرە بۆ کۆکردنەوە
+Help your clan|یارمەتیی کلانەکەت بدە
+Join a clan voice room|بچۆ ژوورێکی دەنگیی کلان
+Buy from another player|لە یاریزانێکی تر بکڕە
+Family in a cellar|خێزانێک لە ژێرزەمین
+Broken army truck|لۆریی سەربازیی شکاو
+Taqtaq road|ڕێگای تەقتەق
+Pharmacy in the ruins|دەرمانخانەی ناو وێرانە
+Bone Caller nest|هێلانەی بانگکەری ئێسک
+Wheat fields|کێڵگەی گەنم
+Fuel depot|کۆگای سووتەمەنی
+Scrap yard|گۆڕەپانی ئاسن
+Steel works|کارگەی پۆڵا
+Walnut trees|دارگوێز
+Old armory|جبەخانەی کۆن
+Village market|بازاڕی گوند
+Bee hives|پلوورەی هەنگ
+Your truck is back: +# {}|لۆرییەکەت گەڕایەوە: +# {}
+Radar mission done: {}|ئەرکی ڕادار تەواو بوو: {}
+Research done: {}|توێژینەوە تەواو بوو: {}
+Zagros Wolves|گورگەکانی زاگرۆس
+Citadel Guard|پاسەوانی قەڵا
+Mountain Eagles|هەڵۆکانی چیا
+Tea House Heroes|پاڵەوانانی چایخانە
+Kurdistan Lions|شێرەکانی کوردستان
+Leader|سەرۆک
+Officer|ئەفسەر
+Member|ئەندام
+Clan created: {}|کلان دروست بوو: {}
+You joined {}|چوویتە ناو {}
+War room|ژووری جەنگ
+Night watch|پاسەوانیی شەو
+Tea house|چایخانە
+Who is awake? The horde at Koya is big.|کێ بەئاگایە؟ لەشکرەکەی کۆیە گەورەیە.
+I am sending my tank now.|ئێستا تانکەکەم دەنێرم.
+Wait for my signal, then attack together.|چاوەڕێی ئاماژەم بن، پاشان پێکەوە هێرش دەکەین.
+Good shot! Keep firing.|باش بوو! بەردەوام بە لە تەقە.
+My wall is broken. Can someone help?|شووراکەم شکاوە. کەس هەیە یارمەتیم بدات؟
+Start a rally on that base, I will join.|هێرشی هاوبەش بکە سەر ئەو بنکەیە، منیش دێم.
+The tea is ready, brothers and sisters.|چا ئامادەیە، خوشک و برایان.
+Look out, a Bloater is coming!|وریا بن، ئاوساوێک دێت!
+I have two rockets left.|دوو مووشەکم ماوە.
+Night falls in two minutes. Buy bullets.|دوو خولەکی تر شەو دادێت. فیشەک بکڕن.
+Hold the line!|خۆتان ڕابگرن!
+Rockets on the big one!|مووشەک بۆ گەورەکە!
+I am on the left side.|من لە لای چەپم.
+Heal me, please!|تکایە چارەسەرم بکە!
+Push now, all together!|ئێستا بڕۆن، هەموو پێکەوە!
+Boss is almost dead!|سەرکردەکە خەریکە دەمرێت!
+{} joined the voice room|{} هاتە ژووری دەنگی
+Mute microphone|کپکردنی مایک
+Unmute microphone|کردنەوەی مایک
+Voice sound|دەنگی ژوور
+Leave voice|دەرچوون لە دەنگ
+Microphone works. Speak and your picture lights up.|مایک کار دەکات. قسە بکە، وێنەکەت دەدرەوشێتەوە.
+The browser did not allow the microphone here|وێبگەڕەکە لێرە ڕێگەی بە مایک نەدا
+Welcome! Read the rally list every evening.|بەخێربێیت! هەموو ئێوارەیەک لیستی هێرشەکان ببینە.
+I need # scrap for my wall.|بۆ شووراکەم # ئاسنم پێویستە.
+Raid tonight on the level # base?|ئەمشەو هێرش بکەینە سەر بنکەی ئاست #؟
+I am in. Voice room in five minutes.|من لەگەڵم. پێنج خولەکی تر لە ژووری دەنگی.
+Yes, I am coming.|بەڵێ، وا دێم.
+Good idea!|بیرۆکەیەکی باشە!
+Send me the place on the map.|شوێنەکەم لەسەر نەخشە بۆ بنێرە.
+Later, I am eating.|دواتر، نان دەخۆم.
+Join the war room and we talk.|وەرە ژووری جەنگ با قسە بکەین.
+Hello everyone|سڵاو لە هەمووان
+Need help|یارمەتیم دەوێت
+Rally now?|ئێستا هێرش بکەین؟
+Good night|شەو باش
+Write to your clan|بۆ کلانەکەت بنووسە
+Send|ناردن
+Quarry horde|لەشکری کانەبەرد
+Base of {}|بنکەی {}
+Waiting|چاوەڕوانی
+# players attack together. Everyone gets the full loot.|# یاریزان پێکەوە هێرش دەکەن. هەمووان دەسکەوتی تەواو وەردەگرن.
+At least two players are needed. Your clan sees this rally now.|لانیکەم دوو یاریزان پێویستە. کلانەکەت ئێستا ئەم هێرشە دەبینێت.
+Rally starts in|هێرشی هاوبەش دەست پێ دەکات لە
+Leave rally|دەرچوون
+Attack now|ئێستا هێرش بکە
+{} arrived with a squad|{} بە دەستەیەکەوە گەیشت
+Heroes|پاڵەوانان
+Your gear|کەلوپەلت
+It circles over your base and dives at the dead. It flies with you into every battle.|بەسەر بنکەکەتدا دەسووڕێتەوە و هەڵدەکوتێتە سەر مردووەکان. لەگەڵت دێتە هەموو شەڕێک.
+Feed|خواردنی بدەرێ
+At level # its dive hits a wider circle.|لە ئاستی # بازنەیەکی فراوانتر دەپێکێت.
+Craft|دروستکردن
+Leave the team|لە تیم دەربچێت
+Join the team|بێتە ناو تیم
+Star up|ئەستێرە زیاد بکە
+Call this hero|ئەم پاڵەوانە بانگ بکە
+Collect # shards|# پارچە کۆبکەرەوە
+# / # shards|# / # پارچە
+Radio call|بانگی ڕادیۆ
+# of # in the team. Same type gives up to #% more strength.|# لە # لە تیمدان. هەمان جۆر تا #٪ هێزی زیاتر دەدات.
+Bag|جانتا
+All|هەموو
+Battle|شەڕ
+Materials|کەرەستە
+Trade goods|کاڵای بازرگانی
+Boosts|هاندەر
+Chests|سندوق
+Open|بیکەرەوە
+Use|بەکاری بهێنە
+Sell it|بیفرۆشە
+Take it to battle|بیبە بۆ شەڕ
+Research|توێژینەوە
+War|جەنگ
+Survival|مانەوە
+Max|تەواو
+Quests|ئەرکەکان
+Daily tasks|ئەرکی ڕۆژانە
+Radar missions|ئەرکی ڕادار
+Zombie hunt|ڕاوی زۆمبی
+Chest at # points|سندوق لە # خاڵ
+Done|تەواو
+Claim +#|وەرگرتن +#
+Go|بڕۆ
+Back in|دەگەڕێتەوە لە
+Squad is back|دەستەکە گەڕایەوە
+Finished today|ئەمڕۆ تەواو بوو
+Battle, level #|شەڕ، ئاستی #
+Needs # fighters|# جەنگاوەری دەوێت
+Attack|هێرش بکە
+Send squad|دەستە بنێرە
+Got it|وەرگیرا
+Claim|وەرگرتن
+# points|# خاڵ
+One point for every zombie you kill this week.|بۆ هەر زۆمبییەک کە ئەم هەفتەیە دەیکوژیت خاڵێک.
+Clan|کلان
+Voice and chat|دەنگ و چات
+Rally|هێرشی هاوبەش
+Members|ئەندامان
+Help and gifts|یارمەتی و دیاری
+Join a clan|بچۆ ناو کلانێک
+Create a clan|کلان دروست بکە
+Join|بەشداربە
+Color|ڕەنگ
+Badge|نیشان
+Create your clan|کلانی خۆت دروست بکە
+Name|ناو
+Create|دروستی بکە
+Online|لەسەر هێڵە
+Away|لێرە نییە
+Clan level #: all your fighters are #% stronger|کلان ئاستی #: هەموو جەنگاوەرەکانت #٪ بەهێزترن
+Donate|بەخشین
+Leave clan|دەرچوون لە کلان
+Help all|یارمەتیی هەمووان بدە
+All helped|یارمەتیی هەمووان درا
+# members need help|# ئەندام یارمەتییان دەوێت
+Every tap makes their buildings finish sooner. They do the same for you.|هەر لێدانێک بیناکانیان زووتر تەواو دەکات. ئەوانیش هەمان شت بۆ تۆ دەکەن.
+# clan gifts|# دیاریی کلان
+# clan gift|# دیاریی کلان
+When a member wins a rally, everyone gets a gift.|کە ئەندامێک هێرشێکی هاوبەش دەباتەوە، هەمووان دیاری وەردەگرن.
+Open a gift|دیارییەک بکەرەوە
+Level #, near {}|ئاستی #، نزیک {}
+Players|یاریزان
+Join rally|بەشداربە
+Two to five players hit one target at the same time. Join a rally, or start your own from any horde or player base on the map.|دوو تا پێنج یاریزان پێکەوە لە یەک ئامانج دەدەن. بەشداری هێرشێک بکە، یان لە هەر لەشکرێک یان بنکەیەکی سەر نەخشە هێرشی خۆت دەست پێ بکە.
+Pick a target|ئامانجێک هەڵبژێرە
+Text|نووسین
+Clan chat|چاتی کلان
+Voice rooms|ژووری دەنگی
+Nobody is here yet.|هێشتا کەس لێرە نییە.
+Mute|کپکردن
+Unmute|کردنەوە
+Sound off|دەنگ کوژاوە
+Sound on|دەنگ کراوە
+Test my microphone|مایکەکەم تاقی بکەرەوە
+Leave|دەرچوون
+Join voice|بچۆ ژووری دەنگی
+Clanmates here are sample players. Your voice is not recorded or sent anywhere.|هاوکلانەکانی ئێرە یاریزانی نموونەن. دەنگت تۆمار ناکرێت و بۆ هیچ شوێنێک نانێردرێت.
+You need more hero books|کتێبی پاڵەوانی زیاترت پێویستە
+You need more shards|پارچەی زیاترت پێویستە
+{} has # stars|{} # ئەستێرەی هەیە
+Win road battles to find shards|شەڕی ڕێگا ببەرەوە بۆ دۆزینەوەی پارچە
+{} joins you|{} هاتە لات
+The team is full. Take someone out first.|تیمەکە پڕە. سەرەتا کەسێک دەربکە.
+You have no radio keys|کلیلی ڕادیۆت نییە
+Someone answered|کەسێک وەڵامی دایەوە
+Every hero has the same chance.|هەموو پاڵەوانێک هەمان دەرفەتی هەیە.
+The eagle is now level #|هەڵۆکە ئێستا ئاستی #ـە
+You need more gun parts|پارچەی چەکی زیاترت پێویستە
+You need more {}|{}ی زیاترت پێویستە
+Nothing is being built or researched|هیچ شتێک دروست ناکرێت
+{} is finished|{} تەواو بوو
+One research at a time|هەر جارێک یەک توێژینەوە
+You have no hourglass|کاتژمێری لمینت نییە
+Reach # points to open it|بۆ کردنەوەی بگەرە # خاڵ
+Open the smaller chest first|سەرەتا سندوقە بچووکەکە بکەرەوە
+Not enough free fighters|جەنگاوەری بەتاڵی پێویست نییە
+Your squad is on the way|دەستەکەت لە ڕێگایە
+You have no truck battery|پاتری لۆریت نییە
+# people joined your shelter.|# کەس هاتنە پەناگەکەت.
+Your shelter is full. Build a stone house.|پەناگەکەت پڕە. خانووی بەردین دروست بکە.
+On the way|لە ڕێگایە
+Send truck|لۆری بنێرە
+Empty today|ئەمڕۆ بەتاڵە
+Two fighters and one fuel can|دوو جەنگاوەر و یەک گاڵۆن سووتەمەنی
+Gives|دەدات
+Trucks out|لۆری لە دەرەوە
+Only three trucks can be out|تەنها سێ لۆری دەتوانن لە دەرەوە بن
+You need a fuel can|گاڵۆنێک سووتەمەنیت پێویستە
+Your truck is on the road|لۆرییەکەت کەوتە ڕێ
+Pick a longer name|ناوێکی درێژتر هەڵبژێرە
+You left the clan|لە کلانەکە دەرچوویت
+Your clan is now level #|کلانەکەت ئێستا ئاستی #ـە
++# coins for helping|+# سکە بۆ یارمەتیدان
+Clan gift|دیاریی کلان
+Voice connected|دەنگ بەسترایەوە
+Tap a horde or a base, then start a rally|پەنجە لە لەشکرێک یان بنکەیەک بدە، پاشان هێرشی هاوبەش دەست پێ بکە
+Join a clan first|سەرەتا بچۆ ناو کلانێک
+Road to {}|ڕێگای {}
+Tap or hold outside the walls to send your army|لە دەرەوەی شوورا پەنجە بنێ یان ڕایبگرە بۆ ناردنی سوپاکەت
+Boss ahead: {}|سەرکردە لە پێشەوەیە: {}
+Tap the road to place your fighters|پەنجە لە ڕێگاکە بدە بۆ دانانی جەنگاوەرەکانت
+Battle speed|خێرایی شەڕ
+Auto|خۆکار
+# zombies left|# زۆمبی ماوە
+Wave # of #|شەپۆلی # لە #
+#% destroyed|#٪ ڕووخاوە
+Wave #. They are stronger now.|شەپۆلی #. ئێستا بەهێزترن.
+{} is here|{} هات
+Wait for more energy|چاوەڕێی وزەی زیاتر بە
+You have none left|هیچت نەماوە
+Place them on your side of the road|لە لای خۆت لەسەر ڕێگاکە دایانبنێ
+Too far away|زۆر دوورە
+Send them from outside the red area|لە دەرەوەی ناوچە سوورەکە بیاننێرە
+Start further from the nest|لە هێلانەکە دوورتر دەست پێ بکە
+The rebels are beaten|یاخیبووان شکان
+Rally won|هێرشی هاوبەش براوە
+Raid won|هێرشەکە براوە
+Driven back|پاشەکشە
+You lost # fighters and # machines.|# جەنگاوەر و # ئامێرت لەدەست دا.
+Nobody was lost.|کەس لەدەست نەچوو.
+Field medicine saved #.|دەرمانی مەیدان #ی ڕزگار کرد.
+Nothing is left standing. This place is gone from the map.|هیچ نەما. ئەم شوێنە لەسەر نەخشە نەما.
+Bring breakers, grenadiers or a tank to flatten the rest.|بۆ ڕووخاندنی ئەوی ماوە شووراشکێن، نارنجۆکهاوێژ یان تانک بهێنە.
+Build a bigger army or pick a weaker target.|سوپایەکی گەورەتر دروست بکە یان ئامانجێکی لاوازتر هەڵبژێرە.
+Back to map|گەڕانەوە بۆ نەخشە
+Go home|بڕۆوە ماڵ
+Even together it was not enough.|بە یەکەوەش بەس نەبوو.
+Level up heroes, research bullets, or call a clan rally on this stop.|پاڵەوانەکان بەهێز بکە، توێژینەوەی فیشەک بکە، یان هێرشی هاوبەشی کلان بانگ بکە.
+Back to the road|گەڕانەوە بۆ ڕێگا
+The outpost fell|مۆڵگەکە کەوت
+Try again|دووبارە هەوڵ بدە
+You took back {}.|{}ت وەرگرتەوە.
+Round # is open: every horde is larger and stronger.|خولی # کراوەیە: هەموو لەشکرێک گەورەتر و بەهێزترە.
+Next stop: {}.|وێستگەی داهاتوو: {}.
+The horde there is larger.|لەشکری ئەوێ گەورەترە.
+{} is free|{} ئازادە
+Horde destroyed|لەشکرەکە لەناوچوو
+Three stars need a strong outpost and few fallen fighters.|بۆ سێ ئەستێرە مۆڵگەی بەهێز و کەوتووی کەم پێویستە.
+All your fighters are safe.|هەموو جەنگاوەرەکانت سەلامەتن.
+Road battles cost no lives.|شەڕی ڕێگا گیان ناستێنێت.
+Next stop|وێستگەی داهاتوو
+Start round #|دەستپێکی خولی #
+Road map|نەخشەی ڕێگا
+Chest at # stars|سندوق لە # ئەستێرە
+Round #, # of # towns free|خولی #، # لە # شارۆچکە ئازادن
+Free the town before|شاری پێشوو ئازاد بکە
+Fight again|دووبارە شەڕ بکە
+Stop #, level #|وێستگەی #، ئاستی #
+# zombies in # waves|# زۆمبی لە # شەپۆلدا
+Round #: every horde is larger and stronger|خولی #: هەموو لەشکرێک گەورەتر و بەهێزترە
+You opened this chest already|ئەم سندوقەت کردووەتەوە
+You need # stars|# ئەستێرەت پێویستە
+Road chest|سندوقی ڕێگا
+{} is hurt. Back after the battle.|{} بریندارە. دوای شەڕ دەگەڕێتەوە.
+The skill is still charging|تواناکە هێشتا پڕ نەبووە
+Duhok Castle|قەڵای دهۆک
+Erbil Citadel|قەڵای هەولێر
+Goizha Castle|قەڵای گۆیژە
+Lost patrol|دەوریەی ونبوو
+Bus station dead|مردووەکانی گەراج
+Valley horde|لەشکری دۆڵ
+Night swarm|پۆلی شەو
+Bridge dead|مردووەکانی پرد
+Your base|بنکەکەت
+Your base in #D|بنکەکەت بە سێ ڕەهەند
+Day and night clock|کاتژمێری ڕۆژ و شەو
+Turn the camera|کامێرا بسووڕێنە
+Map|نەخشە
+Road|ڕێگا
+Lab|تاقیگە
+Quest roads|ڕێگای ئەرک
+Home|ماڵەوە
+Castle|قەڵا
+Book|کتێب
+Kurds|کورد
+versus|دژی
+Twelve minutes of daylight. Then they come down from the hills.|دوازدە خولەک ڕووناکی. پاشان لە چیاکانەوە دێنە خوارەوە.
+Drop me in Kurdistan|دامبەزێنە کوردستان
+This demo needs #D graphics (WebGL). Open it in an up-to-date Chrome, or turn on hardware acceleration.|ئەم نموونەیە گرافیکی سێ ڕەهەندی (WebGL) دەوێت. لە کرۆمێکی نوێدا بیکەرەوە.
+# × {}|# × {}
+# ready|# ئامادە
+Newroz Fire|ئاگری نەورۆز
+Turn sound off|دەنگ بکوژێنەوە
+Turn sound on|دەنگ بکەرەوە
+Orchard dead|مردووەکانی باخ
+Mill horde|لەشکری ئاش
+Tunnel swarm|پۆلی تونێل
+School yard dead|مردووەکانی قوتابخانە
+Checkpoint horde|لەشکری بازگە
+River camp dead|مردووەکانی کەمپی ڕووبار
+Kani Masi|کانی ماسی
+Deraluk|دێرەلووک
+Sarsing|سەرسنگ
+Sheladze|شێلادزێ
+Mangesh|مانگێش
+Darkar|دەرکار
+Atrush|ئەتروش
+Qasrok|قەسرۆک
+Dinarta|دینارتە
+Barzan|بارزان
+Sidakan|سیدەکان
+Khalifan|خەلیفان
+Haji Omaran|حاجی ئۆمەران
+Qasre|قەسرێ
+Warte|وەرتێ
+Salahaddin|سەڵاحەدین
+Kore|کۆڕێ
+Khabat|خەبات
+Gwer|گوێڕ
+Makhmur|مەخموور
+Dibaga|دیبەگە
+Kasnazan|کەسنەزان
+Degala|دێگەڵە
+Taqtaq|تەقتەق
+Hajiawa|حاجیاوا
+Sangasar|سەنگەسەر
+Zharawa|ژاراوە
+Mawat|ماوەت
+Piramagrun|پیرەمەگروون
+Tasluja|تاسڵوجە
+Bazian|بازیان
+Takya|تەکیە
+Arbat|عەربەت
+Barzinja|بەرزنجە
+Zarayan|زەڕایەن
+Khurmal|خورماڵ
+Byara|بیارە
+Qaradagh|قەرەداغ
+Sangaw|سەنگاو
+Qadir Karam|قادر کەرەم
+Maidan|مەیدان
+Kifri|کفری
+Rizgari|ڕزگاری
+Kurdistan, the last warm evening. The fields were full and the citadel lamps were lit.|کوردستان، دوایین ئێوارەی گەرم. کێڵگەکان پڕ بوون و چراکانی قەڵا داگیرسابوون.
+Then the dead came down from the hills. Three cities went dark in one night.|پاشان مردووەکان لە گردەکانەوە هاتنە خوارەوە. سێ شار لە یەک شەودا تاریک بوون.
+Kawa's fire burns again on the walls. Whoever stands beside it lives until morning.|ئاگرەکەی کاوە دیسان لەسەر شووراکان دەسووتێت. هەرکەس لە تەنیشتی بوەستێت تا بەیانی دەژی.
+Find the survivors. Hold the night. Take back Erbil, Duhok and Sulaymaniyah.|ڕزگاربووان بدۆزەوە. شەو ڕابگرە. هەولێر و دهۆک و سلێمانی وەربگرەوە.
+Skip|تێپەڕێنە
+Watch the story again|دیسان چیرۆکەکە ببینە
+Nobody governs this city yet|هێشتا کەس فەرمانڕەوای ئەم شارە نییە
+Rebel base|بنکەی یاخیبووان
+One clock for everyone|یەک کاتژمێر بۆ هەمووان
+Night falls for every player at the same moment. Your base keeps working while you are away, and other players can raid it when it has no shield.|شەو لە یەک کاتدا بۆ هەموو یاریزانێک دادێت. کاتێک لێرە نیت بنکەکەت بەردەوام کار دەکات، و ئەگەر قەڵغانی نەبێت یاریزانانی تر دەتوانن هێرشی بکەنە سەر.
+After a raid|دوای هێرش
+Nobody can raid a player with less than #% of their power.|کەس ناتوانێت هێرش بکاتە سەر یاریزانێک کە هێزی لە #٪ی هێزی خۆی کەمترە.
+A member of your clan|ئەندامی کلانەکەت
+Protected by a shield for # hours|بۆ # کاتژمێر قەڵغان دەیپارێزێت
+Governor: {}|فەرمانڕەوا: {}
+Dawn. You were not here for the whole night.|بەیانی باش. هەموو شەوەکە لێرە نەبوویت.
+Only members of your clan hear you. Nothing is recorded.|تەنها ئەندامانی کلانەکەت گوێیان لێتە. هیچ شتێک تۆمار ناکرێت.
+Waiting for {}|چاوەڕێی {}
+No clan yet. Create the first one.|هێشتا هیچ کلانێک نییە. یەکەم کلان دروست بکە.
+No rally now. Start one from the map.|ئێستا هێرشی هاوبەش نییە. لە نەخشەوە دەستی پێ بکە.
+Nothing is left standing. The player will have to rebuild.|هیچ نەما. یاریزانەکە دەبێت سەرلەنوێ دروستی بکاتەوە.
+A rally runs at normal speed|هێرشی هاوبەش بە خێرایی ئاسایی دەڕوات
+This app needs the address of the game server.|ئەم ئەپە پێویستی بە ناونیشانی سێرڤەری یارییەکەیە.
+No connection. Trying again.|پەیوەندی نییە. دووبارە هەوڵ دەدەینەوە.
+Connecting to the server|پەیوەندی بە سێرڤەر دەکرێت
+Something went wrong|هەڵەیەک ڕوویدا
+Caravan|کاروان
+This account was opened on another device.|ئەم هەژمارە لە ئامێرێکی تر کرایەوە.
+Your guards held the wall.|پاسەوانەکانت دیوارەکەیان پاراست.
+Your name|ناوت
+Your secret code|کۆدە نهێنییەکەت
+Copied|کۆپی کرا
+Write the code down|کۆدەکە بنووسە
+Address|ناونیشان
+Start with http:// or https://|بە http:// یان https:// دەست پێ بکە
+No microphone. You can only listen.|مایک نییە. تەنها دەتوانیت گوێ بگریت.
+Your clan is with you. Attack together!|کلانەکەت لەگەڵتە. پێکەوە هێرش بکەن!
+Send your fighters. Everyone attacks together!|جەنگاوەرەکانت بنێرە. هەمووان پێکەوە هێرش دەکەن!
+The rally ended. The leader lost the connection.|هێرشی هاوبەش کۆتایی هات. پەیوەندیی سەرۆکەکە پچڕا.
+Set address|ناونیشان دابنێ
+Play here|لێرە یاری بکە
+The castle is yours|قەڵاکە هی تۆیە
+You were the strongest player in {}. You govern the city for the next # days.|بەهێزترین یاریزانی {} بوویت. بۆ # ڕۆژی داهاتوو فەرمانڕەوای شارەکەیت.
+Open the castle|قەڵاکە بکەرەوە
+A shield protects your base for # hours.|قەڵغانێک بۆ # کاتژمێر بنکەکەت دەپارێزێت.
+Revenge|تۆڵە
+Choose your name|ناوێک هەڵبژێرە
+I have a code|کۆدم هەیە
+Start|دەست پێ بکە
+Copy|کۆپی
+Keep this code. With it you can open your base on another phone. Never show it to anyone.|ئەم کۆدە هەڵبگرە. بەم کۆدە دەتوانیت بنکەکەت لە مۆبایلێکی تر بکەیتەوە. هەرگیز پیشانی کەسی مەدە.
+Open another account|هەژمارێکی تر بکەرەوە
+Open your account|هەژمارەکەت بکەرەوە
+Game server|سێرڤەری یاری
+Connect|پەیوەندی بکە
+Keep your secret code|کۆدە نهێنییەکەت هەڵبگرە
+This code is the only key to your base. Write it down, or take a photo of it.|ئەم کۆدە تاکە کلیلی بنکەکەتە. بینووسە، یان وێنەی بگرە.
+I saved it|هەڵمگرت
+{} wrote in the clan chat|{} لە چاتی کلان نووسیی
+They took # coins and destroyed #% of your base.|# سکەیان برد و #٪ی بنکەکەتیان وێران کرد.
+{} raided your base|{} هێرشی کردە سەر بنکەکەت
+{} attacked and lost|{} هێرشی کرد و دۆڕا
+Use only letters and numbers|تەنها پیت و ژمارە بەکاربهێنە
+Too fast. Wait a moment.|زۆر خێرایە. کەمێک چاوەڕێ بکە.
+Not allowed|ڕێگەپێدراو نییە
+This place is gone from the map|ئەم شوێنە لەسەر نەخشە نەماوە
+This is your own base|ئەمە بنکەی خۆتە
+You cannot attack your own clan|ناتوانیت هێرش بکەیتە سەر کلانی خۆت
+A shield protects this base|قەڵغانێک ئەم بنکەیە دەپارێزێت
+This player is too weak for you|ئەم یاریزانە بۆ تۆ زۆر لاوازە
+Someone is attacking this base right now|کەسێک ئێستا هێرش دەکاتە سەر ئەم بنکەیە
+Nobody joined, so the rally was called off|کەس بەشداری نەکرد، بۆیە هێرشەکە هەڵوەشێنرایەوە
+Too many tries. Wait a moment.|زۆر هەوڵت دا. کەمێک چاوەڕێ بکە.
+No base has this code|هیچ بنکەیەک ئەم کۆدەی نییە
+This name is taken|ئەم ناوە گیراوە
+Too many new players from here. Try later.|لێرەوە یاریزانی نوێ زۆر بوو. دواتر هەوڵ بدەرەوە.
+The map is full|نەخشەکە پڕە
+The price is too low|نرخەکە زۆر کەمە
+The price is too high|نرخەکە زۆر بەرزە
+This is already sold|ئەمە فرۆشراوە
+Someone else bought this first|کەسێکی تر پێش تۆ کڕیی
+Leave your clan first|سەرەتا لە کلانەکەت دەربچۆ
+This clan is gone|ئەم کلانە نەماوە
+This clan is full|ئەم کلانە پڕە
+This room is full|ئەم ژوورە پڕە
+You are in a rally|لە هێرشێکی هاوبەشدایت
+The rebels are quiet today|یاخیبووان ئەمڕۆ بێدەنگن
+This rally is over|ئەم هێرشە هاوبەشە تەواو بوو
+This rally is full|ئەم هێرشە هاوبەشە پڕە
+{} started a rally|{} هێرشی هاوبەشی دەست پێ کرد
+Not possible now|ئێستا ناکرێت
+Not enough coins|سکەی پێویستت نییە
+Continue|بەردەوام بە
+Back|گەڕانەوە
+Show|پیشاندان
