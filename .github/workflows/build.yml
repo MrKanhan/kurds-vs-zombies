@@ -1,0 +1,87 @@
+# Builds the game on GitHub's machines. The finished apps are under Actions > the newest run > Artifacts.
+name: Build
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "${{ github.workflow }}-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npx wrangler deploy --dry-run
+      - uses: actions/upload-artifact@v4
+        with: { name: web, path: www }
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run apk
+      - uses: actions/upload-artifact@v4
+        with: { name: android-apk, path: dist/kurds-vs-zombies.apk }
+  # Starts the app on a virtual phone and joins a game server that runs next to it
+  android-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run apk
+        env: { KVZ_HOST: "http://10.0.2.2:8787" }
+      - name: Allow the emulator to use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Start the game server
+        run: |
+          nohup npm start > server.log 2>&1 &
+          timeout 60 sh -c 'until curl -sf -o /dev/null http://localhost:8787/; do sleep 1; done'
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: adb install dist/kurds-vs-zombies.apk && node tools/android-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android-pictures, path: dist/android }
+  # Not signed: Apple only lets signed apps run on an iPhone. Signing needs an Apple Developer account.
+  ios:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: node build.mjs && npx cap sync ios
+      - name: Build
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" -quiet build
+      - name: Pack the IPA
+        run: |
+          mkdir -p Payload dist && cp -R build/ios/Build/Products/Release-iphoneos/App.app Payload/
+          test -f Payload/App.app/public/index.html
+          zip -qry dist/kurds-vs-zombies-unsigned.ipa Payload && ls -lh dist
+      - uses: actions/upload-artifact@v4
+        with: { name: ios-ipa-unsigned, path: dist/kurds-vs-zombies-unsigned.ipa }

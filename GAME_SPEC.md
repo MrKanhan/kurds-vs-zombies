@@ -39,6 +39,8 @@ The demo keeps nothing after a page reload.
 
 ## 3. Time
 
+Changed by the owner on 28 December 2026: 15 minutes of day and 15 of night (`DAYMIN` in `src/sim.js`). The clock times below still run from 0 to 24.
+
 - One cycle is 24 minutes: 12 of day, 12 of night. The server clock drives it, so night falls for everyone at once.
 - Dusk fades in during the last minute of day. Zombies spawn from 12:09 until about 20:39 on the cycle clock. Survivors burn at dawn.
 - **Open design question:** 60 nights pass in each real day, so most happen while a player is offline. Suggested rule: offline bases fight one automatic night every 8-hours at reduced strength, and full nights happen only while the player is online.

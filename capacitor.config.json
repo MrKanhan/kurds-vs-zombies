@@ -1,0 +1,8 @@
+{
+  "appId": "com.mrkanhan.kurdsvszombies",
+  "appName": "Kurds vs Zombies",
+  "webDir": "www",
+  "backgroundColor": "#0b1a20",
+  "server": { "androidScheme": "http" },
+  "ios": { "contentInset": "never", "scrollEnabled": false }
+}

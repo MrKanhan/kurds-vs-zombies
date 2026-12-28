@@ -1,3 +1,5 @@
+/* real minutes of daylight, and as many of night. The game clock itself always runs 0 to 24, with night from 12 */
+const DAYMIN=15;
 /* ---------- world: bases, units, fights, camera, day and night ---------- */
 const N=30,CEN=15;
 const B={ // name, cost, hp, what it does

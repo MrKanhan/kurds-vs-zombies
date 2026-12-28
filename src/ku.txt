@@ -839,7 +839,7 @@ Castle|قەڵا
 Book|کتێب
 Kurds|کورد
 versus|دژی
-Twelve minutes of daylight. Then they come down from the hills.|دوازدە خولەک ڕووناکی. پاشان لە چیاکانەوە دێنە خوارەوە.
+Fifteen minutes of daylight. Then they come down from the hills.|پازدە خولەک ڕووناکی. پاشان لە چیاکانەوە دێنە خوارەوە.
 Drop me in Kurdistan|دامبەزێنە کوردستان
 This demo needs #D graphics (WebGL). Open it in an up-to-date Chrome, or turn on hardware acceleration.|ئەم نموونەیە گرافیکی سێ ڕەهەندی (WebGL) دەوێت. لە کرۆمێکی نوێدا بیکەرەوە.
 # × {}|# × {}
@@ -991,3 +991,33 @@ Not enough coins|سکەی پێویستت نییە
 Continue|بەردەوام بە
 Back|گەڕانەوە
 Show|پیشاندان
+Your base|بنکەکەت
+Play as guest|وەک میوان یاری بکە
+Register|تۆماربوون
+Log in|چوونە ژوورەوە
+Log out|چوونە دەرەوە
+A guest base stays on this phone. Register to play it on any phone.|بنکەی میوان تەنها لەم مۆبایلە دەمێنێتەوە. خۆت تۆمار بکە تا لە هەر مۆبایلێک یاری پێ بکەیت.
+Show password|وشەی نهێنی پیشان بدە
+You play as a guest. Register first, or this base will be lost.|وەک میوان یاری دەکەیت. سەرەتا خۆت تۆمار بکە، ئەگینا ئەم بنکەیە لەدەست دەچێت.
+Account|هەژمار
+You play as a guest|وەک میوان یاری دەکەیت
+Create account|هەژمار دروست بکە
+Save your progress|پێشکەوتنەکەت هەڵبگرە
+Change password|وشەی نهێنی بگۆڕە
+Save|هەڵبگرە
+Your name is {}. Choose a password, then you can log in on any phone.|ناوت {}ە. وشەیەکی نهێنی هەڵبژێرە، پاشان دەتوانیت لە هەر مۆبایلێکەوە بچیتە ژوورەوە.
+Old password|وشەی نهێنیی کۆن
+New password|وشەی نهێنیی نوێ
+Password|وشەی نهێنی
+Use at least # characters for the password|وشەی نهێنی با لانیکەم # پیت بێت
+Your progress is saved|پێشکەوتنەکەت هەڵگیرا
+Log in as {} on any phone to play this base.|لە هەر مۆبایلێک بە ناوی {} بچۆ ژوورەوە تا ئەم بنکەیە یاری بکەیت.
+You are logged in as {}.|بە ناوی {} چوویتەتە ژوورەوە.
+If you forget your password, this code opens your base. Never show it to anyone.|ئەگەر وشەی نهێنیت لەبیر کرد، ئەم کۆدە بنکەکەت دەکاتەوە. هەرگیز پیشانی کەسی مەدە.
+This code is the only key to your base. Write it down, or register to log in with a password.|ئەم کۆدە تاکە کلیلی بنکەکەتە. بینووسە، یان خۆت تۆمار بکە تا بە وشەی نهێنی بچیتە ژوورەوە.
+This password is too long|ئەم وشە نهێنییە زۆر درێژە
+Too many tries. Wait # minutes.|زۆر هەوڵت دا. # خولەک چاوەڕێ بکە.
+Wrong name or password|ناو یان وشەی نهێنی هەڵەیە
+The password must not be your name|وشەی نهێنی نابێت ناوەکەت بێت
+The old password is wrong|وشەی نهێنییە کۆنەکە هەڵەیە
+Register first, or this base is lost|سەرەتا خۆت تۆمار بکە، ئەگینا ئەم بنکەیە لەدەست دەچێت

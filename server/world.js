@@ -1,21 +1,25 @@
 // The whole game world: accounts, the shared map, market, clans, raids, rallies, seasons. It knows nothing about the host:
 // `sql` runs a query and returns rows, `conns()` lists open connections, each with .id, .send(text), .close(), .save()
 import {G,FRESH} from './rules.gen.js';
+import {scrypt,timingSafeEqual,randomBytes} from 'node:crypto';import {Buffer} from 'node:buffer';
 const MIN=6e4,H=36e5,D=24*H,CYC=24,SEASON=30*D,SHIELD=8*H,CID=['duhok','erbil','slemani'],HIDE=3*H;
 const pickR=L=>L[Math.random()*L.length|0],hex=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',newKey=()=>{const b=crypto.getRandomValues(new Uint8Array(20));return [...b].map((v,i)=>(i&&i%5==0?'-':'')+ABC[v&31]).join('')};
+/* passwords are never stored, only a slow salted hash (scrypt, the OWASP setting for 16 MB of memory) */
+const slow=(pw,salt)=>new Promise((ok,no)=>scrypt(pw,salt,32,{N:16384,r:8,p:5,maxmem:64<<20},(e,k)=>e?no(e):ok(k))),cleanPw=s=>{s=typeof s=='string'?s.normalize('NFKC'):'';if([...s].length<8)throw 'Use at least 8 characters for the password';if(s.length>100)throw 'This password is too long';return s};
+const pwMake=async s=>{const t=randomBytes(16);return t.toString('hex')+':'+(await slow(s,t)).toString('hex')},pwIs=async(s,h)=>{const[t,k]=h.split(':');return timingSafeEqual(await slow(s,Buffer.from(t,'hex')),Buffer.from(k,'hex'))};
 /* letters of any alphabet, digits and single spaces: safe to show anywhere */
 const cleanName=(s,min,max)=>{s=String(s??'').normalize('NFKC').replace(/\s+/g,' ').trim();if([...s].length<min)throw 'Pick a longer name';if([...s].length>max||!/^[\p{L}\p{M}\p{N}]+(?: [\p{L}\p{M}\p{N}]+)*$/u.test(s))throw 'Use only letters and numbers';return s};
 export class World{
-  constructor({sql,conns,scale=1,later,now=()=>Date.now()}){Object.assign(this,{sql,conns,scale,later,now});this.pl=new Map();this.idx=new Map();this.on=new Map();this.ral=new Map();this.rid=0;this.wt=0;this.ipn=new Map();
-    sql('CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v TEXT) WITHOUT ROWID');sql('CREATE TABLE IF NOT EXISTS players(id INTEGER PRIMARY KEY,k TEXT UNIQUE,ln TEXT UNIQUE,s TEXT,d TEXT)');sql('CREATE TABLE IF NOT EXISTS clans(id INTEGER PRIMARY KEY,ln TEXT UNIQUE,d TEXT)');sql('CREATE TABLE IF NOT EXISTS offers(id INTEGER PRIMARY KEY,d TEXT)');
+  constructor({sql,conns,scale=1,later,now=()=>Date.now()}){Object.assign(this,{sql,conns,scale,later,now});this.pl=new Map();this.idx=new Map();this.on=new Map();this.ral=new Map();this.rid=0;this.wt=0;this.ipn=new Map();this.try=new Map();this.hn=0;
+    sql('CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v TEXT) WITHOUT ROWID');sql('CREATE TABLE IF NOT EXISTS players(id INTEGER PRIMARY KEY,k TEXT UNIQUE,ln TEXT UNIQUE,s TEXT,d TEXT)');sql('CREATE TABLE IF NOT EXISTS logins(id INTEGER PRIMARY KEY,pw TEXT)');sql('CREATE TABLE IF NOT EXISTS sessions(h TEXT PRIMARY KEY,id INTEGER,t INTEGER) WITHOUT ROWID');sql('CREATE TABLE IF NOT EXISTS clans(id INTEGER PRIMARY KEY,ln TEXT UNIQUE,d TEXT)');sql('CREATE TABLE IF NOT EXISTS offers(id INTEGER PRIMARY KEY,d TEXT)');
     const get=(k,v)=>{const r=sql('SELECT v FROM meta WHERE k=?',k);return r.length?JSON.parse(r[0].v):v};
     this.gov=get('gov',Object.fromEntries(CID.map(c=>[c,{pid:0,name:'',tax:8,vault:5000,laws:{curfew:0,truce:0,bounty:0}}])));this.dead=get('dead',{});this.season=get('season',null);if(!this.season){this.season={n:1,t0:this.now()};this.put('season')}
     for(const r of sql('SELECT id,s FROM players'))this.idx.set(r.id,{id:r.id,...JSON.parse(r.s)});this.clans=new Map(sql('SELECT id,d FROM clans').map(r=>[r.id,{id:r.id,...JSON.parse(r.d)}]));this.off=new Map(sql('SELECT id,d FROM offers').map(r=>[r.id,{id:r.id,...JSON.parse(r.d)}]));
     for(const c of conns())if(c.id)this.on.set(c.id,c)}
   put(k){this.sql('INSERT INTO meta(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v',k,JSON.stringify(this[k]))}
   /* ---- time ---- */
-  mins(t=this.now()){return t*this.scale/MIN}clock(t){return this.mins(t)%CYC}cyc(t){return Math.floor(this.mins(t)/CYC)}sday(){return Math.min(30,1+Math.floor((this.now()-this.season.t0)/D))}
+  mins(t=this.now()){return t*this.scale/MIN*12/G.DAYMIN}clock(t){return this.mins(t)%CYC}cyc(t){return Math.floor(this.mins(t)/CYC)}sday(){return Math.min(30,1+Math.floor((this.now()-this.season.t0)/D))}
   /* ---- players ---- */
   get(id){let p=this.pl.get(id);if(!p){const r=this.sql('SELECT d FROM players WHERE id=?',id)[0];if(!r)return null;p=JSON.parse(r.d);p.id=id;this.pl.set(id,p)}return p}
   clanView(p){const c=p.clan&&this.clans.get(p.clan);return c?{n:c.n,tag:c.tag,l:c.l,c:c.c,i:c.i,xp:c.xp,own:c.lead==p.id?1:0,help:p.help||0,gift:p.gifts||0}:null}
@@ -32,11 +36,17 @@ export class World{
   news(p,n){if(this.on.has(p.id))this.send(p.id,{t:'news',l:[n]});else{(p.log??=[]).push(n);p.log=p.log.slice(-12);p.dirty=1;this.later()}}
   /* ---- one message ---- */
   async msg(c,text){let m;if(typeof text!='string'||text.length>60000)return;try{m=JSON.parse(text)}catch{return}const now=this.now();c.tk=Math.min(90,(c.tk??90)+(now-(c.tt??now))/1000*30);c.tt=now;if(--c.tk<0)return m.i&&c.send(JSON.stringify({i:m.i,e:'Too fast. Wait a moment.'}));
-    try{const open=PUBLIC.has(m.a);if(!Object.hasOwn(OPS,m.a)||!open&&!c.id)throw 'Not allowed';const p=open?null:this.get(c.id);if(!open&&this.on.get(c.id)!=c)return;const had=p?.dirty;this.world();const x=m.x&&typeof m.x=='object'?m.x:{},r=open?await OPS[m.a].call(this,c,x):OPS[m.a].call(this,p,x,m.c);if(m.i)c.send(JSON.stringify({i:m.i,r:r===undefined?null:r,...(p&&!QUIET.has(m.a)?{me:this.me(p)}:{})}))}
+    try{const open=PUBLIC.has(m.a);if(!Object.hasOwn(OPS,m.a)||!open&&!c.id)throw 'Not allowed';const p=open?null:this.get(c.id);if(!open&&this.on.get(c.id)!=c)return;const had=p?.dirty;this.world();const x=m.x&&typeof m.x=='object'?m.x:{},q=open?await OPS[m.a].call(this,c,x):OPS[m.a].call(this,p,x,m.c),r=q instanceof Promise?await q:q;if(m.i)c.send(JSON.stringify({i:m.i,r:r===undefined?null:r,...(p&&!QUIET.has(m.a)?{me:this.me(p)}:{})}))}
     catch(e){if(typeof e!='string')console.error(m.a,e?.stack||e);if(m.i){const p=c.id&&this.get(c.id);c.send(JSON.stringify({i:m.i,e:typeof e=='string'?e:'Something went wrong',...(p?{me:this.me(p)}:{})}))}}}
   bye(c){if(!c.id||this.on.get(c.id)!=c)return;const p=this.get(c.id);this.on.delete(c.id);if(!p)return;p.seen=this.now();p.dirty=1;for(const r of[...this.ral.values()])if(r.who.includes(p.id))this.leave(p,r);if(p.clan){this.pushRooms(p.clan);this.pushClan(this.clans.get(p.clan))}this.later()}
-  login(c,p,fresh){const old=this.on.get(p.id);if(old&&old!=c){old.send('{"t":"bye"}');old.id=0;old.save();old.close()}c.id=p.id;c.vr='';c.save();this.on.set(p.id,c);p.since=this.now();this.run(p);const l=p.log||[];p.log=[];
-    this.soon(()=>{if(l.length)this.send(p.id,{t:'news',l});if(p.clan){const cl=this.clans.get(p.clan);this.pushClan(cl);this.pushRally(cl);this.pushRooms(p.clan)}});return{id:p.id,name:p.name,slot:p.slot,now:this.now(),scale:this.scale,me:this.me(p),pick:fresh}}
+  /* ---- passwords ---- */
+  hasPw(id){return this.sql('SELECT pw FROM logins WHERE id=?',id)[0]?.pw}
+  /* at most n tries in 10 minutes for one key */
+  tries(k,n){const now=this.now();if(this.try.size>5000)this.try.clear();const l=(this.try.get(k)||[]).filter(t=>now-t<10*MIN);if(l.length>=n)throw 'Too many tries. Wait 10 minutes.';l.push(now);this.try.set(k,l)}
+  async hash(f){if(this.hn>=4)throw 'Too fast. Wait a moment.';this.hn++;try{return await f()}finally{this.hn--}}
+  async session(id){const k=newKey(),h=await hex(k),now=this.now();this.sql('DELETE FROM sessions WHERE t<?',now-180*D);this.sql('INSERT INTO sessions(h,id,t) VALUES(?,?,?)',h,id,now);this.sql('DELETE FROM sessions WHERE id=? AND h NOT IN(SELECT h FROM sessions WHERE id=? ORDER BY t DESC LIMIT 8)',id,id);return k}
+  login(c,p,fresh,sk=''){c.sk=sk;const old=this.on.get(p.id);if(old&&old!=c){old.send('{"t":"bye"}');old.id=0;old.save();old.close()}c.id=p.id;c.vr='';c.save();this.on.set(p.id,c);p.since=this.now();this.run(p);const l=p.log||[];p.log=[];
+    this.soon(()=>{if(l.length)this.send(p.id,{t:'news',l});if(p.clan){const cl=this.clans.get(p.clan);this.pushClan(cl);this.pushRally(cl);this.pushRooms(p.clan)}});return{id:p.id,name:p.name,slot:p.slot,now:this.now(),scale:this.scale,me:this.me(p),pick:fresh,reg:this.hasPw(p.id)?1:0,ses:sk?1:0}}
   soon(f){queueMicrotask(()=>Promise.resolve().then(()=>Promise.resolve()).then(()=>setTimeout(f,0)))}
   /* ---- things that happen by themselves ---- */
   world(){const now=this.now();if(now-this.wt<5000)return;this.wt=now;let ch=0;for(const k in this.dead)if(this.dead[k]<now){delete this.dead[k];ch=1}if(ch)this.put('dead');
@@ -68,21 +78,28 @@ export class World{
     r.open=0;r.g=g;r.t0=this.now();const who=[r.by,...r.who.filter(i=>i!=r.by)];r.who=who;this.pushRally(c);const m={t:'go',id:r.id,host:p.name,who:who.map(i=>this.idx.get(i).name),g};for(const i of who)this.send(i,m)}
   alarm(){this.flush()}
 }
-const PUBLIC=new Set(['hello','join','check']),QUIET=new Set(['world','market','clans','chat','rl','sig','vjoin','vleave','raid','road','rally','rjoin','rleave','rgo','night']);
-const OPS={
-  /* ---- account ---- */
-  async hello(c,x){const base={now:this.now(),scale:this.scale};if(!x.k)return base;const k=await hex(String(x.k)),r=this.sql('SELECT id FROM players WHERE k=?',k)[0];return r?this.login(c,this.get(r.id)):base},
-  async check(c,x){c.bad=(c.bad||0)+1;if(c.bad>8)throw 'Too many tries. Wait a moment.';if(!this.sql('SELECT id FROM players WHERE k=?',await hex(String(x.k)))[0])throw 'No base has this code';return 1},
-  async join(c,x){if(c.id)throw 'Not allowed';const n=cleanName(x.n,3,14),ln=n.toLowerCase(),key=newKey(),k=await hex(key),now=this.now();if(['caravan','governor','leader','member','officer'].includes(ln))throw 'This name is taken';const ip=c.ip||'';const q=(this.ipn.get(ip)||[]).filter(t=>now-t<H);if(ip&&q.length>=20)throw 'Too many new players from here. Try later.';if(this.sql('SELECT id FROM players WHERE ln=?',ln)[0])throw 'This name is taken';q.push(now);this.ipn.set(ip,q);
+const PUBLIC=new Set(['hello','join','check','login']),QUIET=new Set(['world','market','clans','chat','rl','sig','vjoin','vleave','raid','road','rally','rjoin','rleave','rgo','night']);
+async function JOIN(c,x){const n=cleanName(x.n,3,14),ln=n.toLowerCase(),pw=x.p==null?null:cleanPw(x.p);if(pw&&pw.toLowerCase()==ln)throw 'The password must not be your name';if(this.sql('SELECT id FROM players WHERE ln=?',ln)[0])throw 'This name is taken';if(c.ip)this.tries('ip'+c.ip,30);const ph=pw&&await this.hash(()=>pwMake(pw)),key=newKey(),k=await hex(key),now=this.now();if(['caravan','governor','leader','member','officer'].includes(ln))throw 'This name is taken';const ip=c.ip||'';const q=(this.ipn.get(ip)||[]).filter(t=>now-t<H);if(ip&&q.length>=20)throw 'Too many new players from here. Try later.';if(this.sql('SELECT id FROM players WHERE ln=?',ln)[0])throw 'This name is taken';q.push(now);this.ipn.set(ip,q);
     const used=new Set([...this.idx.values()].map(i=>i.slot)),cnt=Object.fromEntries(CID.map(c=>[c,0]));for(const i of this.idx.values())cnt[i.city]++;const low=Math.min(...CID.map(c=>cnt[c])),city=pickR(CID.filter(c=>cnt[c]==low)),free=G.PINS.filter(q=>q.t=='base'&&!used.has(q.id)&&q.zm<1e8),mid=free.filter(q=>q.c==city&&q.zm>200),near=free.filter(q=>q.c==city),s=pickR(mid.length?mid:near.length?near:free);if(!s)throw 'The map is full';
     let town='',bd=1e9;for(const r of Object.values(G.ROADS))for(const t of r.s){const d=Math.hypot(t[2]-s.x,t[3]-s.y);if(d<bd){bd=d;town=t[0]}}const st=JSON.parse(JSON.stringify(FRESH));Object.assign(st.s,{city:s.c,town});st.hm=[s.x,s.y];const p={name:n,city:s.c,slot:s.id,sh:now+D,st,t:now,created:now,clan:0,log:[]};
-    const id=this.sql('INSERT INTO players(k,ln,s,d) VALUES(?,?,?,?) RETURNING id',k,ln,'{}',JSON.stringify(p))[0].id;p.id=id;this.pl.set(id,p);this.idx.set(id,{id,name:n,city:s.c,slot:s.id});const r=this.login(c,p,{x:s.x,y:s.y,c:s.c,t:town});this.flush();this.all({t:'world'});return{...r,k:key}},
+    const id=this.sql('INSERT INTO players(k,ln,s,d) VALUES(?,?,?,?) RETURNING id',k,ln,'{}',JSON.stringify(p))[0].id;p.id=id;if(ph)this.sql('INSERT INTO logins(id,pw) VALUES(?,?)',id,ph);this.pl.set(id,p);this.idx.set(id,{id,name:n,city:s.c,slot:s.id});const r=this.login(c,p,{x:s.x,y:s.y,c:s.c,t:town});this.flush();this.all({t:'world'});return{...r,k:key}}
+const OPS={
+  /* ---- account ---- */
+  async hello(c,x){const base={now:this.now(),scale:this.scale};if(!x.k)return base;const k=await hex(String(x.k)),r=this.sql('SELECT id FROM players WHERE k=?',k)[0];if(r)return this.login(c,this.get(r.id));const s=this.sql('SELECT id,t FROM sessions WHERE h=?',k)[0];if(!s||!this.get(s.id))return base;if(this.now()-s.t>D)this.sql('UPDATE sessions SET t=? WHERE h=?',this.now(),k);return this.login(c,this.get(s.id),undefined,k)},
+  async check(c,x){c.bad=(c.bad||0)+1;if(c.bad>8)throw 'Too many tries. Wait a moment.';if(!this.sql('SELECT id FROM players WHERE k=?',await hex(String(x.k)))[0])throw 'No base has this code';return 1},
+  async login(c,x){let n;try{n=cleanName(x.n,3,14).toLowerCase()}catch{throw 'Wrong name or password'}const pw=typeof x.p=='string'?x.p.normalize('NFKC').slice(0,200):'';if(c.ip)this.tries('ip'+c.ip,30);this.tries('n'+n,8);const r=this.sql('SELECT p.id,l.pw FROM players p JOIN logins l ON l.id=p.id WHERE p.ln=?',n)[0];
+    if(!r||!await this.hash(()=>pwIs(pw,r.pw)))throw 'Wrong name or password';this.try.delete('n'+n);return{k:await this.session(r.id)}},
+  /* a guest registers, or a player changes the password. Signed in with a password, the old one is needed */
+  async setpw(p,x){const c=this.on.get(p.id),old=this.hasPw(p.id),s=cleanPw(x.p);if(s.toLowerCase()==p.name.toLowerCase())throw 'The password must not be your name';if(old&&c.sk){this.tries('o'+p.id,8);if(!await this.hash(()=>pwIs(String(x.o||'').normalize('NFKC').slice(0,200),old)))throw 'The old password is wrong'}
+    const h=await this.hash(()=>pwMake(s));this.sql('INSERT INTO logins(id,pw) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET pw=excluded.pw',p.id,h);this.sql('DELETE FROM sessions WHERE id=? AND h<>?',p.id,c.sk||'');return 1},
+  logout(p){const c=this.on.get(p.id);if(!this.hasPw(p.id))throw 'Register first, or this base is lost';if(c.sk)this.sql('DELETE FROM sessions WHERE h=?',c.sk);return 1},
+  async join(c,x){if(c.id||c.jo)throw 'Not allowed';c.jo=1;try{return await JOIN.call(this,c,x)}finally{c.jo=0}},
   /* ---- my base ---- */
   act(p,x,c){let ui;this.run(p,(S,gv)=>{ui=G.act(x.n,x.a,c);if(['law','tax','vault'].includes(x.n))gv.touch=1});return ui?.slice(0,6)},
   tick(p){this.run(p)},
   night(p,x){const cl=this.clock();if(!(cl>=12||cl<1.5*Math.max(1,this.scale/8)))return;const cy=this.cyc()-(cl<12?1:0);if(p.nk?.c!=cy)p.nk={c:cy,n:0};this.run(p,()=>{p.nk.n+=G.night(x,Math.max(0,G.nightMax()-p.nk.n))})},
   hall(p){const cy=this.cyc();if(p.hf==cy)return;p.hf=cy;this.run(p,()=>G.hall())},
-  dawn(p,x){const cy=this.cyc();if(this.clock()>=12||p.dc==cy)return;if(this.now()-p.since<6*MIN/this.scale)return;p.dc=cy;const n=this.now();if(p.clan)p.help=Math.min(8,this.members(p.clan).filter(i=>i.id!=p.id&&n-i.last<D).length);this.run(p,()=>G.dawn(x.g,x.al))},
+  dawn(p,x){const cy=this.cyc();if(this.clock()>=12||p.dc==cy)return;if(this.now()-p.since<G.DAYMIN/2*MIN/this.scale)return;p.dc=cy;const n=this.now();if(p.clan)p.help=Math.min(8,this.members(p.clan).filter(i=>i.id!=p.id&&n-i.last<D).length);this.run(p,()=>G.dawn(x.g,x.al))},
   /* ---- the shared map ---- */
   world(p){const now=this.now(),I=[...this.idx.values()],top=(L,k)=>L.sort((a,b)=>b[k]-a[k]).slice(0,8).map(i=>[i.name,i[k]||0]),wk=Math.floor((Math.floor(now/D)+3)/7);return{p:I.map(i=>[i.id,i.slot,i.name,i.hall||1,i.pow||0,i.loot||0,(i.sh||0)>now?i.sh:0,i.clan||0]),d:Object.keys(this.dead).map(Number),cl:p.clan||0,r:Object.fromEntries(CID.map(c=>[c,top(I.filter(i=>i.city==c),'pow')])),g:Object.fromEntries(CID.map(c=>[c,this.gov[c].name])),h:top(I.filter(i=>i.wk==wk),'hunt'),sn:this.sday()}},
   /* ---- market: the goods leave the seller at once, and one buyer gets them ---- */

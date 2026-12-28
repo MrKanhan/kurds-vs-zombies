@@ -1,7 +1,7 @@
 // Runs the world on Cloudflare: one Durable Object holds everybody. The same file runs on this PC with "wrangler dev".
 import {DurableObject} from 'cloudflare:workers';
 import {World as Game} from './world.js';
-class Conn{constructor(ws){this.ws=ws;const a=ws.deserializeAttachment()||{};this.id=a.id||0;this.vr=a.vr||'';this.ip=a.ip||''}send(t){try{this.ws.send(t)}catch{}}close(){try{this.ws.close(1000)}catch{}}save(){this.ws.serializeAttachment({id:this.id,vr:this.vr,ip:this.ip})}}
+class Conn{constructor(ws){this.ws=ws;const a=ws.deserializeAttachment()||{};this.id=a.id||0;this.vr=a.vr||'';this.ip=a.ip||'';this.sk=a.sk||''}send(t){try{this.ws.send(t)}catch{}}close(){try{this.ws.close(1000)}catch{}}save(){this.ws.serializeAttachment({id:this.id,vr:this.vr,ip:this.ip,sk:this.sk})}}
 export class World extends DurableObject{
   constructor(ctx,env){super(ctx,env);this.cs=new Map();for(const w of ctx.getWebSockets())this.cs.set(w,new Conn(w));ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('p','o'));
     this.g=new Game({sql:(q,...a)=>ctx.storage.sql.exec(q,...a).toArray(),conns:()=>[...this.cs.values()],scale:+env.SCALE||1,later:()=>{this.tm??=setTimeout(()=>{this.tm=null;this.g.flush()},8000)}})}

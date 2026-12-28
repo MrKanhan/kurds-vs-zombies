@@ -9,13 +9,15 @@ It is a 3D game that runs in the browser, in English and Central Kurdish (Sorani
 | | |
 |---|---|
 | ![Night attack](docs/night.jpg) | ![Raiding another player's base](docs/raid.jpg) |
-| ![Two clan members in one rally](docs/rally.jpg) | ![Player market](docs/market.jpg) |
-| ![The shared map](docs/map.jpg) | ![The game in Kurdish](docs/kurdish.jpg) |
+| ![Player market](docs/market.jpg) | ![Two clan members in one rally](docs/rally.jpg) |
+| ![Guest, register or log in](docs/title.jpg) | ![The game in Kurdish](docs/kurdish.jpg) |
+| ![The shared map](docs/map.jpg) | |
 
 ## What you can do
 
+- **Play as a guest or register.** A guest can register later and keep the same base.
 - **Build a base** with walls, towers and workshops, and give your people jobs.
-- **Survive the night.** A full day lasts 24 minutes: 12 of light, 12 of dark. There are 19 zombie types and 3 bosses.
+- **Survive the night.** A full day lasts 30 minutes: 15 of light, 15 of dark. There are 19 zombie types and 3 bosses.
 - **Share one map** of Duhok, Erbil and Sulaymaniyah with every other player.
 - **Raid** zombie hordes and other players' real bases. A base that was raided gets an 8-hour shield.
 - **Trade** on a market where players sell to each other.
@@ -30,14 +32,15 @@ The game is in development and runs on your own computer. There is no public ser
 | Part | State |
 |---|---|
 | Web version and game server | Working, tested locally with two players |
-| Android app (APK) | In progress |
-| iPhone app (IPA) | Planned. Building it needs a Mac or a macOS build service |
+| Android app (APK) | Builds. Not yet tested on a real phone |
+| iPhone app (IPA) | Builds unsigned on GitHub. Installing it on an iPhone needs an Apple Developer account |
 | Public server | Planned, on Cloudflare |
 
 Known limits:
 
 - Battles run on the player's device. The server decides what can be attacked and caps rewards and losses, but this is not complete cheat protection.
 - Voice goes directly between players and has no relay server, so it can fail on some mobile networks.
+- There is no password reset by email. A secret code shown at the start opens the base if the password is lost.
 - There is no way to report or block players yet.
 - The Kurdish text still needs a review by a native speaker.
 
@@ -58,6 +61,16 @@ To play with others on the same Wi-Fi, open the second address that the window p
 
 To see a night quickly, make the days 20 times faster: `SCALE=20 npm start` (in PowerShell: `$env:SCALE=20; npm start`).
 
+## Apps for Android and iPhone
+
+Every push builds the web version, the APK and the IPA on GitHub. Open [Actions](https://github.com/MrKanhan/kurds-vs-zombies/actions), pick the newest run and download them under **Artifacts** (you need to be signed in to GitHub).
+
+**Android.** To build the APK yourself, install Android Studio and Java 21 to 24, then run `npm run apk`. The app is saved as `dist/kurds-vs-zombies.apk`. This is a test build; Google Play needs a build signed with your own key.
+
+**iPhone.** Apple only lets signed apps run on an iPhone, and signing needs an Apple Developer account. On a Mac: `npm run build`, `npx cap sync ios`, `npx cap open ios`, then choose your team in Xcode. Without that, iPhone players can use the web version.
+
+While there is no public server, the app asks for a server address. Start the game on your computer and type the address that the window prints for phones. When a public server exists, put its address in `app.json` before building.
+
 ## How it works
 
 - **Client:** JavaScript and three.js, built into one HTML page.
@@ -71,6 +84,7 @@ To see a night quickly, make the days 20 times faster: `SCALE=20 npm start` (in 
 | `server/world.js` | Accounts, map, market, clans, raids, rallies, seasons |
 | `server/worker.js` | The Cloudflare entry point |
 | `build.mjs` | Writes `www/index.html` and `server/rules.gen.js` |
+| `android/`, `ios/` | The app projects (Capacitor) |
 | `tools/test.mjs` | Server tests with simulated players |
 | `GAME_SPEC.md` | The original design document. Its Unity plan was replaced by this web version |
 | `game-data.json` | Numbers for buildings, units, items and prices |

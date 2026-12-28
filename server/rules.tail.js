@@ -16,7 +16,7 @@ const GUARD={up:()=>sel&&!(sel.up>0),rush:()=>sel?.up>0,fix1:()=>sel,fix:()=>1,f
     return own(B,g.k)&&B[g.k].cost>0&&!['wall','gate'].includes(g.k)&&built(g.k)<(B[g.k].max||1+HOP())}};
 function finish(dt){for(const b of HOME.b)if(b.up>0&&(b.up-=dt)<=0){b.up=0;b.l++;b.max=B[b.k].hp*(1+(b.l-1)*.35);b.hp=b.max;if(b.k=='house')S.cap+=6}}
 export const G={
-  CITY,PINS,U,Z,B,TEAM,ITEM,ROADS,RW,HERO,LINESTART:0,
+  DAYMIN,CITY,PINS,U,Z,B,TEAM,ITEM,ROADS,RW,HERO,LINESTART:0,
   load(st,e){UI=[];sel=ghost=roadC=raid=null;S.speed=e.scale;S.clock=e.clock;S.season=e.season;S.name=e.name;unpackState(st);clan=e.clan||null;Object.assign(gov,{on:e.gov.on,tax:e.gov.tax,vault:e.gov.vault,laws:e.gov.laws});HOME.fx=[];HOME.u=[];return S},
   save:packState,ui:()=>UI,gov:()=>({tax:gov.tax,vault:gov.vault,laws:gov.laws}),
   time(dt){dt=Math.min(dt,8*3600);if(!(dt>0))return;finish(dt);produce(dt);let t=dt,n=0;while(t>0&&n++<400){const q=n>390?t:Math.min(t,2);marchTick(q);t-=q}UI=[]},
