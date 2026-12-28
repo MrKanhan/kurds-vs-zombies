@@ -4,7 +4,7 @@ const netNow=()=>Date.now()+NET.off,netClock=()=>netNow()*NET.scale/6e4*12/DAYMI
 const store=(k,v)=>{try{if(v===undefined)return localStorage[k]||'';v===null?localStorage.removeItem(k):localStorage[k]=v}catch{return''}};
 function netUrl(){const h=(IN_APP?store('kvzHost')||HOST_URL:'')||(IN_APP?'':location.origin);return h?h.replace(/\/+$/,'').replace(/^http/,'ws')+'/ws':''}
 const bar1=(t,b)=>{const e=$('#netbar');e.hidden=!t;if(t)e.innerHTML=`<i></i><span>${t}</span>${b||''}`};
-function netOpen(){clearTimeout(NET.rt);const u=netUrl();if(!u){bar1('This app needs the address of the game server.','<button class="b sun" data-a="nhost">Set address</button>');return}let w;try{w=new WebSocket(u)}catch{return netLost()}NET.ws=w;const kill=setTimeout(()=>w.close(),12000);
+function netOpen(){clearTimeout(NET.rt);const u=netUrl();if(!u){bar1('This app needs the address of the game server.','<button class="b sun" data-a="nhost">Set address</button>');return}let w;try{w=new WebSocket(u)}catch{return netLost()}NET.ws=w;let kill=setTimeout(()=>{/* a slow phone may only be busy: give it one more moment */kill=setTimeout(()=>w.close(),6000)},12000);
   w.onopen=()=>{clearTimeout(kill);netSend('hello',{k:store('kvzKey')}).then(netHello).catch(()=>w.close())};
   w.onmessage=e=>{if(e.data=='o')return;let m;try{m=JSON.parse(e.data)}catch{return}if(m.i){const q=NET.wait.get(m.i);NET.wait.delete(m.i);if(m.me&&m.i>=NET.last)netApply(m.me);if(q)m.e?q[1](m.e):q[0](m.r)}else PUSH[m.t]?.(m)};
   w.onclose=()=>{clearTimeout(kill);if(NET.ws==w)netLost()}}
