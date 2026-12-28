@@ -45,7 +45,7 @@ export class World{
   tries(k,n){const now=this.now();if(this.try.size>5000)this.try.clear();const l=(this.try.get(k)||[]).filter(t=>now-t<10*MIN);if(l.length>=n)throw 'Too many tries. Wait 10 minutes.';l.push(now);this.try.set(k,l)}
   async hash(f){if(this.hn>=4)throw 'Too fast. Wait a moment.';this.hn++;try{return await f()}finally{this.hn--}}
   async session(id){const k=newKey(),h=await hex(k),now=this.now();this.sql('DELETE FROM sessions WHERE t<?',now-180*D);this.sql('INSERT INTO sessions(h,id,t) VALUES(?,?,?)',h,id,now);this.sql('DELETE FROM sessions WHERE id=? AND h NOT IN(SELECT h FROM sessions WHERE id=? ORDER BY t DESC LIMIT 8)',id,id);return k}
-  login(c,p,fresh,sk=''){c.sk=sk;const old=this.on.get(p.id);if(old&&old!=c){old.send('{"t":"bye"}');old.id=0;old.save();old.close()}c.id=p.id;c.vr='';c.save();this.on.set(p.id,c);p.since=this.now();this.run(p);const l=p.log||[];p.log=[];
+  login(c,p,fresh,sk=''){c.sk=sk;const old=this.on.get(p.id);if(old&&old!=c){old.send('{"t":"bye"}');old.id=0;old.save();old.close()}c.id=p.id;c.vr='';c.save();this.on.set(p.id,c);/* a short loss of connection does not end the night */if(!old&&this.now()-(p.seen||0)>90e3)p.since=this.now();this.run(p);const l=p.log||[];p.log=[];
     this.soon(()=>{if(l.length)this.send(p.id,{t:'news',l});if(p.clan){const cl=this.clans.get(p.clan);this.pushClan(cl);this.pushRally(cl);this.pushRooms(p.clan)}});return{id:p.id,name:p.name,slot:p.slot,now:this.now(),scale:this.scale,me:this.me(p),pick:fresh,reg:this.hasPw(p.id)?1:0,ses:sk?1:0}}
   soon(f){queueMicrotask(()=>Promise.resolve().then(()=>Promise.resolve()).then(()=>setTimeout(f,0)))}
   /* ---- things that happen by themselves ---- */

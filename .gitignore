@@ -21,3 +21,5 @@ android/local.properties
 *.log
 .DS_Store
 dist/
+# written by "cap sync", which npm run apk always does first
+android/capacitor.settings.gradle

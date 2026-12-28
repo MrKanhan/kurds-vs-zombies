@@ -41,6 +41,8 @@ Known limits:
 - Battles run on the player's device. The server decides what can be attacked and caps rewards and losses, but this is not complete cheat protection.
 - Voice goes directly between players and has no relay server, so it can fail on some mobile networks.
 - There is no password reset by email. A secret code shown at the start opens the base if the password is lost.
+- The map has room for 1,054 players, and an unused base is never removed yet.
+- Leaving a raid halfway costs the attacker nothing.
 - There is no way to report or block players yet.
 - The Kurdish text still needs a review by a native speaker.
 
@@ -65,7 +67,7 @@ To see a night quickly, make the days 20 times faster: `SCALE=20 npm start` (in 
 
 Every push builds the web version, the APK and the IPA on GitHub. Open [Actions](https://github.com/MrKanhan/kurds-vs-zombies/actions), pick the newest run and download them under **Artifacts** (you need to be signed in to GitHub).
 
-**Android.** To build the APK yourself, install Android Studio and Java 21 to 24, then run `npm run apk`. The app is saved as `dist/kurds-vs-zombies.apk`. This is a test build; Google Play needs a build signed with your own key.
+**Android.** To build the APK yourself, install Android Studio and Java 21 to 24, then run `npm run apk`. The app is saved as `dist/kurds-vs-zombies.apk`. This is a test build; Google Play needs a build signed with your own key. Test builds from different computers are signed differently, so Android may ask you to uninstall the old app first. That erases a guest's login, so register before you update.
 
 **iPhone.** Apple only lets signed apps run on an iPhone, and signing needs an Apple Developer account. On a Mac: `npm run build`, `npx cap sync ios`, `npx cap open ios`, then choose your team in Xcode. Without that, iPhone players can use the web version.
 
@@ -91,6 +93,12 @@ While there is no public server, the app asks for a server address. Start the ga
 
 Run the tests with `npm test`. Every new English text needs a line `English|Kurdish` in `src/ku.txt`.
 
+## Before going live
+
+- Put the server online with `npx wrangler login` and `npx wrangler deploy`, then set its address in `app.json` and rebuild the apps.
+- Check that password hashing (`slow` in `server/world.js`) stays inside the CPU limit of the Cloudflare plan you use.
+- Add a way to report and block players. The app stores ask for it.
+
 ## Credits and licences
 
 - three.js: MIT.
@@ -100,7 +108,7 @@ Run the tests with `npm test`. Every new English text needs a line `English|Kurd
 - Map heights: Mapzen, and [the sources listed by Tilezen](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 - Map colour: contains modified Copernicus Sentinel data 2022 to 2024.
 - Character bodies: made from the MakeHuman base mesh, CC0.
-- Hero, zombie, weapon, item, castle and story pictures: AI-generated with Qwen-Image (Apache-2.0). Models, seeds and prompts are in [art/CREDITS.md](art/CREDITS.md).
+- Hero, zombie, weapon, item, castle and story pictures: AI-generated with Qwen-Image and FLUX.1-schnell (both Apache-2.0). Models, seeds and prompts are in [art/CREDITS.md](art/CREDITS.md).
 
 Details are in [src/LICENSES.md](src/LICENSES.md).
 
