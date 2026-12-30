@@ -1,0 +1,6 @@
+/* walking: magazine, cross that opens when shots stray, scope, reload and heat bar */
+#wkgunb{position:relative}#wfmag{font:26px/1 var(--fd);font-style:normal;color:#fff}#wfmag:empty{display:none}#wfmag.low{color:#ff7a5c}#wfmag:not(:empty)+b{font-size:15px;opacity:.75}#wfmag:not(:empty)+b::before{content:'/ '}
+#wkaim{width:var(--wf,22px);height:var(--wf,22px);margin:calc(var(--wf,22px)/-2)}
+#wfbar{left:50%;top:calc(50% + 34px);width:84px;height:5px;margin-inline-start:-42px;border-radius:3px;background:rgba(0,0,0,.45);overflow:hidden;opacity:0;pointer-events:none!important;direction:ltr}#wfbar u{display:block;height:100%;background:#ffe2a0}#wfbar.hot u{background:#ff5a35}
+#wfscope{inset:0;opacity:0;pointer-events:none!important;background:linear-gradient(#0a0a0a,#0a0a0a) 50% 50%/1px 100% no-repeat,linear-gradient(#0a0a0a,#0a0a0a) 50% 50%/100% 1px no-repeat,radial-gradient(circle closest-side,transparent 88%,rgba(0,0,0,.75) 93%,#050505 96%)}#wfscope.on{opacity:1}
+#wfscope s{position:absolute;left:50%;top:50%;width:92vh;height:92vh;max-height:92%;aspect-ratio:1;transform:translate(-50%,-50%);background:linear-gradient(#0a0a0a,#0a0a0a) 0 50%/34% 4px no-repeat,linear-gradient(#0a0a0a,#0a0a0a) 100% 50%/34% 4px no-repeat,linear-gradient(#0a0a0a,#0a0a0a) 50% 100%/4px 34% no-repeat;border-radius:50%}

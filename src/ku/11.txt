@@ -1,0 +1,7 @@
+Graphics|گرافیک
+Automatic|خۆکار
+Low|نزم
+Medium|مامناوەند
+High|بەرز
+Light|ڕووناکی
+If the game is slow, choose Low.|ئەگەر یارییەکە خاوە، نزم هەڵبژێرە.

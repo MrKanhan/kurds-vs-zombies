@@ -116,7 +116,7 @@ float cov(vec3 p,int kind,out vec2 hs){float c=0.;hs=vec2(clamp((p.y-uCb)/(uCt-u
   if(kind!=0)for(int i=0;i<4;i++){vec4 q=uCl[i];vec3 d=(pw-q.xyz)/vec3(q.w,q.w*.5,q.w);float e=1.-dot(d,d);if(e>0.){float ce=smoothstep(0.,.8,e)*.7*smoothstep(-.7,-.25,d.y);if(ce>c){c=ce;hs=vec2(clamp(d.y*.5+.5,0.,1.),.36);}}}
   return c;}
 float cden(vec3 p,float c,float sc,bool fine){vec3 w=vec3(uT*2.2,0.,uT*.9);float b=texture(tN3,(p+w)/(vec3(1150.,760.,1150.)*sc)).r,d=clamp((b-(1.-c))/max(c,.001),0.,1.);
-  if(fine&&d>0.){float e=texture(tN3,(p+w*1.6)/(190.*mix(1.,sc,.5))).g;d=clamp((d-(1.-e)*.34)/(1.-(1.-e)*.34),0.,1.);}
+  if(fine&&d>0.){float e=texture(tN3,(p+w*1.6)/(190.*mix(1.,sc,.5))).g;d=clamp((d-(1.-e)*.46)/(1.-(1.-e)*.46),0.,1.);}
   return d*smoothstep(.5,1.,seg(p,uEa,uEb)/22.);}
 vec2 ell(vec3 ro,vec3 rd,vec4 q){vec3 s=vec3(q.w,q.w*.5,q.w)*1.5,o=(ro-q.xyz)/s,d=rd/s;float a=dot(d,d),b=dot(o,d),c=dot(o,o)-1.,h=b*b-a*c;if(h<0.)return vec2(1e9,-1e9);h=sqrt(h);return vec2((-b-h)/a,(-b+h)/a);}
 void cmarch(vec3 rd,float t0,float t1,int kind,int NC,float jt,float phs,inout float Tc,inout vec3 cc){if(t1<=t0||Tc<.02)return;float dt=(t1-t0)/float(NC);
@@ -147,6 +147,29 @@ const ICF=`varying vec2 vUv;uniform sampler2D tScene,tAtm,tVel;uniform vec2 uRes
 vec3 sm(vec2 u){vec3 s=texture2D(tScene,u).rgb;if(uAt>.5){vec4 a=texture2D(tAtm,u);s=s*a.a+a.rgb;}return s;}
 void main(){vec2 v=texture2D(tVel,vUv).xy;vec3 c=sm(vUv);if(length(v*uRes)>.7){float j=fract(52.9829189*fract(dot(gl_FragCoord.xy+uFr*3.1,vec2(.06711056,.00583715))));c=vec3(0.);for(int i=0;i<7;i++)c+=sm(vUv+v*((float(i)+j)/7.-.5));c/=7.;}gl_FragColor=vec4(c,1.);}`;
 
+/* a10: the game's models as the film shows them. They keep their shapes but are painted for this scale and light:
+   bricks, tiles and leaves stay small when a model is drawn many times its size, greens turn to the dusty olive of oak scrub, walls lose their toy brightness,
+   the eagle gets dull feather bars. Nothing here is used by the game itself. */
+const a10_film=rig=>{const m=patch(new T3.MeshStandardMaterial({vertexColors:true,roughness:rig?.8:.88,metalness:.02}),rig),ob=m.onBeforeCompile;
+  m.onBeforeCompile=s=>{ob(s);if(!rig)s.vertexShader=s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
+#ifdef USE_INSTANCING
+vP=position*max(1.,length(instanceMatrix[1].xyz)/4.2);
+#else
+vP=position*max(1.,length(modelMatrix[1].xyz)/4.2);
+#endif`);
+    s.fragmentShader=s.fragmentShader.replace('#include <alphamap_fragment>',`#include <alphamap_fragment>
+{vec3 a10c=diffuseColor.rgb;float a10l=dot(a10c,vec3(.3,.6,.1));`+(rig?'a10c=mix(a10c,vec3(a10l)*vec3(1.,.86,.66),.55)*(.62+.5*fract(sin(dot(floor(vP.xz*vec2(60.,9.)),vec2(12.9,78.2)))*43758.5));':'if(vMt>4.5&&vMt<5.5)a10c=mix(a10c,a10l*vec3(.8,.8,.42),.6)*.82;else if(vMt<8.5)a10c=mix(a10c,vec3(a10l)*vec3(1.,.94,.84),.3)*.97;')+'diffuseColor.rgb=a10c;}')};
+  m.customProgramCacheKey=()=>'a10film'+(rig?'r':'s');return m};
+/* the long evening shadows of trees, houses and the citadel, laid on the land as one mesh. L: [x, z, height, width]. Where the hills already shade the ground nothing is added */
+function a10_shade(H,SH,L,U){const n=LOWQ?200:384,vy=(i,j)=>ihAt(H,(i/n-.5)*IWD,(j/n-.5)*IWD),ly=(x,z)=>{const gx=(x/IWD+.5)*n,gz=(z/IWD+.5)*n,i=Math.floor(gx),j=Math.floor(gz),fx=gx-i,fz=gz-j,a=vy(i,j),b=vy(i+1,j),c=vy(i,j+1),d=vy(i+1,j+1);return fx+fz<1?a+(b-a)*fx+(c-a)*fz:d+(c-d)*(1-fx)+(b-d)*(1-fz)};
+  const sh=Math.hypot(ISUN.x,ISUN.z),dx=-ISUN.x/sh,dz=-ISUN.z/sh,tn=ISUN.y/sh,P=[],A=[],I=[],N=8;
+  for(const[x,z,h,w]of L){const vis=sst(-4.5,4.5,ihAt(H,x,z)+1.4+h*.5-bil(SH,256,(x/IWD+.5)*256-.5,(z/IWD+.5)*256-.5));if(vis<.05)continue;const len=Math.min(h/tn,h*4.5),o=P.length/3;
+    for(let k=0;k<=N;k++){const v=k/N;for(const u of[-1,0,1]){const X=x+dx*v*len-dz*u*w*.5*(1+.25*v),Z=z+dz*v*len+dx*u*w*.5*(1+.25*v),y=ly(X,Z);P.push(X,y+.3,Z);A.push(u,v,y<IWL?0:vis)}}
+    for(let k=0;k<N;k++)for(let u=0;u<2;u++){const a=o+k*3+u;I.push(a,a+1,a+3,a+1,a+4,a+3)}}
+  const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(P,3));g.setAttribute('a',new T3.Float32BufferAttribute(A,3));g.setIndex(I);
+  const m=new T3.Mesh(g,new T3.ShaderMaterial({uniforms:U,vertexShader:'attribute vec3 a;varying vec3 vA,vW;void main(){vA=a;vW=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
+    fragmentShader:'varying vec3 vA,vW;uniform float uFog;void main(){float al=smoothstep(0.,.6,1.-abs(vA.x))*smoothstep(1.,.25,vA.y)*smoothstep(0.,.04,vA.y)*vA.z*.58;if(uFog>0.)al*=exp(-distance(vW,cameraPosition)*uFog*1.6);gl_FragColor=vec4(.004,.006,.012,al);}',
+    transparent:true,depthWrite:false,side:T3.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,blending:T3.CustomBlending,blendSrc:T3.SrcAlphaFactor,blendDst:T3.OneMinusSrcAlphaFactor,blendSrcAlpha:T3.ZeroFactor,blendDstAlpha:T3.OneFactor}));m.frustumCulled=false;m.renderOrder=1;return m}
 function introBuild(){const S=skyCalc(),H=read16('i_h',512,IV.hmin,IV.hmax),SH=read16('i_s',256,IV.shmin,IV.shmax),col=a=>new T3.Vector3(...a);
   const U={tSky:{value:S.tex},tSh:{value:hfTex(SH,256,256,1)},uSun:{value:ISUN},uSunC:{value:col(S.sunC)},uAU:{value:col(S.up)},uAS:{value:col(S.sn)},uAA:{value:col(S.aw)},uT:{value:0},uWL:{value:IWL},uWorld:{value:IWD},uDA:{value:0},uFog:{value:0}};
   const sc=new T3.Scene(),cam=new T3.PerspectiveCamera(38,2,1,9000),rcam=new T3.PerspectiveCamera(38,2,1,9000),sm=(v,f,u)=>new T3.ShaderMaterial({uniforms:{...U,...u},vertexShader:v,fragmentShader:f});
@@ -166,12 +189,16 @@ function introBuild(){const S=skyCalc(),H=read16('i_h',512,IV.hmin,IV.hmax),SH=r
   const mx=Math.max(...S.sunC),sun=new T3.DirectionalLight(new T3.Color(S.sunC[0]/mx,S.sunC[1]/mx,S.sunC[2]/mx),mx);sun.position.copy(ISUN).multiplyScalar(100);sc.add(sun);
   const hl=new T3.HemisphereLight(new T3.Color(...S.up),new T3.Color(...S.aw).multiplyScalar(.5),1);sc.add(hl);
   {const s2=new T3.Scene();s2.add(new T3.Mesh(dome.geometry,dome.material));const pg=new T3.PMREMGenerator(R3);sc.environment=pg.fromScene(s2,.02).texture;pg.dispose()}
-  const noRef=[],M=IV.mound,cs=16.2,cast=new T3.Mesh(geo('b','castle',2),MAT);cast.scale.setScalar(cs);cast.position.set(M[0]-3*cs,M[1]+2.5-1.1*cs,M[2]-3*cs);sc.add(cast);
-  const r=rng(41),inst=(key,L)=>{const gg=decG(key),hh=hgt(gg),im=new T3.InstancedMesh(gg,MAT,L.length),q=new T3.Quaternion(),m=new T3.Matrix4(),c=new T3.Color();L.forEach(([x,z,s,a,w,cl],i)=>{const y=ihAt(H,x,z),f=key[0]=='i'?s/hh:s,o=key[0]=='b'?f:0;q.setFromAxisAngle(UP,a);m.compose(V(x-o,y-.2,z-o),q,V(f*w,f,f*w));im.setMatrixAt(i,m);im.setColorAt(i,c.setHex(cl))});im.frustumCulled=false;sc.add(im);if(key[0]=='i')noRef.push(im)};
+  const FM=a10_film(0),noRef=[],M=IV.mound,cs=16.2,cast=new T3.Mesh(geo('b','castle',2),FM);cast.scale.setScalar(cs);cast.position.set(M[0]-3*cs,M[1]+2.5-1.1*cs,M[2]-3*cs);sc.add(cast);
+  const r=rng(41),inst=(key,L)=>{const gg=decG(key),hh=hgt(gg),im=new T3.InstancedMesh(gg,FM,L.length),q=new T3.Quaternion(),m=new T3.Matrix4(),c=new T3.Color();L.forEach(([x,z,s,a,w,cl],i)=>{const y=ihAt(H,x,z),f=key[0]=='i'?s/hh:s,o=key[0]=='b'?f:0;q.setFromAxisAngle(UP,a);m.compose(V(x-o*(Math.cos(a)+Math.sin(a)),y-(o?.5:.2),z-o*(Math.cos(a)-Math.sin(a))),q,V(f*w,f,f*w));im.setMatrixAt(i,m);im.setColorAt(i,c.setHex(cl))});im.frustumCulled=false;sc.add(im);if(key[0]=='i')noRef.push(im)};
   const F=IV.fly,nearFly=(x,z)=>{for(let i=0;i<F.length;i+=3){const p=F[i];if(Math.abs(p[0]-x)<60&&Math.abs(p[2]-z)<60&&p[1]-ihAt(H,p[0],p[2])<70)return 1}return 0},slope=(x,z)=>Math.hypot(ihAt(H,x+4,z)-ihAt(H,x-4,z),ihAt(H,x,z+4)-ihAt(H,x,z-4))/8,T0=[],T1=[],HS=[[],[],[]],hc=[0xffffff,0xf2e4c8,0xe6d2b0,0xdcd6c8];
-  for(let i=0,c=0;i<60000&&c<(LOWQ?700:2200);i++){const x=(r()-.5)*IWD*.94,z=(r()-.5)*IWD*.94,y=ihAt(H,x,z),dm=Math.hypot(x-M[0],z-M[2]);if(y<IWL+2.5||y>250||slope(x,z)>.3||dm<96||r()>.25+.75*sst(.62,.35,ns2(x*.006,z*.006))||nearFly(x,z))continue;(c++%3?T0:T1).push([x,z,5+r()*6,r()*6,1+r()*.5,new T3.Color().setHSL(.2+r()*.06,.34,.2+r()*.09).getHex()])}
-  for(let i=0,c=0;i<4000&&c<(LOWQ?40:110);i++){const a=r()*6.283,d=118+Math.sqrt(r())*230,x=M[0]+Math.cos(a)*d,z=M[2]+Math.sin(a)*d,y=ihAt(H,x,z);if(y<IWL+2||slope(x,z)>.16)continue;HS[r()*3|0].push([x,z,5.5+r()*2.5,0,1,hc[r()*4|0]]);c++}
+  /* a10: oaks stand in groves, thick in the hollows and thin on open ground, the tall ones in the middle; a few are dry */
+  for(let i=0,c=0;i<160000&&c<(LOWQ?700:2200);i++){const x=(r()-.5)*IWD*.94,z=(r()-.5)*IWD*.94,y=ihAt(H,x,z),dm=Math.hypot(x-M[0],z-M[2]);if(y<IWL+2.5||y>250||dm<96)continue;const gv=sst(.62,.3,ns2(x*.006,z*.006))*(.12+.88*sst(.6,.34,ns2(x*.031+5,z*.031)));if(r()>gv+.035||slope(x,z)>.3||nearFly(x,z))continue;const dry=r()<.12;(c++%3?T0:T1).push([x,z,3.6+r()*3.2+gv*5.5,r()*6,1.05+r()*.6,new T3.Color().setHSL(dry?.11+r()*.04:.17+r()*.09,dry?.3:.3+r()*.12,.17+r()*.11).getHex()])}
+  /* a10: the town is built in short streets that ring the mound, houses side by side and facing each other */
+  for(let b=0,c=0;b<400&&c<(LOWQ?40:110);b++){const a=r()*6.283,d=128+Math.sqrt(r())*200,bx=M[0]+Math.cos(a)*d,bz=M[2]+Math.sin(a)*d,th=a+1.5708+(r()-.5)*.6,ux=Math.cos(th),uz=Math.sin(th);if(ihAt(H,bx,bz)<IWL+3||slope(bx,bz)>.14)continue;
+    for(let row=0;row<2;row++)for(let j=-3;j<=3&&c<(LOWQ?40:110);j++){const f=5+r()*2.2,x=bx+ux*j*(f*2.25)-uz*(row?9.5:-9.5)+(r()-.5)*2,z=bz+uz*j*(f*2.25)+ux*(row?9.5:-9.5)+(r()-.5)*2,y=ihAt(H,x,z);if(r()<.18||y<IWL+2||slope(x,z)>.16||Math.hypot(x-M[0],z-M[2])<112)continue;HS[r()*3|0].push([x,z,f,-th+(row?0:Math.PI),1,hc[r()*4|0]]);c++}}
   inst('i|tree0',T0);inst('i|tree1',T1);HS.forEach((L,i)=>L.length&&inst('b|house|'+(i+1),L));
+  {const sd=a10_shade(H,SH,[...T0.map(t=>[t[0],t[1],t[2]*.9,t[2]*.5*t[4]]),...T1.map(t=>[t[0],t[1],t[2]*.85,t[2]*.62*t[4]]),...HS.flat().map(t=>[t[0],t[1],t[2]*2.1,t[2]*2.5]),[M[0],M[2],cs*3.4,cs*6.4]],U);sc.add(sd);noRef.push(sd)}
   // spray thrown up where the flyer skims the lake
   const SN=180,sg=new T3.BufferGeometry();sg.setAttribute('position',new T3.BufferAttribute(new Float32Array(SN*3),3));sg.setAttribute('a',new T3.BufferAttribute(new Float32Array(SN),1));
   const spm=new T3.ShaderMaterial({uniforms:{...U,uH:{value:600}},vertexShader:'attribute float a;varying float vA;varying vec3 vW;uniform float uH;void main(){vA=a;vW=position;vec4 mv=viewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=uH*(1.6-a)*.8/-mv.z;}',
@@ -183,7 +210,7 @@ function introBuild(){const S=skyCalc(),H=read16('i_h',512,IV.hmin,IV.hmax),SH=r
   const mV=fsM(IVF,{tScene:{value:null},uIPV:mA.uniforms.uIPV,uPPV:{value:new T3.Matrix4()},uCam:mA.uniforms.uCam,uDA:{value:IDA},uSh:{value:.5},uEs:{value:new T3.Vector3()}});
   const mC=fsM(ICF,{tScene:{value:null},tAtm:{value:null},tVel:{value:null},uRes:{value:new T3.Vector2()},uFr:mA.uniforms.uFr,uAt:{value:1}});
   // soften the air picture: the jitter that hides the marching steps is grain, and this smooths it away
-  const mB=fsM('varying vec2 vUv;uniform sampler2D t;uniform vec2 px;void main(){vec4 a=texture2D(t,vUv)*.2;for(int i=0;i<4;i++){vec2 o=px*(i<2?vec2(1.4,.5):vec2(-.5,1.4))*(mod(float(i),2.)<.5?1.:-1.);a+=texture2D(t,vUv+o)*.125+texture2D(t,vUv+o*2.1)*.075;}gl_FragColor=a;}',{t:{value:null},px:{value:new T3.Vector2()}});
+  const mB=fsM('varying vec2 vUv;uniform sampler2D t;uniform vec2 px;void main(){vec4 a=texture2D(t,vUv)*.2;for(int i=0;i<4;i++){vec2 o=px*(i<2?vec2(1.15,.4):vec2(-.4,1.15))*(mod(float(i),2.)<.5?1.:-1.);a+=texture2D(t,vUv+o)*.125+texture2D(t,vUv+o*2.)*.075;}gl_FragColor=a;}',{t:{value:null},px:{value:new T3.Vector2()}});
   const mAcc=fsM('varying vec2 vUv;uniform sampler2D t;uniform float w;void main(){gl_FragColor=vec4(texture2D(t,vUv).rgb*w,1.);}',{t:{value:null},w:{value:1}},1);
   // single clouds on the way down, which the flight goes through
   const cl=[[250,150],[540,125],[830,112],[1110,96]];cl.forEach(([s,rad],i)=>{const p=F[Math.round(s/IV.step)];mA.uniforms.uCl.value[i].set(p[0]+(i%2?24:-20),p[1]-6,p[2]+(i%2?-18:14),rad)});
@@ -205,7 +232,7 @@ function introFly(dt){const I=IN,st=INTRO,o=IV.orbit,M=IV.mound,w=sst(o.s-260,o.
   let dy=cam.rotation.y-py;dy=Math.atan2(Math.sin(dy),Math.cos(dy));st.roll+=(Math.max(-.2,Math.min(.2,-dy/Math.max(dt,.001)*.28))*(1-w)-st.roll)*Math.min(1,dt*2.5);cam.rotation.z=st.roll;
   cam.aspect=VW/VH;cam.fov=VW/VH<1.6?46:38;cam.updateProjectionMatrix();cam.updateMatrixWorld();
   // the eagle, its wake on the water and the tunnel it leaves in a cloud
-  for(const k in I.inst)I.inst[k].count=0;putUnit('eagle',qE.x,qE.y,qE.z,yaw,T*5,1,0,0,pit*.8,3,I.sc,I.inst);for(const k in I.inst){const m=I.inst[k];m.instanceMatrix.needsUpdate=true;m.iA.needsUpdate=true;m.frustumCulled=false}
+  for(const k in I.inst)I.inst[k].count=0;putUnit('eagle',qE.x,qE.y,qE.z,yaw,T*5,1,0,0,pit*.8,3,I.sc,I.inst);for(const k in I.inst){const m=I.inst[k];if(m.material===RIGM)m.material=I.fe??=a10_film(1);m.instanceMatrix.needsUpdate=true;m.iA.needsUpdate=true;m.frustumCulled=false}
   const low=qE.y<IWL+5&&ihAt(I.H,qE.x,qE.z)<IWL-.3;if(low&&(I.tn-=dt)<0){I.tn=.07;I.trail.unshift([qE.x,qE.z,0,1])}I.trail.length=Math.min(I.trail.length,20);
   const tr=I.lm.uniforms.uTr.value;for(let i=0;i<20;i++){const q=I.trail[i];if(q){q[2]+=dt;tr[i].set(q[0],q[1],q[2],Math.max(0,1-q[2]/3.2))}else tr[i].set(0,0,0,0)}
   // spray: droplets thrown back and up, falling again

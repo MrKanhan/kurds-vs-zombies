@@ -1,0 +1,57 @@
+Pomegranate garden|باخی هەنار
+Old tea house|چایخانەی کۆن
+Empty hospital|نەخۆشخانەی چۆڵ
+Saffron field|کێڵگەی زەعفەران
+Truck graveyard|گۆڕستانی لۆری
+Gun workshop|وەستاخانەی چەک
+Rug weavers|بەڕەچنەکان
+Police store|کۆگای پۆلیس
+Walk there|بە پێ بڕۆ بۆ ئەوێ
+# km|# کم
+# m|# م
+# min|# خولەک
+# h # min|# کاتژمێر و # خولەک
+On foot|بە پێ
+By car|بە ئۆتۆمبێل
+Search|گەڕان
+What to show|چی پیشان بدرێت
+Go to my base|بڕۆ بۆ بنکەکەم
+Go to me|بڕۆ بۆ شوێنی خۆم
+Town or player|شار یان یاریزان
+Nothing found|هیچ نەدۆزرایەوە
+Bases|بنکەکان
+Hordes|لەشکرەکان
+Goods|کاڵا
+Names|ناوەکان
+Air drops|سندوقە ئاسمانییەکان
+Air drop|سندوقی ئاسمانی
+Special places|شوێنە تایبەتەکان
+Special place|شوێنی تایبەت
+Not found yet|هێشتا نەدۆزراوەتەوە
+Clan mate|هاوڕێی کلان
+Your camp|کەمپی تۆ
+Your car|ئۆتۆمبێلەکەت
+You are here|تۆ لێرەیت
+Your walk goes on from here|گەشتەکەت لێرەوە بەردەوام دەبێت
+Marker|نیشانە
+Remove the marker|نیشانەکە لاببە
+Marked place|شوێنی دیاریکراو
+City|شاری گەورە
+Town|شار
+Village|گوند
+Wild land|دەشت و چۆڵ
+Ruined houses with boxes to open. The dead walk in the streets.|خانووی وێران و سندوق بۆ کردنەوە. مردووەکان لە شەقامەکاندا دەگەڕێن.
+Mount Halgurd|چیای هەڵگورد
+Mount Korek|چیای کۆڕەک
+Mount Qandil|چیای قەندیل
+Mount Gara|چیای گارە
+Mount Azmar|چیای ئەزمەڕ
+Lake Dukan|دەریاچەی دوکان
+Lake Darbandikhan|دەریاچەی دەربەندیخان
+Mosul Lake|دەریاچەی مووسڵ
+Great Zab|زێی گەورە
+Little Zab|زێی بچووک
+Sirwan River|ڕووباری سیروان
+Tigris|دیجلە
+Clan camp|کەمپی کلان
+Gone in # min|دوای # خولەک نامێنێت

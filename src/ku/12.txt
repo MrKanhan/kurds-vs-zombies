@@ -1,0 +1,235 @@
+Open # chests from your bag|# سندوق لە جانتاکەت بکەرەوە
+Raise a hero one level|ئاستی پاڵەوانێک بەرز بکەرەوە
+Feed the guardian eagle|خۆراک بدە بە هەڵۆی پاسەوان
+Start a research|توێژینەوەیەک دەست پێ بکە
+Open # boxes outside|# سندوق لە دەرەوە بکەرەوە
+Bring a good load home|بارێکی باش بهێنەوە ماڵەوە
+Drive # m in your car|# م بە ئۆتۆمبێلەکەت لێ بخوڕە
+Visit # towns|سەردانی # شارۆچکە بکە
+Open an air drop|سندوقێکی ئاسمانی بکەرەوە
+Chop # wood|# دار ببڕە
+Mine # stone or ore|# بەرد یان کانزا هەڵبکەنە
+Build # things outside|# شت لە دەرەوە دروست بکە
+Kill # zombies outside|# زۆمبی لە دەرەوە بکوژە
+Kill # zombies outside at night|# زۆمبی بە شەو لە دەرەوە بکوژە
+Ride with a clan mate|لەگەڵ هاوکلانێک سوار بە
+Finish a contract|گرێبەستێک تەواو بکە
+Walk to the notice board at your gate|بڕۆ بۆ تابلۆی ئاگاداری لەبەر دەروازەکەت
+Move with the round pad on the left, or with W, A, S and D.|بە بازنەکەی لای چەپ بجووڵێ، یان بە W و A و S و D.
+Press Hide and stand still|دەست لە خۆشاردنەوە بدە و مەجووڵێ
+When you crouch, the dead see and hear you much less. Behind a cupboard they do not see you at all.|کاتێک دادەنیشیت، مردووەکان زۆر کەمتر دەتبینن و گوێیان لێت دەبێت. لە پشت دۆڵابێکەوە هەر ناتبینن.
+Search the box near your base|سندوقەکەی نزیک بنکەکەت بپشکنە
+Walk close to it and press the green button.|لێی نزیک ببەرەوە و دەست لە دوگمە سەوزەکە بدە.
+Drive a little way with your car|کەمێک بە ئۆتۆمبێلەکەت بڕۆ
+Stand beside the car and press Ride. Gas and brake are on the right.|لە تەنیشت ئۆتۆمبێلەکە بوەستە و دەست لە سواربوون بدە. گاز و برێک لای ڕاستن.
+Drive to {}|بەرەو {} لێ بخوڕە
+Follow the gold mark. The car is loud, so stop before the first houses.|بەدوای نیشانە زێڕینەکەدا بڕۆ. ئۆتۆمبێلەکە دەنگی بەرزە، بۆیە پێش یەکەم خانووەکان بوەستە.
+Open a box in a ruined house|سندوقێک لە خانوویەکی وێران بکەرەوە
+Boxes hold goods for your base. After dark there are more zombies.|سندوقەکان کەلوپەلی بنکەکەتیان تێدایە. دوای تاریکبوون زۆمبی زیاترە.
+Go home and press Exit|بگەڕێوە ماڵەوە و دەست لە دەرچوون بدە
+What you carry is yours only when you are back in your base. If you die, it is lost.|ئەوەی هەڵتگرتووە تەنها کاتێک هی خۆتە کە گەڕایتەوە بنکەکەت. ئەگەر بمریت، لەدەست دەچێت.
+The first night|شەوی یەکەم
+A radio still calls for seven trucks that never arrived.|ڕادیۆیەک هێشتا بانگی حەوت بارهەڵگر دەکات کە هەرگیز نەگەیشتن.
+The lost caravan|کاروانە ونبووەکە
+The trail of the trucks leads west, to Duhok.|شوێنەواری بارهەڵگرەکان بەرەو ڕۆژئاوا دەچێت، بۆ دهۆک.
+The voice of Erbil|دەنگی هەولێر
+Somebody in the city has called every evening since the first night.|لە شەوی یەکەمەوە کەسێک لە شارەوە هەموو ئێوارەیەک بانگ دەکات.
+The road east|ڕێگای ڕۆژهەڵات
+The trucks went on to Sulaymaniyah. Nobody heard from them again.|بارهەڵگرەکان بەرەو سلێمانی ڕۆیشتن. کەس جارێکی تر هەواڵیانی نەبیست.
+The fire of Newroz|ئاگری نەورۆز
+Bring the flame back to the hill above Akre.|گڕەکە بگەڕێنەرەوە بۆ گردەکەی سەرووی ئاکرێ.
+Read the old notice on the board|ئاگادارییە کۆنەکەی سەر تابلۆکە بخوێنەوە
+Old notice|ئاگاداریی کۆن
+To whoever still lives: on the first night seven trucks left Akre with our families.|بۆ هەرکەسێک کە هێشتا ماوە: لە شەوی یەکەمدا حەوت بارهەڵگر بە خێزانەکانمانەوە لە ئاکرێ دەرچوون.
+They carried a lantern with the fire of Newroz. They never arrived.|فانۆسێکیان بە ئاگری نەورۆزەوە پێ بوو. هەرگیز نەگەیشتن.
+If you hear them on a radio, please follow them. Dilovan, keeper of the fire.|ئەگەر لە ڕادیۆ گوێت لێیان بوو، تکایە بەدوایاندا بڕۆ. دڵۆڤان، پارێزەری ئاگرەکە.
+Find a radio in {}|لە {} ڕادیۆیەک بدۆزەوە
+Shirin|شیرین
+Dilovan|دڵۆڤان
+Narin|نارین
+This is Shirin. Zana, do you hear me? I call the caravan every evening.|من شیرینم. زانا، گوێت لێمە؟ هەموو ئێوارەیەک بانگی کاروانەکە دەکەم.
+If somebody else has found this radio: the dead hear it too. Be careful.|ئەگەر کەسێکی تر ئەم ڕادیۆیەی دۆزیوەتەوە: مردووەکانیش گوێیان لێیە. ئاگادار بە.
+Make the street quiet|شەقامەکە بێدەنگ بکە
+You are alive! I thought nobody was left on this road.|تۆ زیندوویت! وامدەزانی کەس لەم ڕێگایە نەماوە.
+A teacher lived in that town. She wrote everything down. Please find her house.|مامۆستایەک لەو شارۆچکەیە دەژیا. هەموو شتێکی دەنووسی. تکایە ماڵەکەی بدۆزەوە.
+Find the house of the teacher|ماڵی مامۆستاکە بدۆزەوە
+Diary of the teacher|ڕۆژنامەی مامۆستاکە
+The first night. The lights went out and the dogs were silent. Then we heard the doors.|شەوی یەکەم. گڵۆپەکان کوژانەوە و سەگەکان بێدەنگ بوون. پاشان گوێمان لە دەرگاکان بوو.
+We put the children in the middle and sang until morning, so they would not hear.|منداڵەکانمان خستە ناوەڕاست و تا بەیانی گۆرانیمان وت، بۆ ئەوەی گوێیان لێ نەبێت.
+At dawn seven trucks came. The driver said: we have room. I leave this book for the next one.|لەگەڵ بەرەبەیان حەوت بارهەڵگر هاتن. شۆفێرەکە وتی: جێگامان هەیە. ئەم کتێبە بۆ ئەوی تر جێ دەهێڵم.
+Look for a trace of the trucks in {}|لە {} بۆ شوێنەواری بارهەڵگرەکان بگەڕێ
+Paper under a stone|کاغەزێک لەژێر بەردێکدا
+We stopped here for water. The bridge is broken, so we turn west to Duhok. Zana.|لێرە بۆ ئاو وەستاین. پردەکە شکاوە، بۆیە بەرەو ڕۆژئاوا دەچین، بۆ دهۆک. زانا.
+The lantern still burns. The children take turns to guard it from the wind.|فانۆسەکە هێشتا دەسووتێت. منداڵەکان بە نۆرە لە با دەیپارێزن.
+Go home and get ready|بگەڕێوە ماڵەوە و خۆت ئامادە بکە
+West, to Duhok? Then I searched on the wrong side all winter.|بۆ ڕۆژئاوا، بۆ دهۆک؟ کەواتە هەموو زستانەکە لە لای هەڵە گەڕاوم.
+Take food and fuel, it is a long road. I stay at the radio.|خۆراک و سووتەمەنی لەگەڵ خۆت ببە، ڕێگاکە دوورە. من لای ڕادیۆکە دەمێنمەوە.
+That is Duhok. I studied there. In summer we ate ice cream by the dam.|ئەوە دهۆکە. من لەوێ خوێندوومە. لە هاویندا لەلای بەنداوەکە بەستەنیمان دەخوارد.
+Zana had a brother in the city. Look for his house.|زانا برایەکی لە شارەکە هەبوو. بۆ ماڵەکەی بگەڕێ.
+Find the house of the brother|ماڵی براکە بدۆزەوە
+Log book of Zana|دەفتەری ڕێگای زانا
+Day two. Two trucks have no fuel. We share the people over the other five.|ڕۆژی دووەم. دوو بارهەڵگر سووتەمەنییان نەماوە. خەڵکەکە بەسەر پێنجەکەی تردا دابەش دەکەین.
+My brother is gone, but his tea was still on the stove. I drank it for him.|براکەم لێرە نەماوە، بەڵام چاکەی هێشتا لەسەر زۆپاکە بوو. لەجیاتی ئەو خواردمەوە.
+Look for things of the caravan: open boxes in {}|بۆ کەلوپەلی کاروانەکە بگەڕێ: لە {} سندوق بکەرەوە
+Blankets, bread, small shoes. So the children were here.|بەتانی، نان، پێڵاوی بچووک. کەواتە منداڵەکان لێرە بوون.
+There is a school close to you. Children always draw what they see.|قوتابخانەیەک لە نزیکتە. منداڵ هەمیشە ئەوە دەکێشێت کە دەیبینێت.
+Find the school|قوتابخانەکە بدۆزەوە
+Drawing on the wall|وێنەیەک لەسەر دیوار
+Five trucks, a yellow lantern and a tall man with a moustache. All of them smile.|پێنج بارهەڵگر، فانۆسێکی زەرد و پیاوێکی باڵابەرز بە سمێڵەوە. هەموویان پێدەکەنن.
+Under it stands: Narin drew this. Narin is eight and is not afraid.|لەژێریدا نووسراوە: ئەمە نارین کێشاویەتی. نارین تەمەنی هەشت ساڵە و ناترسێت.
+Clear the way out of the school|ڕێگای دەرچوون لە قوتابخانەکە پاک بکەرەوە
+I heard the shots over the radio. Are you hurt? Say something!|لە ڕادیۆکەوە گوێم لە تەقەکان بوو. بریندار بوویت؟ شتێک بڵێ!
+Good. The log book speaks of a village called Atrush. Go there next.|باشە. دەفتەرەکە باسی گوندێک دەکات بە ناوی ئەتروش. ئێستا بڕۆ بۆ ئەوێ.
+Find where the caravan slept in {}|شوێنی نوستنی کاروانەکە لە {} بدۆزەوە
+Day five. We hid three nights under this roof. The dead walked past like rain.|ڕۆژی پێنجەم. سێ شەو لەژێر ئەم بنمیچەدا خۆمان شاردەوە. مردووەکان وەک باران بە لاماندا ڕۆیشتن.
+A voice on the radio calls us from Erbil. It is weak, but it is a person. We go to her.|دەنگێک لە ڕادیۆوە لە هەولێرەوە بانگمان دەکات. لاوازە، بەڵام مرۆڤە. دەچین بۆ لای.
+They heard me. All this time I did not know that they heard me.|گوێیان لێم بوو. هەموو ئەم ماوەیە نەمزانی کە گوێیان لێمە.
+I see your dust from the wall! Go to my old radio room first, but quietly.|لەسەر شووراکەوە تۆزەکەت دەبینم! سەرەتا بڕۆ بۆ ژووری ڕادیۆ کۆنەکەم، بەڵام بە بێدەنگی.
+Find the old radio room|ژووری ڕادیۆ کۆنەکە بدۆزەوە
+That was my room. I had to leave it when the stairs fell. Now I sit behind the citadel wall.|ئەوە ژوورەکەی من بوو. کە پلیکانەکان ڕووخان ناچار بووم جێی بهێڵم. ئێستا لە پشت شوورای قەڵاکە دادەنیشم.
+The antenna is broken. With some scrap you can repair it. Then every city can hear us.|ئەنتێناکە شکاوە. بە هەندێک ئاسن دەتوانیت چاکی بکەیتەوە. ئەوسا هەموو شارەکان گوێیان لێمان دەبێت.
+Repair the antenna|ئەنتێناکە چاک بکەرەوە
+It works! I send one call to all the cities. It will be loud for three minutes.|کار دەکات! بانگێک بۆ هەموو شارەکان دەنێرم. سێ خولەک دەنگی بەرز دەبێت.
+Stay close to the radio and do not let them break it.|لە نزیک ڕادیۆکە بمێنەوە و مەهێڵە بیشکێنن.
+Guard the radio|ڕادیۆکە بپارێزە
+This is Dilovan in Akre. I hear you. I kept the place for the fire clean all winter.|من دڵۆڤانم لە ئاکرێ. گوێم لێتانە. هەموو زستانەکە شوێنی ئاگرەکەم بە پاکی هێشتەوە.
+Dilovan! The caravan came to me and went on east. I marked a map. It is in the house by the old market.|دڵۆڤان! کاروانەکە هاتە لای من و بەرەو ڕۆژهەڵات ڕۆیشت. نەخشەیەکم نیشانە کردووە. لە خانووەکەی لای بازاڕە کۆنەکەیە.
+Find the map of Shirin|نەخشەکەی شیرین بدۆزەوە
+Map of Shirin|نەخشەی شیرین
+Red line: the road by Chamchamal. Blue line: the river. Do not cross it at night.|هێڵی سوور: ڕێگای چەمچەماڵ. هێڵی شین: ڕووبارەکە. بە شەو لێی مەپەڕەوە.
+Four trucks passed here. I gave them bread, and they gave me a small flame in a jar. It still burns on my table.|چوار بارهەڵگر لێرە تێپەڕین. نانم پێ دان، ئەوانیش گڕێکی بچووکیان لەناو شووشەیەکدا پێ دام. هێشتا لەسەر مێزەکەم دەسووتێت.
+Find the truck stop in {}|وێستگەی بارهەڵگرەکان لە {} بدۆزەوە
+Day nine. The dead came at noon. We left a truck across the road to hold them back.|ڕۆژی نۆیەم. مردووەکان نیوەڕۆ هاتن. بارهەڵگرێکمان بە پانی ڕێگاکەدا جێهێشت بۆ ئەوەی ڕایانبگرێت.
+I stay with the last one. If I do not write again, follow the children and not me.|من لەگەڵ دواهەمینیان دەمێنمەوە. ئەگەر جارێکی تر نەمنووسی، بەدوای منداڵەکاندا بڕۆ، نەک من.
+Sulaymaniyah, the city of poets. Somebody there must have seen them.|سلێمانی، شاری شاعیران. دەبێت کەسێک لەوێ بینیبێتنی.
+The signal is weak behind the mountains. If you lose me, keep going.|لە پشت چیاکانەوە ئاماژەکە لاوازە. ئەگەر دەنگمت لێ ون بوو، هەر بڕۆ.
+Find the cellar|ژێرزەمینەکە بدۆزەوە
+Letter of Narin|نامەی نارین
+Uncle Zana did not come back. We wait in the cellar and we are quiet like cats.|مامە زانا نەگەڕایەوە. لە ژێرزەمینەکە چاوەڕێ دەکەین و وەک پشیلە بێدەنگین.
+At night I hold the lantern. I tell it the story of the smith who lit the first fire.|شەوان من فانۆسەکە دەگرم. چیرۆکی ئەو ئاسنگەرەی بۆ دەگێڕمەوە کە یەکەم ئاگری کردەوە.
+Clear the street above the cellar|شەقامەکەی سەرووی ژێرزەمینەکە پاک بکەرەوە
+The cellar|ژێرزەمینەکە
+The door was opened from the inside. They walked out on their own feet.|دەرگاکە لە ناوەوە کراوەتەوە. بە پێی خۆیان ڕۆیشتوونەتە دەرەوە.
+On the stairs is a drop of lamp oil, and further on another one.|لەسەر پلیکانەکان دڵۆپێک نەوتی چرا هەیە، و کەمێک دوورتر یەکێکی تر.
+Follow the drops of oil|بەدوای دڵۆپەکانی نەوتدا بڕۆ
+The dark lantern|فانۆسە کوژاوەکە
+The lantern is cold. The glass is broken and the oil is gone.|فانۆسەکە ساردە. شووشەکەی شکاوە و نەوتەکەی نەماوە.
+Under it somebody has scratched: come to Piramagrun, below the mountain. We are not sad. You will see why.|لەژێریدا کەسێک هەڵیکۆڵیوە: وەرە بۆ پیرەمەگروون، لە خوار چیاکەوە. ئێمە خەمبار نین. دەبینیت بۆچی.
+Find the children in {}|منداڵەکان لە {} بدۆزەوە
+The window|پەنجەرەکە
+In the window stand many small lamps, and all of them burn.|لەبەر پەنجەرەکە چەندین چرای بچووک هەن، و هەموویان دەسووتێن.
+Second letter of Narin|نامەی دووەمی نارین
+Before the lantern broke, every family took a little fire from it. So it did not go out. It became many.|پێش ئەوەی فانۆسەکە بشکێت، هەر خێزانێک کەمێک ئاگری لێ بردبوو. بۆیە نەکوژایەوە. بوو بە زۆر.
+Take one lamp to Dilovan. Tell him that we live, and that we come home in spring.|چرایەک بۆ دڵۆڤان ببە. پێی بڵێ کە زیندووین، و لە بەهاردا دەگەڕێینەوە ماڵەوە.
+The jar on my table is the same fire. I looked at it all the time and did not know.|شووشەکەی سەر مێزەکەم هەمان ئاگرە. هەموو کاتێک سەیرم دەکرد و نەمدەزانی.
+Bring the lamp to {}|چراکە ببە بۆ {}
+You carry it with you? My knees are old, but now I could dance.|لەگەڵ خۆت هێناوتە؟ ئەژنۆکانم پیر بوون، بەڵام ئێستا دەتوانم هەڵپەڕم.
+Come to my house first. The key is under the blue stone.|سەرەتا وەرە بۆ ماڵەکەم. کلیلەکە لەژێر بەردە شینەکەدایە.
+Find the house of Dilovan|ماڵی دڵۆڤان بدۆزەوە
+Letter of Dilovan|نامەی دڵۆڤان
+My father lit this fire, and his father too. Some years there was snow, some years there was war. We lit it.|باوکم ئەم ئاگرەی دەکردەوە، باوکی ئەویش هەروەها. هەندێک ساڵ بەفر بوو، هەندێک ساڵ شەڕ بوو. ئێمە هەر کردمانەوە.
+Bring something that burns up the hill. I am already on my way, slowly.|شتێک کە بسووتێت بهێنە سەر گردەکە. من لە ڕێگام، بە هێواشی.
+Bring wood to the hill|دار ببە بۆ سەر گردەکە
+Good, dry wood. Now we wait for the dark. A fire at noon tells nobody anything.|باشە، داری وشک. ئێستا چاوەڕێی تاریکی دەکەین. ئاگری نیوەڕۆ هیچ بە کەس ناڵێت.
+Light the fire at night|بە شەو ئاگرەکە بکەرەوە
+The hill|گردەکە
+The small flame jumps into the wood. For a moment it is quiet.|گڕە بچووکەکە باز دەداتە ناو دارەکان. بۆ ساتێک بێدەنگییە.
+Then there is a light on the next hill, and one behind it.|پاشان ڕووناکییەک لەسەر گردەکەی تر دەردەکەوێت، و یەکێکیش لە پشتیەوە.
+I see it from the wall! We have lit ours too!|لەسەر شووراکەوە دەیبینم! ئێمەش هی خۆمانمان کردەوە!
+This is Narin. We see three fires. We are coming home.|من نارینم. سێ ئاگر دەبینین. دەگەڕێینەوە ماڵەوە.
+Find the lost radio|ڕادیۆ ونبووەکە بدۆزەوە
+A patrol left its radio in a house.|دەوریەیەک ڕادیۆکەی لە خانوویەک جێهێشتووە.
+Find the radio in {}|ڕادیۆکە لە {} بدۆزەوە
+Bring the radio back to the board|ڕادیۆکە بگەڕێنەرەوە بۆ لای تابلۆکە
+Clear a house|خانوویەک پاک بکەرەوە
+People want to live there again.|خەڵک دەیانەوێت دووبارە لەوێ بژین.
+Kill the zombies around a house in {}|زۆمبییەکانی دەوری خانوویەک لە {} بکوژە
+Rescue the supplies|پێداویستییەکان ڕزگار بکە
+Three boxes are still there.|سێ سندوق هێشتا لەوێن.
+Find a box of supplies in {}|سندوقێکی پێداویستی لە {} بدۆزەوە
+Bring the supplies to the board|پێداویستییەکان ببە بۆ لای تابلۆکە
+Follow the trail|بەدوای شوێنەوارەکەدا بڕۆ
+Somebody hid something and left clues.|کەسێک شتێکی شاردووەتەوە و نیشانەی جێهێشتووە.
+Find the clue in {}|نیشانەکە لە {} بدۆزەوە
+Find the hidden box in {}|سندوقە شاراوەکە لە {} بدۆزەوە
+Survive a night outside|شەوێک لە دەرەوە بە زیندوویی بمێنەوە
+A guard is needed in the dark, far from any base.|پاسەوانێک لە تاریکیدا پێویستە، دوور لە هەموو بنکەیەک.
+Stay outside in the dark, away from your base|لە تاریکیدا لە دەرەوە بمێنەوە، دوور لە بنکەکەت
+Bring a parcel to {}|پاکەتێک ببە بۆ {}
+It must arrive. If you die, the parcel is lost.|دەبێت بگات. ئەگەر بمریت، پاکەتەکە لەدەست دەچێت.
+Take the parcel from the board|پاکەتەکە لەلای تابلۆکە هەڵبگرە
+Bring the parcel to the board in {}|پاکەتەکە ببە بۆ لای تابلۆکە لە {}
+Look at three places|سەیری سێ شوێن بکە
+Tell us if somebody lives there.|پێمان بڵێ ئەگەر کەسێک لەوێ بژی.
+Go to {}|بڕۆ بۆ {}
+Hunt the dead in {}|مردووەکان لە {} ڕاو بکە
+There are too many of them.|زۆر زۆرن.
+Kill zombies in {}|لە {} زۆمبی بکوژە
+Look for the next clue to the south|لە باشوور بۆ نیشانەی داهاتوو بگەڕێ
+Look for the next clue to the southeast|لە باشووری ڕۆژهەڵات بۆ نیشانەی داهاتوو بگەڕێ
+Look for the next clue to the east|لە ڕۆژهەڵات بۆ نیشانەی داهاتوو بگەڕێ
+Look for the next clue to the northeast|لە باکووری ڕۆژهەڵات بۆ نیشانەی داهاتوو بگەڕێ
+Look for the next clue to the north|لە باکوور بۆ نیشانەی داهاتوو بگەڕێ
+Look for the next clue to the northwest|لە باکووری ڕۆژئاوا بۆ نیشانەی داهاتوو بگەڕێ
+Look for the next clue to the west|لە ڕۆژئاوا بۆ نیشانەی داهاتوو بگەڕێ
+Look for the next clue to the southwest|لە باشووری ڕۆژئاوا بۆ نیشانەی داهاتوو بگەڕێ
+Radio|ڕادیۆ
+Note|تێبینی
+You see|دەبینیت
+First steps|هەنگاوە سەرەتاییەکان
+Tasks|ئەرکەکان
+Reward: {}|پاداشت: {}
+You know enough to stay alive. Contracts hang on the notice board, and an old notice waits there for you.|ئەوەندە دەزانیت کە زیندوو بمێنیتەوە. گرێبەستەکان بە تابلۆکەوەن، و ئاگادارییەکی کۆنیش لەوێ چاوەڕێتە.
+Chapter finished. Reward: {}|بەشەکە تەواو بوو. پاداشت: {}
+Contract finished. Reward: {}|گرێبەستەکە تەواو بوو. پاداشت: {}
+What you carried for the contract is lost|ئەوەی بۆ گرێبەستەکە هەڵتگرتبوو لەدەست چوو
+The fire of Newroz burns again|ئاگری نەورۆز دووبارە دەسووتێت
+It was never one fire. It was everybody who kept a small piece of it.|هەرگیز یەک ئاگر نەبوو. هەموو ئەوانە بوون کە پارچەیەکی بچووکیان لێ پاراست.
+Zana did not come back. His log book lies beside the fire, and the children read it aloud every year.|زانا نەگەڕایەوە. دەفتەرەکەی لەتەنیشت ئاگرەکەیە، و منداڵەکان هەموو ساڵێک بە دەنگی بەرز دەیخوێننەوە.
+Happy Newroz|نەورۆزتان پیرۆز بێت
+Follow|بەدوایدا بڕۆ
+Notice board|تابلۆی ئاگاداری
+Contracts and the story begin after the first steps.|گرێبەست و چیرۆکەکە دوای هەنگاوە سەرەتاییەکان دەست پێ دەکەن.
+New contracts hang on the notice board at your gate and in every town.|گرێبەستی نوێ بە تابلۆی ئاگادارییەوەن، لەبەر دەروازەکەت و لە هەموو شارۆچکەیەک.
+New contracts in # min|گرێبەستی نوێ لە # خولەکدا
+Taken|وەرگیراوە
+Take|هەڵگرتن
+First steps, # of #|هەنگاوە سەرەتاییەکان، # لە #
+Skip the first steps|هەنگاوە سەرەتاییەکان تێپەڕێنە
+Contract: {}|گرێبەست: {}
+Give up this contract|واز لەم گرێبەستە بهێنە
+Story, chapter #: {}|چیرۆک، بەشی #: {}
+You have lit the fire of Newroz. The story is told.|ئاگری نەورۆزت کردەوە. چیرۆکەکە گێڕدرایەوە.
+Read the story again|دووبارە چیرۆکەکە بخوێنەوە
+Today outside|ئەمڕۆ لە دەرەوە
+Collect these rewards at home, under Quests.|ئەم پاداشتانە لە ماڵەوە وەربگرە، لە بەشی ئەرکەکان.
+Records|تۆمارەکان
+Farthest from home|دوورترین شوێن لە ماڵەوە
+Most zombies in one trip|زۆرترین زۆمبی لە یەک گەشتدا
+Trips brought home|گەشتە تەواوکراوەکان
+Contracts finished|گرێبەستە تەواوکراوەکان
+Story|چیرۆک
+Back|گەڕانەوە
+A radio, still humming|ڕادیۆیەک، هێشتا گزەی دێت
+Something written|شتێکی نووسراو
+A box of supplies|سندوقێکی پێداویستی
+The parcel|پاکەتەکە
+A small lamp|چرایەکی بچووک
+A lantern|فانۆسێک
+Read|خوێندنەوە
+Listen|گوێگرتن
+Give|پێدان
+Light|داگیرساندن
+You have what is needed|ئەوەی پێویستە هەتە
+You need: {}|پێویستتە: {}
+The wood is dry|دارەکە وشکە
+Wait for the night|چاوەڕێی شەو بە
+Not finished yet|هێشتا تەواو نەبووە
+This contract is gone|ئەم گرێبەستە نەماوە
+Finish your contract first|سەرەتا گرێبەستەکەت تەواو بکە
+Go to a notice board|بڕۆ بۆ لای تابلۆیەکی ئاگاداری
+You are not outside|تۆ لە دەرەوە نیت
+# m|# م
+# km|# کم
+# / # · # m|# / # · # م
+# / # · # km|# / # · # کم

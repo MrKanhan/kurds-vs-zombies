@@ -1,0 +1,3 @@
+/* walking: only a trace of the dark edge that the base view has, the film pass makes its own */
+#stage[data-mode=walk] #vig{opacity:.25}
+#wktor.on{background:rgba(214,140,30,.75)}

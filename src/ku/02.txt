@@ -1,0 +1,24 @@
+Wood|دار
+Stone|بەرد
+Iron ore|کانزای ئاسن
+Fiber|ڕیشاڵ
++# Wood|+# دار
++# Stone|+# بەرد
++# Iron ore|+# کانزای ئاسن
++# Fiber|+# ڕیشاڵ
+From trees. For walls and floors.|لە درەختەوە. بۆ دیوار و زەوی.
+From rocks. For strong walls.|لە تاشەبەردەوە. بۆ دیواری بەهێز.
+From dark rocks. Melts into steel.|لە بەردی تاریکەوە. دەتوێتەوە و دەبێت بە پۆڵا.
+From bushes. For ropes and bandages.|لە دەوەنەوە. بۆ گوریس و برینپێچ.
+Chop|ببڕە
+Mine|بشکێنە
+Pick|بچنە
+Chop the tree|درەختەکە ببڕە
+Chop the dead tree|درەختە وشکەکە ببڕە
+Mine the rock|بەردەکە بشکێنە
+Mine the iron ore|کانزای ئاسنەکە دەربهێنە
+Pick the bush|دەوەنەکە بچنە
+Your bag is full|جانتاکەت پڕە
+Nothing is here|هیچ شتێک لێرە نییە
+Too far away|زۆر دوورە
+You are not outside|تۆ لە دەرەوە نیت

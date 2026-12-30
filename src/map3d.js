@@ -26,60 +26,97 @@ const HOMEPIN={x:462,y:250};
 const SPOTS=[{x:462,y:250,c:'erbil',t:'Shaqlawa'},{x:222,y:128,c:'duhok',t:'Amedi'},{x:724,y:548,c:'slemani',t:'Halabja'},{x:522,y:334,c:'erbil',t:'Koya'},{x:130,y:120,c:'duhok',t:'Zakho'},{x:563,y:480,c:'slemani',t:'Chamchamal'}];
 /* ---------- 3D world map: the real land of Kurdistan, from satellite heights and colour. One map unit = 1/20 of a scene unit ---------- */
 const mv={x:366,y:300,w:560},msc=new T3.Scene(),meye=new T3.PerspectiveCamera(30,2,.5,400),Q=v=>v/20;
-const MX0=-80,MW=1000,HN=512,WN=512,MD=DATA.map;let HMAP=null,OHM=null,WMASK=null,GMASK=null;
+const MX0=-80,MW=1000,HN=512,WN=512,MD=DATA.map;let HMAP=null,HRAW=null,OHM=null,WMASK=null,GMASK=null;
 const wm=(A,x,y)=>A[Math.max(0,Math.min(WN-1,(y-MX0)/MW*WN|0))*WN+Math.max(0,Math.min(WN-1,(x-MX0)/MW*WN|0))],waterAt=(x,y)=>wm(WMASK,x,y)>90;
 const bil=(A,n,u,v)=>{u=Math.max(0,Math.min(n-1.001,u));v=Math.max(0,Math.min(n-1.001,v));const i=u|0,j=v|0,f=u-i,g=v-j,o=j*n+i;return(A[o]*(1-f)+A[o+1]*f)*(1-g)+(A[o+n]*(1-f)+A[o+n+1]*f)*g};
-/* height of the land at a map point, in scene units */
-const mh=(x,y)=>HMAP?bil(HMAP,HN,(x-MX0)/MW*(HN-1),(y-MX0)/MW*(HN-1)):0;
+/* height of the land at a map point, in scene units. mh0 is the land of the picture. Close up it turns into the land you walk on (wk_bigmap.js): wx_mx says how far */
+let wx_mx=0;const mh0=(x,y)=>HMAP?bil(HMAP,HN,(x-MX0)/MW*(HN-1),(y-MX0)/MW*(HN-1)):0,mh=(x,y)=>wx_mx>0?wx_h(x,y):mh0(x,y);
 function heights(tex){const rd=(k,n)=>{const c=mk(n,n),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(IMGS[k],0,0);return g.getImageData(0,0,n,n).data};
-  let d=rd('maph',HN);HMAP=new Float32Array(HN*HN);for(let i=0;i<HN*HN;i++)HMAP[i]=(d[i*4]*256+d[i*4+1])/65535*MD.hmax;
+  let d=rd('maph',HN);HMAP=new Float32Array(HN*HN);for(let i=0;i<HN*HN;i++)HMAP[i]=(d[i*4]*256+d[i*4+1])/65535*MD.hmax;HRAW=HMAP.slice();/* the land before anything is levelled: the walk uses this one */
   d=rd('mapoh',185);OHM=new Float32Array(185*185);for(let i=0;i<185*185;i++)OHM[i]=d[i*4]/255*MD.ohmax;
   {const rt=new T3.WebGLRenderTarget(WN,WN,{depthBuffer:false}),m=fsM('varying vec2 vUv;uniform sampler2D t;void main(){vec4 c=texture2D(t,vUv);gl_FragColor=vec4(clamp((c.g-c.r)*5.+.3,0.,1.),c.a,0.,1.);}',{t:{value:tex}}),b=new Uint8Array(WN*WN*4);pass(m,rt);R3.readRenderTargetPixels(rt,0,0,WN,WN,b);R3.setRenderTarget(null);rt.dispose();m.dispose();WMASK=new Uint8Array(WN*WN);GMASK=new Uint8Array(WN*WN);for(let i=0;i<WN*WN;i++){GMASK[i]=b[i*4];WMASK[i]=b[i*4+1]}}morePins();
   // level the ground a little where something stands, so nothing floats or sinks
   const lv=(x,y,r)=>{const c=mh(x,y),R=r/MW*(HN-1),cx_=(x-MX0)/MW*(HN-1),cy_=(y-MX0)/MW*(HN-1);for(let j=Math.max(0,cy_-R*2|0);j<=Math.min(HN-1,cy_+R*2+1);j++)for(let i=Math.max(0,cx_-R*2|0);i<=Math.min(HN-1,cx_+R*2+1);i++){const k=1-sst(R,R*2,Math.hypot(i-cx_,j-cy_));HMAP[j*HN+i]+=(c-HMAP[j*HN+i])*k}};
   for(const c of Object.values(CITY))lv(c.x,c.y,30);for(const p of PINS)lv(p.x,p.y,p.zm>1e8?7:p.zm>200?3.4:2.2);for(const t of[...TOWN,...TOWN2])lv(t[1],t[2],5);lv(HOMEPIN.x,HOMEPIN.y,7);for(const s of SPOTS)lv(s.x,s.y,11);for(const s of SITES)lv(s.x,s.y,9);for(const k in ROADS)for(const s of ROADS[k].s)lv(s[2],s[3],8)}
-const msun=new T3.DirectionalLight('#fff',3),mhemi=new T3.HemisphereLight('#dcecff','#8a7a4a',1.3);msun.castShadow=true;msun.shadow.mapSize.set(2048,2048);Object.assign(msun.shadow.camera,{near:1,far:90});msun.shadow.bias=-.0008;msun.shadow.normalBias=.04;msc.add(msun,msun.target,mhemi);msc.environment=skyLight(R3,[15,24,10]);msc.fog=new T3.Fog('#d8c9a0',60,140);
-let mapOn=0,pinM=[],castM=[],clouds=[],homeM=null,pinDrop=null,glow=null,minst={},mapSel=null;
+/* where the sun stands over the map (it does not move; night only changes its colour): low enough that ridges throw shade */
+const a9_SUN=[16,12,9];
+const msun=new T3.DirectionalLight('#fff',3),mhemi=new T3.HemisphereLight('#dcecff','#8a7a4a',1.3);msun.castShadow=true;msun.shadow.mapSize.set(2048,2048);Object.assign(msun.shadow.camera,{near:1,far:90});msun.shadow.bias=-.0008;msun.shadow.normalBias=.04;msc.add(msun,msun.target,mhemi);msc.environment=skyLight(R3,a9_SUN);msc.fog=new T3.Fog('#d8c9a0',60,140);
+let wx_land=null,mapOn=0,pinM=[],castM=[],clouds=[],homeM=null,pinDrop=null,glow=null,minst={},mapSel=null;
 /* the land: colour and water from the satellite picture, fine relief from a normal map, borders from a distance field */
-const LANDV=`varying vec3 vWp;`,LANDF=`precision highp sampler2DArray;varying vec3 vWp;uniform sampler2D uProv;uniform sampler2DArray uTA,uTN;uniform float uT,uNight,uOut,uW,uHm;
+/* close up: random numbers that agree with the ones the walk plants its woods by (wkVn in walkplan.js) */
+const WX_GL=`float hvn1(ivec2 p){int h=p.x*374761393+p.y*668265263;h=(h^int(uint(h)>>13u))*1274126177;return float(uint(h^int(uint(h)>>16u)))/4294967296.;}
+float hvn(vec2 p){vec2 i=floor(p),f=fract(p);ivec2 q=ivec2(i);f=f*f*(3.-2.*f);return mix(mix(hvn1(q),hvn1(q+ivec2(1,0)),f.x),mix(hvn1(q+ivec2(0,1)),hvn1(q+ivec2(1,1)),f.x),f.y);}
+`;
+const LANDV=`varying vec3 vWp;`,LANDF=`precision highp sampler2DArray;varying vec3 vWp;uniform sampler2D uProv,uShd;uniform sampler2DArray uTA,uTN;uniform highp sampler2D uRd,uSt;uniform float uT,uNight,uOut,uW,uHm,uCl;${WX_GL}
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.545);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}`;
-const mapU={uProv:{value:texOf('mapp',0,0,4)},uOut:{value:0},uW:{value:500},uHm:{value:MD.hmax},...uni};
-function landMat(opt,outer){const m=new T3.MeshStandardMaterial({roughness:.94,metalness:0,...opt});m.onBeforeCompile=s=>{Object.assign(s.uniforms,mapU,{uOut:{value:outer?1:0}});
-    s.vertexShader=LANDV+'\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWp=position;');
+const mapU={uProv:{value:texOf('mapp',0,0,4)},uOut:{value:0},uW:{value:500},uHm:{value:MD.hmax},uShd:{value:null},uCl:{value:.3},uRd:{value:null},uSt:{value:null},uMx:{value:0},...uni};
+/* shade baked once from the heights: R = how much sun reaches the ground (ridges throw long soft shadows), G = how open the ground is to the sky (valleys darker) */
+function a9_bake(){const n=LOWQ?256:512,st=(HN-1)/(n-1),d=new Uint8Array(n*n*4),L=a9_SUN,hl=Math.hypot(L[0],L[2]),dx=L[0]/hl,dz=L[2]/hl,cell=MW/(HN-1)/20,rise=L[1]/hl*cell,top=MD.hmax;
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const u=i*st,v=j*st,h0=bil(HMAP,HN,u,v);let s=1;for(let t=1.5;s>0;t+=1){const hr=h0+.006+rise*t;if(hr>top)break;const c=(hr-bil(HMAP,HN,u+dx*t,v+dz*t))/(t*cell)*5.+.15;if(c<s)s=c}
+    let oc=0;for(let a=0;a<8;a++){const ca=Math.cos(a*.7854),sa=Math.sin(a*.7854);oc+=Math.max(0,bil(HMAP,HN,u+ca*3,v+sa*3)-h0)/(3*cell)+Math.max(0,bil(HMAP,HN,u+ca*8,v+sa*8)-h0)/(8*cell)}
+    const o=(j*n+i)*4;d[o]=Math.max(0,s)*255;d[o+1]=Math.max(0,1-oc*.11)*255;d[o+3]=255}
+  // soften the shadow edges a little
+  {const b=new Uint8Array(n*n);for(let p=0;p<2;p++){for(let j=0;j<n;j++)for(let i=0;i<n;i++){const jm=Math.max(0,j-1),jp=Math.min(n-1,j+1),im=Math.max(0,i-1),ip=Math.min(n-1,i+1);b[j*n+i]=(d[(j*n+i)*4]*4+d[(j*n+im)*4]+d[(j*n+ip)*4]+d[(jm*n+i)*4]+d[(jp*n+i)*4])/8}for(let k=0;k<n*n;k++)d[k*4]=b[k]}}
+  const t=new T3.DataTexture(d,n,n,T3.RGBAFormat);t.minFilter=t.magFilter=T3.LinearFilter;t.needsUpdate=true;mapU.uShd.value=t}
+function landMat(opt,outer){const m=new T3.MeshStandardMaterial({roughness:.94,metalness:0,...opt});m.onBeforeCompile=s=>{Object.assign(s.uniforms,mapU,{uOut:{value:outer==1?1:0}});
+    s.vertexShader=LANDV+'\n'+(outer==2?WX_VH:'')+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n'+(outer==2?WX_VP:'')+'vWp=transformed;').replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n'+(outer==2?WX_VN:''));if(outer==2)s.fragmentShader='#define WXF\nvarying vec3 vNg;\n'+s.fragmentShader;
     s.fragmentShader=LANDF+'\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
-float wat=uOut>.5?0.:sampledDiffuseColor.a;vec2 puv=(vWp.xz*20.+80.)/1000.;vec4 pv=uOut>.5?vec4(1.,0.,0.,1.):texture2D(uProv,puv);float bd=pv.r*16.,ins=smoothstep(.485,.515,pv.b);
+float wat=uOut>.5?0.:sampledDiffuseColor.a,rdm=0.;${WX_G0}vec2 puv=(vWp.xz*20.+80.)/1000.;vec4 pv=uOut>.5?vec4(1.,0.,0.,1.):texture2D(uProv,puv);float bd=pv.r*16.,ins=smoothstep(.485,.515,pv.b);
 vec3 pc=pv.g<.17?vec3(.7):pv.g<.5?vec3(.45,.9,.36):pv.g<.83?vec3(1.,.76,.2):vec3(1.,.4,.3);
-float dn=ns(vWp.xz*17.)*.55+ns(vWp.xz*53.)*.45;diffuseColor.rgb*=mix(1.,.8+.4*dn,(1.-wat)*.85);
-/* close up the ground is made from its slope and height: rock in three sizes with level layers, grass on gentle ground, snow only high and never on steep rock, dark wet stone by the water */
-vec3 nO=vec3(0.,1.,0.);float dz=0.,rk=0.,snow=0.,shore=0.,wb=0.;vec2 dq=vWp.xz*20.;
+float dn=ns(vWp.xz*17.)*.55+ns(vWp.xz*53.)*.45,day=1.-uNight;
+/* the colours of a satellite picture: less paint, dry tan plains, darker olive where it is green */
+{vec3 c=diffuseColor.rgb;float l=dot(c,vec3(.3,.59,.11)),vg=smoothstep(-.03,.07,c.g-c.r);c=mix(vec3(l),c,mix(.68,.56,vg));c*=mix(vec3(1.04,.98,.9),vec3(.8,.9,.74),vg);diffuseColor.rgb=mix(diffuseColor.rgb,c*(.93+.14*dn),1.-wat);}
+/* close up the ground is made from its slope and height: rock in three sizes with level layers, grass on gentle ground, snow only high and never on steep rock, damp earth by the water */
+vec3 nO=vec3(0.,1.,0.);float dz=0.,dz2=0.,rk=0.,snow=0.,shore=0.,wb=0.,glint=0.;vec2 dq=vWp.xz*20.;
 #ifdef USE_NORMALMAP
 nO=normalize(texture2D(normalMap,vNormalMapUv).xyz*2.-1.);
+${WX_G1}
 #endif
 if(uOut<.5){float sl=1.-nO.y,hg=vWp.y/uHm;wb=texture2D(map,vMapUv,3.).a;vec3 sat=diffuseColor.rgb;
-  snow=smoothstep(.66,.78,hg+(dn-.5)*.08)*smoothstep(.6,.28,sl)*(1.-wat);
-  if(uW<460.){dz=smoothstep(460.,90.,uW)*(1.-wat);float veg=smoothstep(-.02,.05,sat.g-sat.r);rk=smoothstep(.16,.42,sl)*(1.-veg*.5);
+  float veg=smoothstep(-.02,.05,sat.g-sat.r);
+  // bare grey-brown rock on steep ground, at every distance
+  sat=mix(sat,mix(vec3(dot(sat,vec3(.3,.59,.11))),sat,.45)*vec3(1.,.95,.9),smoothstep(.2,.5,sl)*(1.-veg*.6)*(1.-wat)*.7);diffuseColor.rgb=sat;
+  snow=smoothstep(.7,.82,hg+(dn-.5)*.08)*smoothstep(.6,.28,sl)*(1.-wat);
+  if(uW<460.){dz=smoothstep(460.,100.,uW)*(1.-wat);dz2=smoothstep(170.,50.,uW);rk=smoothstep(.16,.42,sl)*(1.-veg*.5);
     vec3 an=abs(nO);an*=an;an/=an.x+an.y+an.z;vec3 P=vec3(dq.x,vWp.y*7.,dq.y);
     vec3 r1=texture(uTA,vec3(P.zy/13.,9.)).rgb*an.x+texture(uTA,vec3(P.xz/13.,9.)).rgb*an.y+texture(uTA,vec3(P.xy/13.,9.)).rgb*an.z;
     float r2=texture(uTA,vec3(dq/41.+.37,9.)).g,r3=texture(uTA,vec3(dq/3.3,9.)).g;
     float st=ns(vec2(P.y*1.9+ns(dq*.05)*2.2,dot(dq,vec2(.011,.007))));
-    vec3 rock=r1*(.6+.8*r2)*(.72+.56*r3)*(.74+.52*st);
-    vec3 gr=texture(uTA,vec3(dq/9.,6.)).rgb*(.7+.6*texture(uTA,vec3(dq/37.,6.)).g)*(.8+.4*texture(uTA,vec3(dq/2.6,6.)).g),di=texture(uTA,vec3(dq/11.,7.)).rgb*(.8+.4*texture(uTA,vec3(dq/3.1,7.)).g);
-    vec3 dt=mix(mix(di,gr,veg),rock,rk)*1.9;dt=mix(vec3(dot(dt,vec3(.3,.5,.2))),dt,.4);
-    sat=mix(sat,mix(vec3(dot(sat,vec3(.3,.59,.11))),sat,.78),dz);diffuseColor.rgb=sat*mix(vec3(1.),dt,dz);}
+    vec3 rock=r1*(.6+.8*r2)*mix(1.,.72+.56*r3,dz2*(1.-wnk2*.7))*(.74+.52*st);
+    // grass and dry earth: the pictures are laid small, so stones become grit and blades become turf, and broad patches come from noise
+    float pa=ns(dq*.23)*.6+ns(dq*.71)*.4;
+    vec3 gr=texture(uTA,vec3(dq/5.3,6.)).rgb*(.74+.52*pa)*mix(1.,.72+.56*texture(uTA,vec3(dq/1.7+.21,6.)).g,dz2);
+    vec3 di=mix(texture(uTA,vec3(dq/6.1,7.),1.5).rgb,texture(uTA,vec3(dq/2.1+.4,7.)).rgb,.5*dz2)*(.78+.44*pa);
+    vec3 dt=mix(mix(di*.9,gr,veg),rock,rk)*1.9;dt=mix(vec3(dot(dt,vec3(.3,.5,.2))),dt,.35);dt=max(vec3(.3),1.+(dt-1.)*mix(1.,1.5,dz2));
+    // fine grain so the ground stays sharp close up, and dark dots of scrub on the dry slopes
+    float gn=(ns(dq*2.9)-.5)*.5+(ns(dq*8.3)-.5)*.34+(ns(dq*23.)-.5)*.24,scr=smoothstep(.57,.74,ns(dq*1.7+3.)*.55+ns(dq*4.9)*.45)*(1.-rk*.5)*(1.-veg*.6);
+    diffuseColor.rgb=sat*mix(vec3(1.),dt,dz)*(1.+gn*.95*dz2);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.42,.52,.34),scr*.75*dz);}
+  ${WX_G2}
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.9,.96)*(.9+.2*dn),snow);
-  shore=(1.-wat)*smoothstep(.05,.32,wb);diffuseColor.rgb*=mix(1.,.5,shore);
-  // water: turquoise where it is shallow, foam where it meets the land
-  float shal=wat*(1.-smoothstep(.4,.95,wb));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.12,.62,.6),shal*.6);
-  float fo=wat*smoothstep(.62,.4,wb)*smoothstep(.3,.8,ns(dq*2.1+vec2(uT*.35,uT*.2))+.25*sin(uT*1.4+wb*28.));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.95),fo*.8);}
-float lum=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(mix(vec3(lum),diffuseColor.rgb,.5)*vec3(.5,.56,.62),diffuseColor.rgb,ins);
-diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*(.5+pc),.14*ins);
-float aa=fwidth(bd)*1.3,lw=max(.55*clamp(uW/360.,.22,1.),aa),line=1.-smoothstep(lw,lw+aa,bd-1.2),glw=exp(-bd*.38)*ins;diffuseColor.rgb=mix(diffuseColor.rgb,pc,glw*.42);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.97,.84),line*.9);`)
-      .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(roughness,.16,wat);roughnessFactor=mix(mix(roughnessFactor,.38,shore),.55,snow);')
+  // banks: damp dark earth right at the water, reeds and green a little further out
+  shore=(1.-wat)*smoothstep(.05,.3,wb);float rip=(1.-wat)*smoothstep(.0,.1,wb)*(1.-shore);
+  diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.62,.78,.52),rip*.55);diffuseColor.rgb*=mix(vec3(1.),vec3(.5,.47,.42),shore);
+  // water: dark blue-green, a little silt where it is shallow, the sky lying on it
+  float deep=smoothstep(.3,.95,wb);vec3 wc=mix(vec3(.085,.12,.09),vec3(.02,.065,.1),deep)+vec3(.025,.05,.075)*day;
+  diffuseColor.rgb=mix(diffuseColor.rgb,wc,wat);
+  vec2 gq=dq*3.1+vec2(uT*.9,uT*.5);glint=wat*deep*.12*pow(ns(gq*.6)*ns(gq*1.1-vec2(uT*.6,0.)),4.)*smoothstep(900.,200.,uW);
+  ${WX_G3}
+  // shade from the ridges and the hollows
+  vec4 sh=texture2D(uShd,puv*.998+.001);diffuseColor.rgb*=mix(vec3(1.),mix(vec3(.6,.67,.8),vec3(1.),sh.r)*(.76+.28*sh.g),(1.-wat*.7)*(1.-snow*.35)*mix(.6,1.,smoothstep(60.,300.,uW)));}
+// slow cloud shadows
+{vec2 cq=vWp.xz*.13+vec2(uT*.011,uT*.004);float cl=ns(cq)*.62+ns(cq*2.3+vec2(uT*.006,3.))*.38;diffuseColor.rgb*=1.-uCl*smoothstep(.5,.7,cl);}
+float lum=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(mix(vec3(lum),diffuseColor.rgb,.72)*vec3(.6,.64,.7),diffuseColor.rgb,max(ins,.85*(1.-smoothstep(12.,40.,uW))));
+diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*(.5+pc),.07*ins);
+float aa=fwidth(bd)*1.3,wbk=clamp(uW/44.,.1,1.),lw=max(.55*clamp(uW/360.,.22,1.)*wbk,aa),line=1.-smoothstep(lw,lw+aa,bd-1.2*wbk),glw=exp(-bd*.38)*ins;float bnr=smoothstep(12.,40.,uW),wbd=smoothstep(.2,.6,wat);diffuseColor.rgb=mix(diffuseColor.rgb,pc,glw*mix(0.,.3,bnr)*(1.-.8*wbd*(1.-bnr)));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.97,.84),line*.9*bnr);`)
+      .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(roughness,.09,wat);roughnessFactor=mix(mix(roughnessFactor,.45,shore),.55,snow);')
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-if(wat>.2){vec2 w=vWp.xz*34.+vec2(uT*.7,uT*.45);normal=normalize(normal+(viewMatrix*vec4(sin(w.x+sin(w.y*.7))*.09*wat,0.,cos(w.y*1.3+w.x*.4)*.09*wat,0.)).xyz);}
-else if(dz>.01){vec3 tn=mix(texture(uTN,vec3(dq/9.,6.)).xyz,texture(uTN,vec3(dq/13.,9.)).xyz,rk)*2.-1.;vec3 t2=texture(uTN,vec3(dq/2.6,7.)).xyz*2.-1.;normal=normalize(normal+(viewMatrix*vec4(tn.x+t2.x*.5,0.,tn.y+t2.y*.5,0.)).xyz*dz*(.55+rk*.6)*(1.-snow*.7));}`)
-      .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.97,.84)*line*.25+pc*glw*.1*(1.+uNight);')};m.customProgramCacheKey=()=>'land'+(outer?1:0);return m}
+#ifdef USE_NORMALMAP
+normal=normalize(normalMatrix*normalize(nO*vec3(1.7,1.,1.7)));
+#endif
+if(wat>.2){vec2 w=vWp.xz*34.+vec2(uT*.7,uT*.45);normal=normalize(normal+(viewMatrix*vec4(sin(w.x+sin(w.y*.7))*.05*wat,0.,cos(w.y*1.3+w.x*.4)*.05*wat,0.)).xyz);}
+else if(dz>.01){vec3 tn=mix(texture(uTN,vec3(dq/5.3,6.)).xyz,texture(uTN,vec3(dq/13.,9.)).xyz,rk)*2.-1.;vec3 t2=texture(uTN,vec3(dq/2.1+.4,7.)).xyz*2.-1.;float g0=ns(dq*8.3),gx=ns(dq*8.3+vec2(.3,0.))-g0,gy=ns(dq*8.3+vec2(0.,.3))-g0;normal=normalize(normal+(viewMatrix*vec4(tn.x+t2.x*.5-gx*1.6*dz2,0.,tn.y+t2.y*.5-gy*1.6*dz2,0.)).xyz*dz*(.8+rk*.6)*(1.-snow*.7)*(1.-rdm*.85));${WX_G4}}`)
+      .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.97,.84)*line*.25+pc*glw*.1*(1.+uNight)+mix(vec3(1.,.93,.8)*2.2,vec3(.5,.6,1.)*.5,uNight)*glint;')};m.customProgramCacheKey=()=>'land'+(outer|0);return m}
 function gridGeo(n,x0,w,hf,skirt){const g=new T3.BufferGeometry(),P=new Float32Array((n+1)*(n+1)*3),U=new Float32Array((n+1)*(n+1)*2),I=new Uint32Array(n*n*6);let k=0;
   for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const x=x0+i/n*w,y=x0+j/n*w,o=j*(n+1)+i,e=i==0||j==0||i==n||j==n;P[o*3]=Q(x);P[o*3+1]=hf(x,y,i,j)-(e?skirt:0);P[o*3+2]=Q(y);U[o*2]=i/n;U[o*2+1]=j/n}
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i,b=a+1,c=a+n+1,d=c+1;I[k++]=a;I[k++]=c;I[k++]=b;I[k++]=b;I[k++]=c;I[k++]=d}
@@ -88,47 +125,53 @@ const xzUV=(g,[,x0,y0,w])=>{const p=g.attributes.position,a=[];for(let i=0;i<p.c
 const hgt=g=>{g.computeBoundingBox();return g.boundingBox.max.y};
 /* Things standing on the map. Their size follows the view: true to the land when you are close, a little larger from far away so they stay readable.
    The list is only walked again when the view moves. */
-const OSC=w=>Math.min(1,.2*Math.max(1,Math.pow(w/90,.75)));let OS=1,OSB=1;
+const OSC=w=>Math.min(1,.2*Math.max(1,Math.pow(w/90,.75)));let OS=1,OSB=1,OSK=1,OSF=1;
+/* closer than 44 the pictures of things shrink with the view, until they are as large as the real ones. OSF = that share, OSB = home and goods, OSK = castles */
+function mapScales(){const f=OSF=Math.min(1,mv.w/44);OS=OSC(mv.w);OSB=Math.max(OS,.3);OSK=Math.max(OS,.42);if(f<1){OS*=f;OSB*=f**1.55;OSK*=Math.max(.07,f**1.7)}}
 const DEC=[],PDEC=[],DIM={};let decK='',decV=0;
 const decG=k=>{const a=k.split('|');return a[0]=='rub'?rubG[1]:geo(a[0],a[1],+a[2]||1)};
 function decMesh(k,n){let D=DIM[k];if(D&&D.cap>=n)return D;if(D){msc.remove(D.im);D.im.dispose()}const g=decG(k),im=new T3.InstancedMesh(g,MAT,n);im.castShadow=im.receiveShadow=true;im.frustumCulled=false;im.count=0;msc.add(im);return DIM[k]={im,cap:n,h:hgt(g)}}
 // g shape, x y place, s size, a turn, zm widest view it shows in, c colour, o half footprint (buildings are modelled from a corner), w extra width, n size is a height
 const dec=(L,g,x,y,s,a,zm,c,o,w,n)=>L.push({g,x,y,s,a:a||0,zm:zm||1e9,c:c??0xffffff,o:o||0,w:w||0,n:n||0});
 const _q=new T3.Quaternion(),_m=new T3.Matrix4(),_c=new T3.Color();
-function decFill(){const k=[mv.x*4|0,mv.y*4|0,mv.w*8|0,decV,roadC||'',VW/VH*50|0].join();if(k==decK)return;decK=k;OS=OSC(mv.w);OSB=Math.max(OS,.3);
+function decFill(){const k=[mv.x*4|0,mv.y*4|0,mv.w*8|0,decV,roadC||'',VW/VH*50|0,wx_mx*300|0,wx_key()].join();if(k==decK)return;decK=k;mapScales();const wdk=wx_dec();
   const ka=Math.max(1,2.16/(VW/VH)),hw=mv.w*.74+14,x0=mv.x-hw,x1=mv.x+hw,y0=mv.y-mv.w*.64*ka-14,y1=mv.y+mv.w*.42*ka+14,cnt={};
-  for(const L of[DEC,PDEC])for(const d of L)cnt[d.g]=(cnt[d.g]||0)+1;for(const g in cnt)decMesh(g,cnt[g]);for(const g in DIM)DIM[g].im.count=0;
-  for(const L of[DEC,PDEC])for(const d of L){if(mv.w>d.zm*1.1||d.x<x0||d.x>x1||d.y<y0||d.y>y1||roadC&&d.pin)continue;const D=DIM[d.g],im=D.im,f=OS*(d.n?d.s/D.h:d.s)*sst(d.zm*1.1,d.zm*.92,mv.w),i=im.count++;
-    _q.setFromAxisAngle(UP,d.a);_m.compose(V(Q(d.x)-d.o*f,mh(d.x,d.y)-.012*OS,Q(d.y)-d.o*f),_q,V(f*(1+d.w),f,f*(1+d.w)));im.setMatrixAt(i,_m);im.setColorAt(i,_c.setHex(d.c))}
+  const LL=[...(wdk>0?[DEC]:[]),PDEC,wx_BD];for(const L of LL)for(const d of L)cnt[d.g]=(cnt[d.g]||0)+1;for(const g in cnt)decMesh(g,cnt[g]);for(const g in DIM)DIM[g].im.count=0;a9_pb.length=0;const pvs=lerp(.86,.7,sst(200,900,mv.w));
+  for(const L of LL)for(const d of L){if(mv.w>d.zm*1.1||d.x<x0||d.x>x1||d.y<y0||d.y>y1||roadC&&d.pin||d.pin&&!wx_pinOk(d.p))continue;const D=DIM[d.g],im=D.im,f=d.f||(L==DEC?wdk:1)*OS*(d.n?d.s/D.h:d.s)*sst(d.zm*1.1,d.zm*.92,mv.w)*(d.pin?pvs:1),i=im.count++;if(d.pin)a9_pb.push(d.x,d.y,f*1.75);
+    _q.setFromAxisAngle(UP,d.a);_m.compose(V(Q(d.x)-d.o*f,d.f?mh(d.hx,d.hy):(wx_mx>0?wx_hd(d):mh0(d.x,d.y))-.012*OS,Q(d.y)-d.o*f),_q,V(f*(1+d.w),f,f*(1+d.w)));im.setMatrixAt(i,_m);im.setColorAt(i,_c.setHex(d.c))}
   for(const g in DIM){const im=DIM[g].im;im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true}}
-function buildMap(){mapOn=1;const ltex=texOf('mapc');heights(ltex);
-  const land=new T3.Mesh(gridGeo(LOWQ?200:320,MX0,MW,(x,y)=>mh(x,y),.7),landMat({map:ltex,normalMap:texOf('mapn',0),normalMapType:T3.ObjectSpaceNormalMap}));land.receiveShadow=true;msc.add(land);
+/* a soft dark patch on the ground under each thing that stands on the map, so it sits on the land. One mesh for all of them */
+let a9_bl=null,a9_bn=0;const a9_pb=[];
+function a9_blobs(){const c=mk(64,64),g=c.getContext('2d'),gr=g.createRadialGradient(32,32,3,32,32,32);gr.addColorStop(0,'rgba(8,10,16,.8)');gr.addColorStop(.5,'rgba(8,10,16,.42)');gr.addColorStop(1,'rgba(8,10,16,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);
+  a9_bl=new T3.InstancedMesh(new T3.PlaneGeometry(2,2).rotateX(-Math.PI/2),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(c),transparent:true,depthWrite:false,opacity:.7,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}),700);a9_bl.frustumCulled=false;a9_bl.count=0;msc.add(a9_bl)}
+function a9_blob(x,y,r){if(a9_bn>=700||r<.004*OSF)return;_m.makeScale(r,1,r*.92);_m.setPosition(Q(x)-r*.22,mh(x,y)+.006*OSF+r*.03,Q(y)-r*.12);a9_bl.setMatrixAt(a9_bn++,_m)}
+function buildMap(){mapOn=1;const ltex=texOf('mapc');heights(ltex);a9_bake();a9_blobs();
+  const land=new T3.Mesh(gridGeo(LOWQ?200:320,MX0,MW,(x,y)=>mh(x,y),.7),landMat({map:ltex,normalMap:texOf('mapn',0),normalMapType:T3.ObjectSpaceNormalMap}));land.receiveShadow=true;msc.add(land);wx_land=land;wx_build(ltex);
   const inC=(x,y)=>x>MX0+12&&x<MX0+MW-12&&y>MX0+12&&y<MX0+MW-12,out=new T3.Mesh(gridGeo(184,-500,1840,(x,y,i,j)=>inC(x,y)?-1.2:(x>=MX0&&x<=MX0+MW&&y>=MX0&&y<=MX0+MW?mh(x,y):OHM[j*185+i])-.012,1.5),landMat({map:texOf('mapo')},1));out.receiveShadow=true;msc.add(out);
   const r=rng(9),spots=[...Object.values(CITY).map(c=>[c.x,c.y,24]),...SPOTS.map(p=>[p.x,p.y,11]),...SITES.map(p=>[p.x,p.y,7]),...PINS.filter(p=>p.zm>1e8).map(p=>[p.x,p.y,7])];for(const k in ROADS)for(const q of ROADS[k].s)spots.push([q[2],q[3],7]);
-  const busy=(x,y,m=1)=>spots.some(q=>Math.hypot(q[0]-x,q[1]-y)<q[2]*m),tc=t=>_c.setHSL(.24,.3,.46+t*.16).getHex();
+  const busy=(x,y,m=1)=>spots.some(q=>Math.hypot(q[0]-x,q[1]-y)<q[2]*m),tc=t=>_c.setRGB(.62+t*.16,.5+t*.13,.45,T3.SRGBColorSpace).getHex();
   MD.trees.forEach(([a,b,s],i)=>{const x=a/10,y=b/10;if(LOWQ&&i%2||busy(x,y))return;const t=r();dec(DEC,i%3?'i|tree0':'i|tree1',x,y,s/100*.3,r()*6,0,tc(t),0,t*.35,1)});
   // woods that only show from close: more trees where the satellite picture is green
   {const near=new Map(),nk=(x,y)=>(x>>3)+(y>>3)*512;for(const p of PINS){const k=nk(p.x,p.y);near.get(k)?.push(p)||near.set(k,[p])}const hit=(x,y)=>{for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const L=near.get(nk(x+i*8,y+j*8));if(L)for(const p of L)if(Math.hypot(p.x-x,p.y-y)<2.6)return 1}return 0};
     const wood=(n,zm,sz)=>{for(let i=0,k=0;i<n*14&&k<n;i++){const x=20+r()*820,y=10+r()*740,g=wm(GMASK,x,y)/255;if(r()>g*g*1.5||waterAt(x,y)||busy(x,y,.42)||hit(x,y))continue;const t=r();dec(DEC,k%3?'i|tree0':'i|tree1',x,y,sz*(.7+r()*.6),r()*6,zm,tc(t),0,t*.35,1);k++}};wood(LOWQ?2500:6000,330,.3);wood(LOWQ?5000:16000,125,.27)}
   // towns: a few houses round each name, and streets of houses round the three castles. They show from close
-  {const hc=[0xffffff,0xf2e4c8,0xe6d2b0,0xd9dde0,0xf7efe0];const ring=(x,y,n,r0,r1,zm,s)=>{for(let i=0,k=0;i<n*8&&k<n;i++){const a=r()*6.283,d=r0+Math.sqrt(r())*(r1-r0),px=x+Math.cos(a)*d,py=y+Math.sin(a)*d*.8;if(waterAt(px,py)||spots.some(q=>q[0]!=x&&Math.hypot(q[0]-px,q[1]-py)<q[2]*.5))continue;const l=1+(r()*3|0);dec(DEC,'b|house|'+l,px,py,s*(.8+r()*.4),0,zm,hc[r()*5|0],1);k++}};
-    for(const t of[...TOWN,...TOWN2])ring(t[1],t[2]+1,LOWQ?5:9,2.6,8.5,170,.3);for(const k in ROADS)ROADS[k].s.forEach((q,i)=>{if(i<9&&!TOWN.some(t=>t[0]==q[0]))ring(q[2],q[3],LOWQ?4:8,3.2,8.5,170,.3)});
-    for(const c of Object.values(CITY))ring(c.x,c.y,LOWQ?26:64,15,36,240,.34)}
-  const cm=new T3.MeshStandardMaterial({color:'#fff',transparent:true,opacity:.8,roughness:1});for(let i=0;i<9;i++){const m=new T3.Mesh(geo('i','cloud'),cm);const h=hgt(m.geometry);m.scale.setScalar((.7+r()*.6)/h);m.position.set(r()*50-4,5.2+r()*1.6,r()*40);m.castShadow=true;m.v=.12+r()*.2;clouds.push(m);msc.add(m)}
+  {const hc=[0xf4efe6,0xe6d8bf,0xd8c6a6,0xcfd2d2,0xece2d0,0xc9b79a];const ring=(x,y,n,r0,r1,zm,s)=>{for(let i=0,k=0;i<n*8&&k<n;i++){const a=r()*6.283,d=r0+Math.sqrt(r())*(r1-r0),px=x+Math.cos(a)*d,py=y+Math.sin(a)*d*.8;if(waterAt(px,py)||spots.some(q=>q[0]!=x&&Math.hypot(q[0]-px,q[1]-py)<q[2]*.5))continue;const l=1+(r()*3|0);dec(DEC,'b|house|'+l,px,py,s*(.8+r()*.4),0,zm,hc[r()*6|0],1);k++}};
+    for(const t of[...TOWN,...TOWN2])ring(t[1],t[2]+1,LOWQ?6:15,1.4,7.5,170,.2);for(const k in ROADS)ROADS[k].s.forEach((q,i)=>{if(i<9&&!TOWN.some(t=>t[0]==q[0]))ring(q[2],q[3],LOWQ?5:12,2.6,7.5,170,.2)});
+    for(const c of Object.values(CITY))ring(c.x,c.y,LOWQ?30:110,15,38,240,.23)}
   const md=new Model();md.cyl(0,0,0,.02,.02,.1,'#fff');md.loc(new T3.ConeGeometry(.62,1.5,20).rotateX(Math.PI),0,.75,0,C.red,MT);md.ball(0,1.7,0,.72,C.red,MT);md.ball(0,1.78,.42,.4,'#ffc23a',MT);pinDrop=new T3.Mesh(md.done(),MAT);pinDrop.castShadow=true;pinDrop.visible=false;msc.add(pinDrop);
   glow=new T3.Mesh(new T3.RingGeometry(.8,1,48).rotateX(-Math.PI/2),new T3.MeshBasicMaterial({color:'#ffe27a',transparent:true,depthWrite:false}));msc.add(glow);
   for(const[k,c]of Object.entries(CITY)){const g=geo('b','castle',k=='duhok'?1:2),m=new T3.Mesh(g,MAT);m.castShadow=m.receiveShadow=true;m.c=c;castM.push(m);msc.add(m)}syncPins()}
-function syncPins(){PDEC.length=0;decV++;for(const p of PINS){if(p.me||p.t=='horde'&&!p.dead)continue;dec(PDEC,p.dead?'rub':'b|house|'+Math.min(6,p.l),p.x,p.y,.5,0,p.zm,0xffffff,1);PDEC[PDEC.length-1].pin=1}
+function syncPins(){PDEC.length=0;decV++;wx_BD.length=0;wx_B.clear();for(const p of PINS){if(p.me||p.t=='horde'&&!p.dead)continue;dec(PDEC,p.dead?'rub':'b|house|'+Math.min(6,p.l),p.x,p.y,.5,0,p.zm,0xffffff,1);Object.assign(PDEC[PDEC.length-1],{pin:1,p})}
   if(homeM)msc.remove(homeM);homeM=null;if(mode!='drop'){homeM=new T3.Mesh(geo('b','hq',3),MAT);homeM.castShadow=true;msc.add(homeM)}}
 /* sizes of the single things on the map follow the view too */
-function mapSizes(){const hs=.38*OSB,h=HOMEPIN;if(homeM){homeM.scale.setScalar(hs);homeM.position.set(Q(h.x)-2*hs,mh(h.x,h.y)-.02*OSB,Q(h.y)-2*hs)}for(const m of castM){const c=m.c,cs=.44*Math.max(OS,.42);m.scale.setScalar(cs);m.position.set(Q(c.x)-3*cs,mh(c.x,c.y)-.02,Q(c.y)-3*cs)}pinDrop.scale.setScalar(Math.max(OS,.45))}
+function mapSizes(){const hs=.38*OSB,h=HOMEPIN;if(homeM){homeM.scale.setScalar(hs);homeM.wx=wx_B.has('home');homeM.position.set(Q(h.x)-2*hs,mh(h.x,h.y)-.02*OSB,Q(h.y)-2*hs)}for(const m of castM){const c=m.c,cs=.44*OSK;m.scale.setScalar(cs);m.position.set(Q(c.x)-3*cs,mh(c.x,c.y)-.02*OSF,Q(c.y)-3*cs)}pinDrop.scale.setScalar(Math.max(OS,.45))}
 function drawMap(){mapOn?syncPins():buildMap()}
-function viewMap(){mv.w=Math.max(roadC?230:44,Math.min(1000,mv.w));mv.x=Math.max(60,Math.min(790,mv.x));mv.y=Math.max(60,Math.min(720,mv.y));const asp=VW/VH,d=Q(mv.w)/(2*Math.tan(.2618)*asp),p=lerp(.82,1.12,sst(260,950,mv.w));const gy=mh(mv.x,mv.y)*lerp(1,.5,sst(70,300,mv.w));meye.position.set(Q(mv.x),gy+Math.sin(p)*d,Q(mv.y)+Math.cos(p)*d);
-  {const e=meye.position,g=Math.max(mh(e.x*20,e.z*20),mh(e.x*20,(e.z*20+mv.y)/2))+d*.16;if(e.y<g)e.y=g} // never inside a hill
-  meye.near=Math.min(.5,d*.1);meye.lookAt(Q(mv.x),gy,Q(mv.y));meye.aspect=asp;meye.updateProjectionMatrix();meye.updateMatrixWorld()}
-let flyN=0;function flyMap(x,y,w,ms=700){const a={...mv},t0=performance.now(),id=++flyN;const f=t=>{if(id!=flyN)return;const k=Math.max(0,Math.min(1,(t-t0)/ms)),e=k*k*(3-2*k);mv.x=a.x+(x-a.x)*e;mv.y=a.y+(y-a.y)*e;mv.w=a.w+(w-a.w)*e;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function viewMap(){mv.w=Math.max(roadC?230:WXMIN,Math.min(1000,mv.w));mv.x=Math.max(60,Math.min(790,mv.x));mv.y=Math.max(60,Math.min(720,mv.y));const asp=VW/VH,d=Q(mv.w)/(2*Math.tan(.2618)*asp),p=lerp(.82,1.12,sst(260,950,mv.w));const gy=mh(mv.x,mv.y)*lerp(1,.5,sst(70,300,mv.w));meye.position.set(Q(mv.x),gy+Math.sin(p)*d,Q(mv.y)+Math.cos(p)*d);
+  {const e=meye.position,g=Math.max(mh(e.x*20,e.z*20),mh(e.x*20,(e.z*20+mv.y)/2))+d*.16;if(e.y<g)e.y=g}wx_gy=gy; // never inside a hill
+  meye.near=Math.min(.5,d*.1);meye.far=mv.w<44?Math.max(40,d*90):400;meye.lookAt(Q(mv.x),gy,Q(mv.y));meye.aspect=asp;meye.updateProjectionMatrix();meye.updateMatrixWorld()}
+let flyN=0;function flyMap(x,y,w,ms=700){if(Math.min(mv.w,w)<44)return wx_fly(x,y,w,ms);const a={...mv},t0=performance.now(),id=++flyN;const f=t=>{if(id!=flyN)return;const k=Math.max(0,Math.min(1,(t-t0)/ms)),e=k*k*(3-2*k);mv.x=a.x+(x-a.x)*e;mv.y=a.y+(y-a.y)*e;mv.w=a.w+(w-a.w)*e;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 /* a small picture of the whole land with your place on it, and where you are looking in map squares */
-let MINI=null;function miniMap(){MINI=null;if(roadC||mode!='map'||!$('#sheet').hidden)return;const sc=.143,w=116,h=104,rt=SX()<0,x0=rt?12:VW-w-12,y0=VH-h-34,X=x=>x0+2+(x-18)*sc,Y=y=>y0+2+(y-18)*sc;MINI=[x0,y0,w,h,sc];
+let MINI=null;function miniMap(){MINI=null;if(roadC||mode!='map'||!$('#sheet').hidden)return;wx_scale();const sc=.143,w=116,h=104,rt=SX()<0,x0=rt?12:VW-w-12,y0=VH-h-34,X=x=>x0+2+(x-18)*sc,Y=y=>y0+2+(y-18)*sc;MINI=[x0,y0,w,h,sc];
   cx.fillStyle='rgba(8,26,34,.82)';cx.strokeStyle='#e9c46a';cx.lineWidth=2;cx.beginPath();cx.roundRect(x0-4,y0-4,w+8,h+30,10);cx.fill();cx.stroke();
   for(const k in GEO.p){cx.beginPath();GEO.p[k].forEach((q,i)=>i?cx.lineTo(X(q[0]),Y(q[1])):cx.moveTo(X(q[0]),Y(q[1])));cx.closePath();cx.fillStyle=CITY[k].g;cx.globalAlpha=.9;cx.fill();cx.globalAlpha=1;cx.strokeStyle='rgba(255,246,214,.9)';cx.lineWidth=1;cx.stroke()}
   for(const k in CITY){const c=CITY[k];cx.fillStyle='#a8261f';cx.strokeStyle='#fff';cx.lineWidth=1.2;cx.beginPath();cx.rect(X(c.x)-3,Y(c.y)-3,6,6);cx.fill();cx.stroke()}
@@ -136,16 +179,16 @@ let MINI=null;function miniMap(){MINI=null;if(roadC||mode!='map'||!$('#sheet').h
   const vw=Math.max(7,mv.w*sc),vh=Math.max(5,mv.w*.6*sc*Math.max(1,2.16/(VW/VH)));cx.save();cx.beginPath();cx.rect(x0-2,y0-2,w+4,h+4);cx.clip();cx.strokeStyle='#fff';cx.lineWidth=1.6;cx.strokeRect(X(mv.x)-vw/2,Y(mv.y)-vh*.6,vw,vh);cx.restore();
   cx.font=`${LANG=='ku'?'800 ':''}13px ${FD()},sans-serif`;cx.fillStyle='#ffe9b0';cx.textAlign='center';cx.fillText(`X ${num(mv.x|0)}   Y ${num(mv.y|0)}`,x0+w/2,y0+h+17)}
 const mpt=(x,y,h=0)=>toScreen(Q(x),Q(y),h+mh(x,y),meye);
-function pinAt(sx,sy){let best=null,bd=34;const t=(d,a)=>{if(d<bd){bd=d;best=a}};for(const p of PINS)if(!p.dead&&!p.me&&mv.w<=p.zm&&Math.abs(p.x-mv.x)<mv.w&&Math.abs(p.y-mv.y)<mv.w){const q=mpt(p.x,p.y,.5*OS);t(Math.hypot(q[0]-sx,q[1]-sy),'pin:'+p.id)}for(const[k,c]of Object.entries(CITY)){const q=mpt(c.x,c.y,.9);t(Math.hypot(q[0]-sx,q[1]-sy)*.62,'city:'+k)}const q=mpt(HOMEPIN.x,HOMEPIN.y,.8*OSB);t(Math.hypot(q[0]-sx,q[1]-sy)*.8,'homepin');return best}
+function pinAt(sx,sy){let best=null,bd=34;const t=(d,a)=>{if(d<bd){bd=d;best=a}};for(const p of PINS)if(!p.dead&&!p.me&&mv.w<=p.zm&&Math.abs(p.x-mv.x)<mv.w&&Math.abs(p.y-mv.y)<mv.w){if(!wx_see(p))continue;const q=mpt(p.x+wx_ox,p.y+wx_oy,.5*OS);t(Math.hypot(q[0]-sx,q[1]-sy),'pin:'+p.id)}for(const[k,c]of Object.entries(CITY)){const q=mpt(c.x,c.y,.9*OSF*OSF);t(Math.hypot(q[0]-sx,q[1]-sy)*.62,(mv.w<44?'wxcity:':'city:')+k)}const q=mpt(HOMEPIN.x,HOMEPIN.y,.8*OSB);t(Math.hypot(q[0]-sx,q[1]-sy)*.8,'homepin');return best}
 const HK=['walker','runner','crawler','spitter','screamer','armored','brute'];
 function tag(t,x,y,sz,fg,bg){cx.font=`${LANG=='ku'?'900 '+sz*.8:sz}px ${FD()},sans-serif`;const w=cx.measureText(t).width+sz*.9,h=sz*1.18;cx.fillStyle='rgba(6,18,24,.45)';cx.beginPath();cx.roundRect(x-w/2,y-h/2+2.5,w,h,h/2);cx.fill();cx.fillStyle=bg;cx.beginPath();cx.roundRect(x-w/2,y-h/2,w,h,h/2);cx.fill();cx.strokeStyle='rgba(255,236,180,.75)';cx.lineWidth=1.3;cx.stroke();cx.fillStyle=fg;cx.fillText(t,x,y+sz*.33)}
-function renderMap(n,dt){if(mode=='map')pinDrop.visible=false;if(roadG)roadG.visible=!!roadC;viewMap();decFill();mapSizes();const z=sst(300,900,mv.w),zc=sst(44,300,mv.w);uni.uNight.value=n;uni.uT.value=T;mapU.uW.value=mv.w;const sp=lerp(lerp(2.6,10,zc),24,z);Object.assign(msun.shadow.camera,{left:-sp,right:sp,top:sp,bottom:-sp});msun.shadow.camera.updateProjectionMatrix();msun.target.position.set(Q(mv.x),0,Q(mv.y));msun.position.set(Q(mv.x)+15,24,Q(mv.y)+10);mixc('#fff0cf','#90a4ff',n,msun.color);msun.intensity=lerp(3.3,1.5,n);mixc('#dcecff','#5a68c8',n,mhemi.color);mixc('#a58f55','#30285a',n,mhemi.groundColor);mhemi.intensity=lerp(.5,.75,n);mixc('#dccb9c','#2c2c62',n,msc.fog.color);msc.background=msc.fog.color;const D=meye.position.y;msc.fog.near=D*1.5;msc.fog.far=D*1.5+lerp(14,75,zc);R3.toneMappingExposure=1.08;
-  for(const k in minst)minst[k].count=0;mapExtra(dt);if(!roadC){const vx=mv.w*.74+10,vy=mv.w*.7*Math.max(1,2.16/(VW/VH))+10,os=OS*1.2;for(const p of PINS)if(p.t=='horde'&&!p.dead&&mv.w<=p.zm*1.05&&Math.abs(p.x-mv.x)<vx&&Math.abs(p.y-mv.y)<vy){const k=HK[p.l-1],cnt=p.l>5?2:3,g=os*sst(p.zm*1.05,p.zm*.9,mv.w);for(let i=0;i<cnt;i++){const a=T*.25+p.id+i*6.283/cnt,R=(p.l>5?.42:.36)*g;putUnit(i&&p.l>3?'walker':k,Q(p.x)+Math.cos(a)*R,mh(p.x,p.y),Q(p.y)+Math.sin(a)*R,-a,T*6+i*2+p.id,.8,0,0,0,(p.l==7&&!i?.6:.78)*g,msc,minst)}}}
+function renderMap(n,dt){if(mode=='map')pinDrop.visible=false;if(roadG)roadG.visible=!!roadC;wx_tick(dt);viewMap();wx_ground3(dt);decFill();mapSizes();const z=sst(300,900,mv.w),zc=sst(44,300,mv.w);uni.uNight.value=n;uni.uT.value=T;mapU.uW.value=mv.w;const sp=lerp(lerp(2.6*OSF,10,zc),24,z),sy_=wx_gy*(1-zc);msun.shadow.bias=-.0008*OSF;msun.shadow.normalBias=.04*OSF;msun.shadow.camera.near=mv.w<44?Math.max(1,42-30*OSF):1;msun.shadow.camera.far=mv.w<44?45+30*OSF:90;Object.assign(msun.shadow.camera,{left:-sp,right:sp,top:sp,bottom:-sp});msun.shadow.camera.updateProjectionMatrix();msun.target.position.set(Q(mv.x),sy_,Q(mv.y));msun.position.set(Q(mv.x)+a9_SUN[0]*2,a9_SUN[1]*2+sy_,Q(mv.y)+a9_SUN[2]*2);mixc('#fff1d8','#90a4ff',n,msun.color);msun.intensity=lerp(3.7,1.5,n);mixc('#cfe2ff','#5a68c8',n,mhemi.color);mixc('#8f8672','#30285a',n,mhemi.groundColor);mhemi.intensity=lerp(.6,.75,n);mixc('#c6d0d4','#2a2c60',n,msc.fog.color);msc.background=msc.fog.color;const D=meye.position.y;msc.fog.near=D*1.3;msc.fog.far=D*1.3+lerp(16,85,zc);R3.toneMappingExposure=1.02;mapU.uCl.value=lerp(.14,.3,zc)*(1-.5*n);
+  for(const k in minst)minst[k].count=0;mapExtra(dt);a9_bn=0;if(homeM)homeM.visible=!homeM.wx;wx_draw(dt,n);for(let i=0;i<a9_pb.length;i+=3)a9_blob(a9_pb[i],a9_pb[i+1],a9_pb[i+2]);if(homeM&&homeM.visible)a9_blob(HOMEPIN.x,HOMEPIN.y,3.1*.38*OSB);for(const m of castM)a9_blob(m.c.x,m.c.y,4.7*.44*OSK);if(!roadC){const vx=mv.w*.74+10,vy=mv.w*.7*Math.max(1,2.16/(VW/VH))+10,os=OS*1.2;for(const p of PINS)if(p.t=='horde'&&!p.dead&&mv.w<=p.zm*1.05&&Math.abs(p.x-mv.x)<vx&&Math.abs(p.y-mv.y)<vy&&wx_see(p)&&!wx_B.has(p.id)){const px=p.x+wx_ox,py=p.y+wx_oy,k=HK[p.l-1],cnt=p.l>5?2:3,g=os*sst(p.zm*1.05,p.zm*.9,mv.w);a9_blob(px,py,.82*g);for(let i=0;i<cnt;i++){const a=T*.25+p.id+i*6.283/cnt,R=(p.l>5?.42:.36)*g;putUnit(i&&p.l>3?'walker':k,Q(px)+Math.cos(a)*R,mh(px,py),Q(py)+Math.sin(a)*R,-a,T*6+i*2+p.id,.8,0,0,0,(p.l==7&&!i?.6:.78)*g,msc,minst)}}}
   for(const k in minst){const i=minst[k];i.instanceMatrix.needsUpdate=true;i.iA.needsUpdate=true}
-  for(const c of clouds){c.position.x+=c.v*dt;if(c.position.x>50)c.position.x=-8}mapU.uOut.value=0;clouds[0].material.opacity=lerp(.0,.82,z);for(const c of clouds)c.castShadow=c.visible=z>.12;
-  const g=mapSel||(mode=='map'&&!roadC?HOMEPIN:null);glow.visible=!!g;if(g){const s=(1.05+Math.sin(T*4)*.09)*(g==HOMEPIN||g.q?OSB:g.zm?OS*1.15:Math.max(OS,.42));glow.scale.set(s,1,s);glow.position.set(Q(g.x),mh(g.x,g.y)+.06*OS,Q(g.y));glow.material.color.set(mapSel?'#ff5a3a':'#ffe27a')}
+  mapU.uOut.value=0;a9_bl.count=a9_bn;a9_bl.instanceMatrix.needsUpdate=true;
+  const g=mapSel||(mode=='map'&&!roadC?HOMEPIN:null);glow.visible=!!g&&!(g==HOMEPIN&&wx_B.has('home'));if(g){const s=(1.05+Math.sin(T*4)*.09)*(g.wx?g.wx*OSF:g==HOMEPIN||g.q?OSB:g.zm?OS*1.15:OSK);wx_ho(g);glow.scale.set(s,1,s);glow.position.set(Q(g.x+wx_ox),mh(g.x+wx_ox,g.y+wx_oy)+.06*OS,Q(g.y+wx_oy));glow.material.color.set(mapSel?'#ff5a3a':'#ffe27a')}
   envSet(msc,lerp(.5,.16,n));draw3(msc,meye);clearOv();cx.textAlign='center';const ks=lerp(1.12,.82,z);
-  mapLabels(ks);if(mv.w<900&&!roadC)for(const t of mv.w<330?[...TOWN,...TOWN2]:TOWN){if(Math.hypot(t[1]-HOMEPIN.x,t[2]-HOMEPIN.y)<44*OSB&&mode=='map')continue;const q=mpt(t[1],t[2]-(mv.w<170?9.5:0));if(q[0]<-60||q[0]>VW+60||q[1]<-20||q[1]>VH+20)continue;const tn=tr(t[0]);cx.font=`${LANG=='ku'?'900 ':''}${14*ks}px ${FD()},sans-serif`;cx.lineWidth=3.5;cx.lineJoin='round';cx.strokeStyle='rgba(20,30,34,.85)';cx.strokeText(tn,q[0],q[1]);cx.fillStyle='#fff3d0';cx.fillText(tn,q[0],q[1])}
-  if(!roadC)for(const p of PINS)if(!p.dead&&!p.me&&mv.w<=p.zm&&Math.abs(p.x-mv.x)<mv.w&&Math.abs(p.y-mv.y)<mv.w){const q=mpt(p.x,p.y,1.1*OS);if(q[0]<-30||q[0]>VW+30||q[1]<-30||q[1]>VH+30)continue;const h=p.t=='horde',nm=mv.w<p.zn;tag(nm?`${num(p.l)}  ${pinName(p)}`:num(p.l),q[0],q[1]-6*ks,nm?14:14*ks,'#fff',h?'#7a2a86':p.pid?p.mate?'#2f7a2a':'#a8461f':'#1f5f78')}
-  for(const k in CITY){if(k==roadC)continue;const c=CITY[k],q=mpt(c.x,c.y+31*Math.max(OS,.42));tag(tr(c.n),q[0],q[1],22*ks,'#ffe9b0','#a8261f')}
-  if(mode=='map'){const q=mpt(HOMEPIN.x,HOMEPIN.y+22*OSB);tag(tr('Your base'),q[0],q[1],16*ks,'#3a2406','#ffc94a')}miniMap()}
+  mapLabels(ks);if(mv.w<900&&!roadC&&wx_F.t)for(const t of mv.w<330?[...TOWN,...TOWN2]:TOWN){if(Math.hypot(t[1]-HOMEPIN.x,t[2]-HOMEPIN.y)<44*OSB&&mode=='map')continue;const q=mpt(t[1],t[2]-(mv.w<170?9.5*OSF:0));if(q[0]<-60||q[0]>VW+60||q[1]<-20||q[1]>VH+20)continue;const tn=tr(t[0]);cx.font=`${LANG=='ku'?'900 ':''}${14*ks}px ${FD()},sans-serif`;cx.lineWidth=3.5;cx.lineJoin='round';cx.strokeStyle='rgba(20,30,34,.85)';cx.strokeText(tn,q[0],q[1]);cx.fillStyle='#fff3d0';cx.fillText(tn,q[0],q[1])}
+  if(!roadC)for(const p of PINS)if(!p.dead&&!p.me&&mv.w<=p.zm&&Math.abs(p.x-mv.x)<mv.w&&Math.abs(p.y-mv.y)<mv.w&&wx_see(p)){const q=mpt(p.x+wx_ox,p.y+wx_oy,1.1*OS);if(q[0]<-30||q[0]>VW+30||q[1]<-30||q[1]>VH+30)continue;const h=p.t=='horde',nm=mv.w<p.zn;tag(nm?`${num(p.l)}  ${pinName(p)}`:num(p.l),q[0],q[1]-6*ks,nm?14:14*ks,'#fff',h?'#7a2a86':p.pid?p.mate?'#2f7a2a':'#a8461f':'#1f5f78')}
+  for(const k in CITY){if(k==roadC)continue;const c=CITY[k],q=mpt(c.x,c.y+31*OSK);tag(tr(c.n),q[0],q[1],22*ks,'#ffe9b0','#a8261f')}
+  if(mode=='map'){const q=mpt(HOMEPIN.x,HOMEPIN.y+(wx_B.has('home')?.53:22*OSB));tag(tr('Your base'),q[0],q[1],16*ks,'#3a2406','#ffc94a')}if(mode=='map'&&!roadC)wx_marks(ks);miniMap()}

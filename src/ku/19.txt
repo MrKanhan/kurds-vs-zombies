@@ -1,0 +1,158 @@
+Gear|کەلوپەل
+View|دیمەن
+Menu|لیست
+Exit|دەرچوون
+Shoot|تەقە
+Climb|سەرکەوتن
+Hide|خۆشاردنەوە
+Run|ڕاکردن
+Take|هەڵگرتن
+Ride|سواربوون
+Get in|سوار ببە
+Get out|دابەزە
+Seat|کورسی
+Gas|گاز
+Brake|بڕێک
+Change gun|گۆڕینی چەک
+Noise you make|ئەو دەنگەی دەیکەیت
+Hidden|شاراوەیت
+Too hot|زۆر گەرم بووە
+Near your base|نزیک بنکەکەت
+Near {}|نزیک {}
+Wild land|دەشت و چۆڵ
+Night in #:#|شەو لە #:#
+Dawn in #:#|بەیانی لە #:#
+Open the box|سندوقەکە بکەرەوە
+You found: {}|دۆزیتەوە: {}
+Profile|پرۆفایل
+Controls|دوگمەکان
+Uses # of # places|# لە # جێگا دەگرێت
+Drop #|# فڕێ بدە
+Drop all|هەمووی فڕێ بدە
+Put in the car|بیخە ناو ئۆتۆمبێلەکە
+It is in the trunk of your car|لە سندوقی ئۆتۆمبێلەکەتدایە
+Your bag is empty.|جانتاکەت بەتاڵە.
+Open boxes in ruined houses to fill it.|سندوقی ناو خانووە وێرانەکان بکەرەوە بۆ پڕکردنی.
+Use medicine|دەرمان بەکاربهێنە
+Use medicine (#)|دەرمان بەکاربهێنە (#)
+You are home. Press Exit to keep all of this.|لە ماڵەوەیت. دوگمەی دەرچوون دابگرە بۆ ئەوەی هەموو ئەمانە بۆ خۆت بمێننەوە.
+If you die outside you lose all of this: # coins worth.|ئەگەر لە دەرەوە بمریت هەموو ئەمانە لەدەست دەدەیت: بەهای # سکە.
+If you die outside you lose all of this: #K coins worth.|ئەگەر لە دەرەوە بمریت هەموو ئەمانە لەدەست دەدەیت: بەهای # هەزار سکە.
+If you die outside you lose all of this: #M coins worth.|ئەگەر لە دەرەوە بمریت هەموو ئەمانە لەدەست دەدەیت: بەهای # ملیۆن سکە.
+What you find is yours only when you bring it home.|ئەوەی دەیدۆزیتەوە تەنها کاتێک هی تۆیە کە بیهێنیتەوە ماڵەوە.
+Shots a minute|تەقە لە خولەکێکدا
+Magazine|مەخزەن
+Zombies killed|زۆمبی کوژراو
+This trip|ئەم گەشتە
+Time outside|کات لە دەرەوە
+Distance|دووری
+Killed|کوژراو
+Boxes opened|سندوقی کراوە
+Camera|کامێرا
+Third person|لە پشتەوە
+First person|لە چاوی خۆتەوە
+Look speed|خێرایی سەیرکردن
+Slow|خاو
+Normal|ئاسایی
+Fast|خێرا
+Very fast|زۆر خێرا
+Up and down|سەرەوە و خوارەوە
+Turned around|پێچەوانە
+Button size|قەبارەی دوگمەکان
+Small|بچووک
+Big|گەورە
+Walk with|ڕۆیشتن بە
+Stick|گۆچان
+Arrows|تیرەکان
+Hands|دەستەکان
+Right-handed|ڕاستەدەست
+Left-handed|چەپەدەست
+Small map|نەخشەی بچووک
+Turns with you|لەگەڵت دەسووڕێتەوە
+North is up|باکوور لە سەرەوەیە
+Hints|ئامۆژگاری
+Take a photo|وێنەیەک بگرە
+Photo|وێنە
+Next gun|چەکی دواتر
+Jump, or climb a wall in front of you|باز بدە، یان بەسەر دیواری بەردەمتدا سەربکەوە
+Walk quietly. Behind a cupboard or a bush nobody sees you|بە بێدەنگی بڕۆ. لە پشت دۆڵاب یان دەوەن کەس ناتبینێت
+Fast but loud. Or push the stick far forward|خێرایە بەڵام دەنگی زۆرە. یان گۆچانەکە زۆر بۆ پێشەوە پاڵ بنێ
+Hold it and slide your finger to aim|دایبگرە و پەنجەت بخلیسکێنە بۆ نیشانگرتن
+Open boxes and use what is near|سندوق بکەرەوە و ئەوەی نزیکە بەکاری بهێنە
+Get into a car and out of it|سواری ئۆتۆمبێل ببە و لێی دابەزە
+Go to the gun of the car and back|بڕۆ سەر چەکی ئۆتۆمبێلەکە و بگەڕێوە
+What you found on this trip|ئەوەی لەم گەشتەدا دۆزیتەوە
+Choose your gun|چەکەکەت هەڵبژێرە
+Tap the gun at the bottom|دەست لە چەکەکەی خوارەوە بدە
+See yourself or look from your own eyes|خۆت ببینە یان لە چاوی خۆتەوە سەیر بکە
+Tap the small map|دەست لە نەخشە بچووکەکە بدە
+Hide the buttons and take a picture|دوگمەکان بشارەوە و وێنە بگرە
+Slide a finger on the picture to look around. On a computer walk with W A S D and look with the mouse.|پەنجە لەسەر وێنەکە بخلیسکێنە بۆ سەیرکردنی دەوروبەر. لە کۆمپیوتەر بە W A S D بڕۆ و بە ماوس سەیر بکە.
+The dead hear shots, running and cars. Four bars beside your health mean everything near can hear you. Your own base is the only place where you can press Exit.|مردووەکان دەنگی تەقە و ڕاکردن و ئۆتۆمبێل دەبیستن. چوار هێڵ لە تەنیشت تەندروستیتەوە واتە هەموو ئەوانەی نزیکن گوێیان لێتە. تەنها لە بنکەی خۆتدا دەتوانیت دوگمەی دەرچوون دابگریت.
+Your car|ئۆتۆمبێلەکەت
+Goal|ئامانج
+Your marker|نیشانەکەت
+North|باکوور
+East|ڕۆژهەڵات
+South|باشوور
+West|ڕۆژئاوا
+Push the stick to walk|گۆچانەکە پاڵ بنێ بۆ ڕۆیشتن
+Slide your finger on the picture to look around|پەنجەت لەسەر وێنەکە بخلیسکێنە بۆ سەیرکردنی دەوروبەر
+Walk out through the gate. Your car stands outside.|لە دەروازەکەوە بڕۆ دەرەوە. ئۆتۆمبێلەکەت لە دەرەوە وەستاوە.
+Tap Ride to drive|دەست لە سواربوون بدە بۆ لێخوڕین
+Hold Gas to drive. Steer with the stick.|گاز دابگرە بۆ لێخوڕین. بە گۆچانەکە ئاراستەی بکە.
+Here is a box. Tap Take to open it.|لێرە سندوقێک هەیە. دەست لە هەڵگرتن بدە بۆ کردنەوەی.
+Bring your bag home. Only then it is yours.|جانتاکەت بهێنەوە ماڵەوە. تەنها ئەو کاتە هی تۆیە.
+The dead hear shots and running. Hide to walk quietly.|مردووەکان دەنگی تەقە و ڕاکردن دەبیستن. خۆت بشارەوە بۆ ئەوەی بە بێدەنگی بڕۆیت.
+Night comes soon. More of the dead walk at night. Go home or hide.|بەم زووانە شەو دادێت. لە شەودا مردووی زیاتر دەگەڕێن. بگەڕێوە ماڵەوە یان خۆت بشارەوە.
+Tap the small map to see the whole land|دەست لە نەخشە بچووکەکە بدە بۆ بینینی هەموو خاکەکە
+You are hurt. Use medicine from your bag.|برینداریت. دەرمانی ناو جانتاکەت بەکاربهێنە.
+Walk with W A S D|بە W A S D بڕۆ
+Click the picture, then move the mouse to look around|کرتە لە وێنەکە بکە، پاشان ماوسەکە بجووڵێنە بۆ سەیرکردنی دەوروبەر
+Press F to drive|F دابگرە بۆ لێخوڕین
+W is gas, S is brake, A and D steer|W گازە، S بڕێکە، A و D ئاراستەی دەکەن
+Here is a box. Press E to open it.|لێرە سندوقێک هەیە. E دابگرە بۆ کردنەوەی.
+Press M to see the whole land|M دابگرە بۆ بینینی هەموو خاکەکە
+The dead got you.|مردووەکان گرتیانیت.
+Enemy guns got you.|چەکی دوژمن پێکایتی.
+You fell too deep.|لە بەرزاییەکی زۆرەوە کەوتیتە خوارەوە.
+You crashed.|ئۆتۆمبێلەکەت پێکدادا.
+An explosion got you.|تەقینەوەیەک کوشتیتی.
+Another player got you.|یاریزانێکی تر کوشتیتی.
+You starved.|لە برسان مردیت.
+You were killed|کوژرایت
+You did not make it.|دەرنەچوویت.
+You were # m from home, #:# outside, and killed # zombies.|# مەتر لە ماڵەوە دوور بوویت، #:# لە دەرەوە بوویت، و # زۆمبیت کوشت.
+You were # km from home, #:# outside, and killed # zombies.|# کیلۆمەتر لە ماڵەوە دوور بوویت، #:# لە دەرەوە بوویت، و # زۆمبیت کوشت.
+You lost|ئەمانەت لەدەست دا
+Worth # coins.|بەهای # سکەیە.
+Worth #K coins.|بەهای # هەزار سکەیە.
+Worth #M coins.|بەهای # ملیۆن سکەیە.
+You carried nothing, so nothing is lost.|هیچت پێ نەبوو، بۆیە هیچت لەدەست نەدا.
+Wake up at home|لە ماڵەوە بەخەبەر بێرەوە
+You brought home|هێنایتەوە ماڵەوە
+Your base was attacked. Go home to see what happened.|هێرش کرایە سەر بنکەکەت. بگەڕێوە ماڵەوە بۆ ئەوەی بزانیت چی ڕوویدا.
+There is news for you at home|لە ماڵەوە هەواڵت بۆ هەیە
+Take a screenshot with your phone to keep this picture. Tap to go back.|بە مۆبایلەکەت وێنەی شاشەکە بگرە بۆ هەڵگرتنی ئەم وێنەیە. دەستی لێ بدە بۆ گەڕانەوە.
+Picture saved|وێنەکە هەڵگیرا
+Me|من
+Tap the map to put your marker|دەست لە نەخشەکە بدە بۆ دانانی نیشانەکەت
+Move with the stick. Slide on the picture to turn.|بە گۆچانەکە بجووڵێ. لەسەر وێنەکە بیخلیسکێنە بۆ سووڕانەوە.
+Up|سەرەوە
+Down|خوارەوە
+Closer|نزیکتر
+Farther|دوورتر
+Somebody attacks you|کەسێک هێرشت دەکاتە سەر
+You are leaving safe land|لە خاکی ئارام دەردەچیت
+The dead hunt out here. What you carry is yours only at home.|مردووەکان لێرە ڕاو دەکەن. ئەوەی پێتە تەنها لە ماڵەوە هی تۆیە.
+You are on safe land|لە خاکی ئارامدایت
+Go into your base to keep what you carry.|بڕۆ ناو بنکەکەت بۆ ئەوەی ئەوەی پێتە بۆت بمێنێتەوە.
+Click the picture to look with the mouse. Esc lets it go.|کرتە لە وێنەکە بکە بۆ سەیرکردن بە ماوس. Esc ئازادی دەکات.
+# m|# م
+# km|# کم
+# m · #:#|# م · #:#
+# km · #:#|# کم · #:#
+Explore|گەڕان
+You are not outside|لە دەرەوە نیت
+You do not have that|ئەوەت نییە
+Go back to your base first|سەرەتا بگەڕێوە بنکەکەت

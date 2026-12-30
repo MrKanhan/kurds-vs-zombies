@@ -1,0 +1,10 @@
+The dead got you|زیندوومردووەکان کوشتیانیت
+Enemy guns got you|تۆپەکانی دوژمن کوشتیانیت
+You fell too deep|لە بەرزاییەکی زۆرەوە کەوتیت
+You crashed|ئۆتۆمبێلەکەت پێکدادا
+An explosion got you|تەقینەوەیەک کوشتیت
+Another player got you|یاریزانێکی تر کوشتیت
+You starved|لە برسا مردیت
+You did not make it|دەرنەچوویت
+The night has started. Change this at dawn.|شەو دەستی پێکرد. بەیانی بیگۆڕە.
+You can have # camps. Take one down first.|دەتوانیت # کەمپت هەبێت. سەرەتا یەکێکیان هەڵبگرەوە.

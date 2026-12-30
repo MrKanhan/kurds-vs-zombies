@@ -1,0 +1,12 @@
+/* the sliders of the sound page */
+#wkpane header .b.sun{margin-inline-start:auto;margin-inline-end:46px;display:flex;gap:6px;align-items:center}
+.wnv{display:grid;gap:6px;margin:8px 0}
+.wnv label{display:grid;grid-template-columns:minmax(120px,1fr) 1.3fr 42px;gap:14px;align-items:center;min-height:48px;padding:0 12px;border-radius:12px;background:rgba(0,0,0,.28)}
+.wnv b{text-align:end;font-variant-numeric:tabular-nums}
+.wnv input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;touch-action:none;cursor:pointer}
+.wnv input::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#ffc94a var(--v),rgba(255,255,255,.25) var(--v))}
+.wnv input::-moz-range-track{height:10px;border-radius:5px;background:rgba(255,255,255,.25)}.wnv input::-moz-range-progress{height:10px;border-radius:5px;background:#ffc94a}
+.wnv input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.5)}
+.wnv input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff}
+.wnv input:focus-visible{outline:2px solid #ffc94a;outline-offset:2px;border-radius:12px}
+[dir=rtl] .wnv input::-webkit-slider-runnable-track{background:linear-gradient(270deg,#ffc94a var(--v),rgba(255,255,255,.25) var(--v))}

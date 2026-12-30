@@ -1,0 +1,19 @@
+Dead Soldier|سەربازی مردوو
+Fire Chief|سەرۆکی ئاگرکوژێنەوە
+Burning Runner|ڕاکەری گڕگرتوو
+Wall Climber|شووراگەڕ
+Night Stalker|ڕاوچیی شەو
+Drowned Dead|مردووی خنکاو
+Crow Swarm|پۆلە قەلەڕەش
+Iron Giant|زەبەلاحی ئاسنین
+A dark cloud with beaks. It flies over your walls.|هەورێکی ڕەشە بە دەنووکەوە. بەسەر شووراکانتدا دەفڕێت.
+His helmet and vest still work. Fire gets through.|کڵاوی ئاسن و زرێپۆشاکەکەی هێشتا کار دەکەن. ئاگر لێیان تێدەپەڕێت.
+His coat keeps out the fire. Use bullets.|چاکەتەکەی ئاگر ڕادەگرێت. گوللە بەکاربهێنە.
+Low walls do not stop him. He goes over the top.|شوورای نزم ڕایناگرێت. بەسەریدا هەڵدەگەڕێت.
+Runs while he burns, and burns what he hits. He does not last long.|بە گڕگرتوویی ڕادەکات و لە هەرچی بدات دەیسووتێنێت. زۆر ناژیێت.
+Quiet and nearly black. Towers see him late.|بێدەنگە و نزیکەی ڕەشە. قوللەکان درەنگ دەیبینن.
+His wounds close again. Slows everyone near when he falls.|برینەکانی دیسان دادەخرێنەوە. کە دەکەوێت هەموو نزیکەکان خاو دەکاتەوە.
+Iron plates from head to foot. Bring rockets.|لە سەرەوە تا پێ پلێتی ئاسنە. مووشەک بهێنە.
+The great horde is here. They come from every side!|لەشکرە گەورەکە گەیشت. لە هەموو لایەکەوە دێن!
+The last wave before dawn|دوا شەپۆل پێش بەرەبەیان
+The next wave is coming|شەپۆلی دواتر دێت

@@ -1,0 +1,7 @@
+/* the warning that a computer player comes to raid, and the fight at the wall */
+#wvw{position:absolute;left:49.5%;top:62px;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:9px;padding:4px 6px 4px 12px;border-radius:13px;background:linear-gradient(#8e2a1c,#4e130d);box-shadow:0 0 0 2px var(--ink),0 0 0 3.5px #f0a04a,0 5px 14px rgba(0,0,0,.4);color:#fff;font-size:13px;white-space:nowrap;max-width:94%}
+#wvw[hidden]{display:none}#wvw b{font-weight:600;overflow:hidden;text-overflow:ellipsis}#wvw i{font-style:normal;font-weight:800;color:#ffe27a;min-width:36px;text-align:center;font-variant-numeric:tabular-nums}#wvw .b{padding:4px 12px;font-size:14px;min-height:34px}#wvw.f{padding-inline:14px}#wvw small{opacity:.9}
+#wvw:not([hidden]){animation:up .3s}#stage:has(#wvw:not([hidden])) #toasts{top:112px}
+#stage[data-mode=walk]>#wvw:not([hidden]){display:flex!important;pointer-events:none}#stage[data-mode=walk] #wvw .b{display:none}
+.wvi{display:flex;flex-wrap:wrap;justify-content:center;text-align:center;gap:3px 10px;margin:4px 0 2px;font-size:13px;line-height:1.35}.wvi span{color:#ffe09a}.wvi span.no{color:#ff9a86}.wvi em{flex-basis:100%;font-style:normal;opacity:.92}
+#stage[data-mode=map]:has(#sheet:not([hidden])) #wvw{left:34%}#stage[dir=rtl][data-mode=map]:has(#sheet:not([hidden])) #wvw{left:66%}

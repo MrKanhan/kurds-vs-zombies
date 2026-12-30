@@ -15,45 +15,45 @@ const oops=e=>{NET.busy=0;toast(typeof e=='string'?e:'Something went wrong',1);i
 function netHello(r){NET.tries=0;NET.off=r.now-Date.now();NET.scale=S.speed=r.scale;bar1('');
   if(!r.id){NET.ok=NET.acc=0;if(store('kvzKey')&&mode!='title')location.reload();return}
   const first=!NET.acc;NET.ok=NET.acc=1;NET.id=r.id;NET.slot=r.slot;NET.reg=r.reg;NET.ses=r.ses;S.name=r.name;KU[r.name]??=r.name;$('#myname').textContent=r.name;netApply(r.me);
-  if(first){HOME.u=[];NET.pick=null;const b=$('#tlogo .b.red');if(b)b.textContent='Continue';park();for(const k in shown)delete shown[k]}netWorld();dial();top();if(VC.room)A.vjoin(VC.room)}
+  if(!first&&WK.on)wkAgain();if(first){HOME.u=[];NET.pick=null;const b=$('#tlogo .b.red');if(b)b.textContent='Continue';park();for(const k in shown)delete shown[k]}netWorld();dial();top();if(VC.room)A.vjoin(VC.room)}
 /* the server's picture of my game */
 function netApply(m){NET.shield=m.sh;NET.season=S.season=m.sn;Object.assign(gov,{on:m.gv.on,tax:m.gv.tax,vault:m.gv.vault,laws:m.gv.laws});if(m.cl){if(!clan)clan={};Object.assign(clan,m.cl)}else clan=null;
   if(mode=='raid'&&raid&&!raid.done)return;const d=JSON.stringify([S.def,S.team]);unpackState(m.st,1);if(sel&&!HOME.b.includes(sel))sel=null;if(d!=JSON.stringify([S.def,S.team])&&mode!='title')park();
   top();dots();if(panel&&document.activeElement?.tagName!='INPUT')draw();if(sel||ghost)selbar()}
 /* what this phone counted since the last report: zombies shot, bullets fired, damage taken */
-function netReport(){const r={},h=[];if(Object.keys(NET.kills).length){r.k=NET.kills;NET.kills={}}const a=NET.ammo-S.ammo;if(a>.5){r.a=r2(a);NET.ammo=S.ammo}for(const b of HOME.b)if(b.rh!=null&&b.hp<b.rh-.4){h.push([b.id,r2(b.hp)]);b.rh=b.hp}if(h.length)r.h=h;return Object.keys(r).length?r:null}
+function netReport(){const r={},h=[];if(Object.keys(NET.kills).length){r.k=NET.kills;NET.kills={}}const a=NET.ammo-S.ammo;if(a>.5){r.a=r2(a);NET.ammo=S.ammo}if(!WVM.f)for(const b of HOME.b)if(b.rh!=null&&b.hp<b.rh-.4){h.push([b.id,r2(b.hp)]);b.rh=b.hp}if(h.length)r.h=h;return Object.keys(r).length?r:null}
 function netFlush(){if(!NET.ok||mode=='raid')return;const r=netReport();if(r)netCast('night',r)}
 const netCtx=()=>({sel:sel?.id,hs:hsel,bs:bsel,rc:roadC,gh:ghost&&{k:ghost.k,x:ghost.x,y:ghost.y,f:ghost.from?.id}});
 function netAct(n,a,f,wait){if(NET.in)return f(...a);if(!NET.ok)return toast('No connection. Trying again.',1);const c=netCtx();netFlush();
-  if(!wait){NET.in=1;try{f(...a)}finally{NET.in=0}NET.ammo=S.ammo;for(const b of HOME.b)b.rh=b.hp}else if(NET.busy)return;else NET.busy=1;
+  if(!wait){NET.in=1;try{f(...a)}finally{NET.in=0}NET.ammo=S.ammo;if(!WVM.f)for(const b of HOME.b)b.rh=b.hp}else if(NET.busy)return;else NET.busy=1;
   const p=netSend('act',{n,a},c);NET.last=NET.i;p.then(ui=>{if(wait){NET.busy=0;for(const[k,...q]of ui||[])k=='toast'?toast(...q):(snd('win'),reveal(...q))}}).catch(oops);return p}
 for(const n of['up','rush','fix1','fix','fixclose','buyammo','place','equip','gunup','gunbuy','train','def','shop','job','hup','hstar','hget','hteam','feed','gear','res','reshour','claim','hclaim','march','donate','helpall','collect','wallup','round','law','tax'])if(ON){const f=A[n];A[n]=(...a)=>{netAct(n,a,f)}}
 for(const n of['call','hcall','open1','dch','cgift','rch','gift','vault'])if(ON){const f=A[n];A[n]=(...a)=>{netAct(n,a,f,1)}}
 const netKill=k=>{NET.kills[k]=(NET.kills[k]||0)+1},netHall=()=>{netFlush();netSend('hall',{}).catch(oops);NET.last=NET.i},netDawn=(g,al)=>{netFlush();netSend('dawn',{g,al}).catch(oops);NET.last=NET.i};
 const netSoon=()=>{clearTimeout(NET.so);NET.so=setTimeout(()=>{if(NET.ok&&mode!='raid'){netFlush();netSend('tick',{}).catch(()=>{});NET.last=NET.i}},700)};
 /* coming in when the night is already running: only the zombies still to come attack */
-function netNight(){NET.sp0=0;if(NET.fresh)S.spawned=NET.sp0=Math.floor(Math.min(1,Math.max(0,S.clock-12.15)/8.5)*nightTotal())}
+function netNight(){NET.sp0=0;if(NET.fresh)S.spawned=NET.sp0=Math.floor(wj_curve()*nightTotal())}
 const netStayed=()=>S.spawned-NET.sp0>=nightTotal()*.5;
 function netTick(dt){if(mode=='home'||mode=='map'){if(NET.acc&&++NET.seen>3)NET.fresh=0}NET.hb+=dt;NET.fl+=dt;if(NET.fl>4){NET.fl=0;if(NET.ok)netFlush()}if(NET.hb>25){NET.hb=0;if(NET.ok){NET.ws.send('p');if(mode!='raid'&&mode!='title'){netSoon();netWorld()}}}
   if(NET.news.length&&mode=='home'&&!panel&&$('#modal').hidden&&!ghost)netNews(NET.news.shift())}
 /* ---- the shared map, rankings and market ---- */
-async function netWorld(){if(!NET.ok)return;let w;try{w=await netSend('world',{})}catch{return}
-  for(const s in NET.base){const p=PINS[s];for(const k in p)delete p[k];Object.assign(p,NET.base[s])}NET.base={};for(const p of PINS)p.dead=0;for(const i of w.d)if(PINS[i])PINS[i].dead=1;
+async function netWorld(){if(!NET.ok)return;let w;try{w=await netSend('world',{n:[WVM.v,WVM.m]})}catch{return}
+  for(const s in NET.base){const p=PINS[s];for(const k in p)delete p[k];Object.assign(p,NET.base[s])}NET.base={};for(const p of PINS)if(!p.wv)p.dead=0;for(const i of w.d)if(PINS[i])PINS[i].dead=1;
   for(const[id,slot,nm,l,pw,loot,sh,cl]of w.p){const p=PINS[slot];if(!p)continue;NET.base[slot]={...p,dead:0};KU[nm]??=nm;if(id==NET.id){p.me=1;continue}Object.assign(p,{pid:id,nm,tg:0,l:Math.min(6,Math.max(1,l)),pw,loot,sh,mate:cl&&cl==w.cl?1:0,dead:0,zm:Math.max(p.zm,430),zn:Math.max(p.zn,300)})}
   for(const c in CITY){RANK[c]=w.r[c].filter(r=>r[0]!=S.name);GOVN[c]=w.g[c]||'';for(const r of w.r[c])KU[r[0]]??=r[0]}HUNTR.length=0;HUNTR.push(...w.h.filter(r=>r[0]!=S.name));NET.season=S.season=w.sn;
-  const g=JSON.stringify([w.p.map(p=>[p[0],p[1],p[3]]),w.d]);if(g!=NET.sig){NET.sig=g;if(mapOn)syncPins()}if(panel=='castle'||panel=='quests')draw()}
+  wvTake(w.n);const g=JSON.stringify([w.p.map(p=>[p[0],p[1],p[3]]),w.d,WVM.v]);if(g!=NET.sig){NET.sig=g;if(mapOn)syncPins()}if(panel=='castle'||panel=='quests')draw()}
 const netMarket=m=>{LIST=m.l.filter(o=>o[1]!=NET.id).map(([id,,w,k,q,c])=>({id,w,k,q,c}));for(const o of LIST)if(o.w!='Caravan')KU[o.w]??=o.w;MINE=m.l.filter(o=>o[1]==NET.id).map(([id,,,k,q,c])=>({id,k,q,c}));if(panel=='market'&&document.activeElement?.tagName!='INPUT')draw()};
 const netClans=l=>{CLANS.length=0;CLANS.push(...l);for(const c of l)KU[c[0]]??=c[0];if(panel=='clan'&&!clan)draw()};
 if(ON){LIST=[];RAL=[];MEMB.length=CHAT.length=CLANS.length=0;for(const k in ROOMS)ROOMS[k].m=[];for(const c in RANK)RANK[c]=[];clan=null;S.day=1;
   const open0=open;open=(p,t)=>{open0(p,t);if(!NET.ok)return;if(p=='market')netSend('market',{}).then(netMarket).catch(()=>{});if(p=='clan'&&!clan)netSend('clans',{}).then(netClans).catch(()=>{});if(p=='castle'||p=='quests')netWorld()}}
-const PUSH={me(m){netApply(m.me)},market:netMarket,toast(m){toast(m.x,m.bad)},news(m){for(const n of m.l)n.t=='raid'||n.t=='gov'?NET.news.push(n):netNews(n)},world:()=>netWorld(),
+const PUSH={me(m){netApply(m.me)},market:netMarket,toast(m){toast(m.x,m.bad)},news(m){for(const n of m.l)n.t=='raid'||n.t=='gov'?NET.news.push(n):netNews(n)},world:()=>netWorld(),npcr:m=>wvComing(m),npcx:()=>wvCalled(),
   clan(m){MEMB.length=0;for(const[n,k,pw,on,role]of m.m){KU[n]??=n;MATE[n]=k;if(n!=S.name)MEMB.push({n,k,pw,on,role})}CHAT.length=0;CHAT.push(...m.c);KU[m.n]??=m.n;if(panel=='clan'&&clan&&document.activeElement?.id!='msg'&&(tab.clan=='memb'||tab.clan=='talk')){draw();msgEnd()}},
   chat(m){CHAT.push([m.n,m.x]);while(CHAT.length>30)CHAT.shift();if(panel=='clan'&&tab.clan=='talk'&&ch=='chat'){const v=$('#msg')?.value,f=document.activeElement?.id=='msg';draw();msgEnd();const e=$('#msg');if(e&&v){e.value=v}if(f)e?.focus()}else if(m.n!=S.name)toast(`${m.n} wrote in the clan chat`)},
   rally(m){RAL=m.l.map(r=>({...r,left:Math.max(0,(r.end-netNow())/1000)}));const me=RAL.find(r=>r.who.includes(S.name));if(me){rally=me;if(mode!='raid')drawRally()}else if(rally){rally=null;if($('#modal').classList.contains('rally'))close()}if(panel=='clan'&&tab.clan=='rally')draw()},
   go:rallyGo,rl:m=>rallyMsg(m),rend:rallyShow,rcancel(){rallyOff()},rooms(m){for(const k in ROOMS)ROOMS[k].m=m.r[k]||[];if(panel=='clan'&&tab.clan=='talk'&&document.activeElement?.id!='msg')draw();voiceBar()},sig:m=>rtcSig(m),
   bye(){NET.gone=1;bar1('This account was opened on another device.','<button class="b sun" data-a="nreload">Play here</button>')}};
 function netNews(n){if(n.by)KU[n.by]??=n.by;if(n.t=='sold'){snd('coin');return toast(`Sold for ${fmt(n.c)} coins: ${ITEM[n.k].n}`)}if(n.t=='gov')return modal(`<div class="rays"></div><h2>The castle is yours</h2><p>You were the strongest player in ${CITY[n.c].n}. You govern the city for the next 30 days.</p><button class="b green lg" data-a="castle1">Open the castle</button>`,'win');
-  if(n.t=='raid'){snd('alarm');modal(`<h2>${n.by} ${n.s?'raided your base':'attacked and lost'}</h2>${stars(n.s,'big')}<p>${n.s?`They took ${fmt(n.c)} coins and destroyed ${n.p}% of your base.`:'Your guards held the wall.'}</p><p>A shield protects your base for 8 hours.</p><div class="two"><button class="b dim" data-a="ok">Close</button><button class="b red" data-a="revenge:${n.sl}">Revenge</button></div>`)}}
+  if(n.t=='raid'){if(n.npc)wvNews(n);snd('alarm');modal(`<h2>${n.by} ${n.s?'raided your base':'attacked and lost'}</h2>${stars(n.s,'big')}<p>${n.s?`They took ${fmt(n.c)} coins and destroyed ${n.p}% of your base.`:'Your guards held the wall.'}</p>${n.npc?`<p><small>This was a computer player.</small></p>`:''}${n.npc&&(!n.s||!ON)?'':'<p>A shield protects your base for 8 hours.</p>'}<div class="two"><button class="b dim" data-a="ok">Close</button><button class="b red" data-a="revenge:${n.sl}">Revenge</button></div>`)}}
 /* ---- account ---- */
 const fld=(id,l,m,v='')=>`<label class="nf"><span>${l}</span><input id="${id}" maxlength="${m}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${v}" data-raw></label>`;
 function netEnter(){if(!NET.ws||NET.ws.readyState!=1)return toast('Connecting to the server',1);if(NET.acc){setMode('home');park();return}
@@ -79,7 +79,7 @@ Object.assign(A,ON?{
   ncopy(){navigator.clipboard?.writeText(store('kvzKey')).then(()=>toast('Copied'),()=>toast('Write the code down',1))},nreload(){location.reload()},
   nhost(){modal(`<h2>Game server</h2>${fld('nh','Address',120,esc(store('kvzHost')||HOST_URL||'http://192.168.1.10:8787'))}<button class="b green lg" data-a="nhsave">Connect</button>`,'side')},nhsave(){const v=$('#nh').value.trim();if(!/^https?:\/\/[\w.:-]+\/?$/.test(v))return toast('Start with http:// or https://',1);store('kvzHost',v);location.reload()},
   begin(){NET.pick=null;setMode('home');park();if(NET.new){NET.new=0;modal(`<h2>Keep your secret code</h2><p>${NET.reg?'If you forget your password, this code opens your base. Never show it to anyone.':'This code is the only key to your base. Write it down, or register to log in with a password.'}</p>${codeBox()}<div class="two"><button class="b sun" data-a="ncopy">Copy</button>${NET.reg?'':'<button class="b sun" data-a="nform:up">Register</button>'}<button class="b green" data-a="ok">I saved it</button></div>`)}},
-  revenge(i){close();setMode('map');const p=PINS[i];if(!p?.pid)return;flyMap(p.x+10*SX(),p.y+3,170,900);pinSheet(p)},castle1(){close();open('castle',S.city)},
+  revenge(i){close();setMode('map');const p=PINS[i];if(!p?.pid&&!p?.npc)return;flyMap(p.x+10*SX(),p.y+3,p.npc?105:170,900);pinSheet(p)},castle1(){close();open('castle',S.city)},
   useb(){if(bsel=='xp')open('heroes','heroes');else if(bsel=='key')A.hcall();else netAct('useb',[],()=>{},1)},
   async buy(id){if(NET.busy)return;NET.busy=1;const l=LIST.find(l=>l.id==id);if(S.coins<l.c){NET.busy=0;return pay(l.c)}try{const p=netSend('buy',{id:+id});NET.last=NET.i;await p;snd('cash');toast(`Bought from ${l.w}`)}catch(e){oops(e)}NET.busy=0},
   async list(){if(NET.busy)return;if(have(sell.k)<sell.q)return toast('You do not have that many',1);NET.busy=1;try{const p=netSend('list',{k:sell.k,q:sell.q,c:sell.c});NET.last=NET.i;await p;snd('coin');toast('On sale. Other players can buy it now.')}catch(e){oops(e)}NET.busy=0},

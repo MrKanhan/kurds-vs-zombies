@@ -1,0 +1,44 @@
+You found: {}|دۆزیتەوە: {}
++# coins|+# سکە
+You are not outside|تۆ لە دەرەوە نیت
+Climb up the ladder|بە پەیژەکەدا سەربکەوە
+Climb down the ladder|بە پەیژەکەدا دابەزە
+Ladder|پەیژە
+Great Square|گۆڕەپانی گەورە
+Old Minaret|منارەی کۆن
+Duhok Dam|بەنداوی دهۆک
+Amedi Gate|دەروازەی ئامێدی
+Mountain Monastery|دێری چیا
+Hilltop Shrine|مەزاری سەر گرد
+Old Stone Bridge|پردی بەردینی کۆن
+Gorge Waterfall|تاڤگەی دۆڵ
+Shanidar Cave|ئەشکەوتی شانەدەر
+City Hospital|نەخۆشخانەی شار
+Mountain Hospital|نەخۆشخانەی چیا
+Police Station|بنکەی پۆلیس
+Border Police|پۆلیسی سنوور
+Old Police Post|بنکەی کۆنی پۆلیس
+Fuel Station|بەنزینخانە
+Desert Fuel Stop|بەنزینخانەی بیابان
+Valley Fuel Stop|بەنزینخانەی دۆڵ
+Southern Fuel Stop|بەنزینخانەی باشوور
+Army Checkpoint|بازگەی سوپا
+Northern Checkpoint|بازگەی باکوور
+Eastern Checkpoint|بازگەی ڕۆژهەڵات
+Mountain Checkpoint|بازگەی چیا
+Radio Mast|تاوەری ڕادیۆ
+Signal Hill|گردی ئاماژە
+Border Mast|تاوەری سنوور
+Village School|قوتابخانەی گوند
+Town School|قوتابخانەی شارۆچکە
+Trade Warehouse|کۆگای بازرگانی
+Grain Store|کۆگای دانەوێڵە
+Walnut Farm|کێڵگەی گوێز
+Wheat Farm|کێڵگەی گەنم
+Olive Farm|کێڵگەی زەیتوون
+Bat Cave|ئەشکەوتی شەمشەمەکوێرە
+Lost Camp|کەمپی ونبوو
+Silent Camp|کەمپی بێدەنگ
+Lake Camp|کەمپی دەریاچە
+Crashed Helicopter|هێلیکۆپتەری کەوتوو
+Burned Helicopter|هێلیکۆپتەری سووتاو

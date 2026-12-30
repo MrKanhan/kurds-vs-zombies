@@ -1,0 +1,28 @@
+You are a new player. No fights with people yet|تۆ یاریزانێکی نوێیت. هێشتا شەڕ لەگەڵ خەڵک نییە
+No fights this close to your base|لەم نزیکییەی بنکەکەت شەڕ نییە
+This player is new. Nobody can hurt them yet|ئەم یاریزانە نوێیە. هێشتا کەس ناتوانێت ئازاری بدات
+This player is safe near their base|ئەم یاریزانە لە نزیک بنکەکەی پارێزراوە
+New player: people cannot hurt you for # hours|یاریزانی نوێ: بۆ # کاتژمێر خەڵک ناتوانن ئازارت بدەن
+Safe near your base|لە نزیک بنکەکەت پارێزراویت
+New player|یاریزانی نوێ
+Safe here|لێرە پارێزراوە
+You killed {}|کوشتت: {}
+Killed by|کوژرایت بە دەستی
+Base guns|چەکەکانی بنکە
+The guns of a base killed you.|چەکەکانی بنکەیەک تۆیان کوشت.
+You were killed|کوژرایت
+You lost the connection in a fight.|لە کاتی شەڕدا پەیوەندیت پچڕا.
+Everything you collected on this trip is lost.|هەموو ئەوەی لەم گەشتەدا کۆت کردبووەوە لەدەست چوو.
+OK|باشە
+A lost bag|جانتایەکی بەجێماو
+Take|هەڵیبگرە
+Somebody was here before you|کەسێک پێش تۆ گەیشتە ئێرە
+Your bag is full|جانتاکەت پڕە
+You are not outside|تۆ لە دەرەوە نیت
+Your walk is over|گەشتەکەت تەواو بوو
+The car is gone|ئۆتۆمبێلەکە نەما
+A clan mate got into your car|هاوڕێیەکی کلان سواری ئۆتۆمبێلەکەت بوو
+Enemy base: do not go closer|بنکەی دوژمن: نزیکتر مەبەرەوە
+Enemy base: they do not see you|بنکەی دوژمن: ناتبینن
+Their guns see you|چەکەکانیان دەتبینن
+They shoot at you|تەقەت لێ دەکەن

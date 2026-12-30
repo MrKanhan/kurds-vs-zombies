@@ -23,18 +23,21 @@ It is a 3D game that runs in the browser, in English and Central Kurdish (Sorani
 - **Trade** on a market where players sell to each other.
 - **Join a clan** with text chat, voice rooms and rallies, where 2 to 5 players fight the same battle together.
 - **Free the quest roads**, 30 real towns on the way to the three cities.
+- **Go out yourself.** Press Explore to leave your base on foot or by car, in first or third person. Search ruined towns, climb, hide, chop wood, mine rock, build a camp, and open air drops. What you carry is yours only when you are home again.
+- **Meet other players outside.** Fight them, or let clan mates ride in your car and use its gun. New players cannot be hurt by other players for 24 hours.
+- **Watch the computer castles.** They gather, grow, raid each other and may attack you.
 - **Take the castle.** After 30 days, the strongest player in each city governs it.
 
 ## Status
 
-The game is in development and runs on your own computer. There is no public server yet.
+The game is in development. The public server runs on Cloudflare: https://kurds-vs-zombies.kurds-vs-zombies.workers.dev
 
 | Part | State |
 |---|---|
 | Web version and game server | Working, tested locally with two players |
 | Android app (APK) | Builds. Not yet tested on a real phone |
 | iPhone app (IPA) | Builds unsigned on GitHub. Installing it on an iPhone needs an Apple Developer account |
-| Public server | Planned, on Cloudflare |
+| Public server | Running, on Cloudflare |
 
 Known limits:
 
@@ -71,7 +74,7 @@ Every push builds the web version, the APK and the IPA on GitHub. Open [Actions]
 
 **iPhone.** Apple only lets signed apps run on an iPhone, and signing needs an Apple Developer account. On a Mac: `npm run build`, `npx cap sync ios`, `npx cap open ios`, then choose your team in Xcode. Without that, iPhone players can use the web version.
 
-While there is no public server, the app asks for a server address. Start the game on your computer and type the address that the window prints for phones. When a public server exists, put its address in `app.json` before building.
+The app connects to the address in `app.json`. If that is empty, the app asks for one: start the game on your computer and type the address that the window prints for phones.
 
 ## How it works
 
@@ -87,7 +90,9 @@ While there is no public server, the app asks for a server address. Start the ga
 | `server/worker.js` | The Cloudflare entry point |
 | `build.mjs` | Writes `www/index.html` and `server/rules.gen.js` |
 | `android/`, `ios/` | The app projects (Capacitor) |
-| `tools/test.mjs` | Server tests with simulated players |
+| `src/walk*.js`, `src/wk_*.js`, `src/wr_*.js` | Explore mode. `wr_` files are rules that the phone and the server share |
+| `server/wo_*.js` | Explore mode on the server |
+| `tools/test*.mjs` | Server tests with simulated players |
 | `GAME_SPEC.md` | The original design document. Its Unity plan was replaced by this web version |
 | `game-data.json` | Numbers for buildings, units, items and prices |
 
@@ -107,8 +112,10 @@ Run the tests with `npm test`. Every new English text needs a line `English|Kurd
 - Town positions: GeoNames, CC BY 4.0. Province outlines: Natural Earth.
 - Map heights: Mapzen, and [the sources listed by Tilezen](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 - Map colour: contains modified Copernicus Sentinel data 2022 to 2024.
+- Helper programs: FastNoise Lite, meshoptimizer, JoltPhysics.js and recast-navigation-js (all MIT), Recast & Detour (zlib).
+- Some explore mode ideas: Game prompt copied from 3dai.in: https://vi3w.in/guides/zombie-survival-game-ai-prompt
 - Character bodies: made from the MakeHuman base mesh, CC0.
-- Hero, zombie, weapon, item, castle and story pictures: AI-generated with Qwen-Image and FLUX.1-schnell (both Apache-2.0). Models, seeds and prompts are in [art/CREDITS.md](art/CREDITS.md).
+- Hero, zombie, weapon, item, castle and story pictures: AI-generated with Qwen-Image and FLUX.1-schnell (both Apache-2.0), 13 of them drawn again with SDXL Lightning and Juggernaut XL. Models, seeds and prompts are in [art/CREDITS.md](art/CREDITS.md).
 
 Details are in [src/LICENSES.md](src/LICENSES.md).
 

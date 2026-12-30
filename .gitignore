@@ -6,6 +6,7 @@ node_modules
 # made by build.mjs
 www/
 server/rules.gen.js
+server/ops.gen.js
 # phone builds and signing keys
 *.apk
 *.aab

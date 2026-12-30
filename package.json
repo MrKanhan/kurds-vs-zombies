@@ -8,7 +8,7 @@
     "build": "node build.mjs",
     "start": "node tools/start.mjs",
     "apk": "node tools/apk.mjs",
-    "test": "node build.mjs && node --no-warnings tools/test.mjs"
+    "test": "node build.mjs && node --no-warnings tools/test-build.mjs && node --no-warnings tools/test-drop.mjs && node --no-warnings tools/test-npc.mjs && node --no-warnings tools/test-quest.mjs && node --no-warnings tools/test-up.mjs && node --no-warnings tools/test.mjs && node --no-warnings tools/test_pvp.mjs"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.7.2",

@@ -1,0 +1,6 @@
+Aim|نیشانە بگرە
+Side|لا
+Ladder|پەیژە
+Climb|سەربکەوە
+Climb down|دابەزە
+Hidden|شاردراوەیت

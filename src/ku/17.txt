@@ -1,0 +1,64 @@
+Dilovan|دلۆڤان
+Shivan|شڤان
+Zagros|زاگرۆس
+Rizgar|ڕزگار
+Hiwa|هیوا
+Nechir|نێچیر
+Kosar|کۆسار
+Halgurd|هەڵگورد
+Shorsh|شۆڕش
+Bawer|باوەڕ
+Jiyan|ژیان
+Evin|ئەڤین
+Nergiz|نێرگز
+Sazan|سازان
+Tara|تارا
+Awat|ئاوات
+Zana|زانا
+Karzan|کارزان
+Goran|گۆران
+Sarbast|سەربەست
+Rebaz|ڕێباز
+Chiman|چیمەن
+Shanaz|شەهناز
+Perwin|پەروین
+Bestun|بێستوون
+Heja|هێژا
+Botan|بۆتان
+Welat|وڵات
+Rubar|ڕووبار
+Dilshad|دڵشاد
+Zhiwar|ژیوار
+Lawen|لاوێن
+Shene|شنە
+Rekar|ڕێکار
+Computer player, level #|یاریزانی کۆمپیوتەر، ئاستی #
+This was a computer player.|ئەمە یاریزانێکی کۆمپیوتەر بوو.
+Gatherer|کۆکەرەوە
+Raider|هێرشبەر
+Trader|بازرگان
+Builder|بیناساز
+Alliance|هاوپەیمانی
+Angry with you|لێت تووڕەیە
+At home|لە ماڵەوەیە
+Everybody sleeps|هەموو نوستوون
+Their truck drives to {}|بارهەڵگرەکەیان دەچێت بۆ {}
+Their truck loads at {}|بارهەڵگرەکەیان لە {} بار دەکات
+Their truck comes home from {}|بارهەڵگرەکەیان لە {} دەگەڕێتەوە
+They raid {}|هێرش دەکەنە سەر {}
+{} is coming to raid you|{} دێت بۆ هێرش کردنە سەرت
+{} attacks your base|{} هێرش دەکاتە سەر بنکەکەت
+Who?|کێیە؟
+The raiders turned back|هێرشبەرەکان گەڕانەوە
+Defend your base!|بەرگری لە بنکەکەت بکە!
+Attackers left: #|هێرشبەری ماوە: #
+They are at the gate! Everyone to the wall!|گەیشتنە بەر دەروازە! هەمووان بۆ سەر دیوار!
+The truck is gone|بارهەڵگرەکە ڕۆیشت
+You stopped enough trucks today|ئەمڕۆ بەشی پێویست بارهەڵگرت ڕاگرت
+Nothing is here|هیچ لێرە نییە
+It is empty|بەتاڵە
+Your bag is full|کۆڵەپشتەکەت پڕە
+You are not outside|تۆ لە دەرەوە نیت
+Raiders! They saw you.|هێرشبەر! تۆیان بینی.
+They shoot back!|تەقەت لێ دەکەنەوە!
+More of them are coming!|هێشتا زیاتر دێن!

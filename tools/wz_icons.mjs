@@ -1,0 +1,10 @@
+// Draws the bag pictures (src/assets/it_*.webp) with tools/wz_icons.html in Chrome: node tools/wz_icons.mjs <out dir for big pngs> [samples] [names]
+// Needs the package playwright (PW=path of its index.mjs when it is not installed here) and sharp.
+import fs from 'node:fs';import path from 'node:path';import{fileURLToPath,pathToFileURL}from'node:url';
+const R=path.dirname(fileURLToPath(import.meta.url)),[out,spp='240',...only]=process.argv.slice(2),{chromium}=await import(process.env.PW?pathToFileURL(process.env.PW).href:'playwright'),{default:sharp}=await import('sharp');fs.mkdirSync(out,{recursive:true});
+const lin=h=>[1,3,5].map(i=>(parseInt(h.slice(i,i+2),16)/255)**2.2),V=[.62,.42,1.12,.5],C=[.62,.42,1.16,.56];
+const L={wood:[0,'#ffffff',[.42,.32,1.12,.55]],stone:[1,'#ffffff',[.35,.42,1.0,.38]],ore:[2,'#ffffff',[.35,.4,1.0,.42]],fiber:[3,'#ffffff',[.3,.2,1.02,.52]],waxe:[5,'#ffffff',[-.35,.12,1.0,.62]],wpick:[6,'#ffffff',[-.35,.12,1.02,.60]],wband:[7,'#ffffff',[.55,.45,.92,.32]],clothes:[8,'#ffffff',[.55,.45,.98,.4]],
+  drop0:[4,'#d9d6cb',C],drop1:[4,'#2f9e44',C],drop2:[4,'#2468c8',C],drop3:[4,'#7a34c4',C],drop4:[4,'#e0a512',C],drop5:[4,'#c42a1e',C]};
+const b=await chromium.launch({channel:'chrome',args:['--use-angle='+(process.env.ANGLE||'vulkan')+'','--enable-gpu','--ignore-gpu-blocklist']}),p=await b.newPage();p.on('pageerror',e=>console.log(e.message));await p.goto(pathToFileURL(path.join(R,'wz_icons.html')).href);
+try{for(const[k,[i,c,v]]of Object.entries(L)){if(only.length&&!only.includes(k))continue;const u=await p.evaluate(a=>draw(...a),[i,lin(c),v,+spp]),B=Buffer.from(u.split(',')[1],'base64');fs.writeFileSync(path.join(out,k+'.png'),B);
+  const f=path.join(R,'../src/assets/it_'+k+'.webp');await sharp(B).trim({threshold:2}).resize(208,208,{fit:'inside'}).extend({top:8,bottom:8,left:8,right:8,background:{r:0,g:0,b:0,alpha:0}}).resize(224,224,{fit:'contain',background:{r:0,g:0,b:0,alpha:0}}).sharpen({sigma:.6}).webp({quality:82,alphaQuality:85,effort:6}).toFile(f);console.log(k,fs.statSync(f).size)}}finally{await b.close()}

@@ -1,0 +1,11 @@
+Reload|پڕکردنەوە
+Knife|چەقۆ
+Stone|بەرد
+Takedown|لەناوبردنی بێدەنگ
+It has not seen you|تۆی نەدیوە
+No bullets. You take your knife.|فیشەکت نەماوە. چەقۆکەت دەردەهێنیت.
+These are your last bullets|ئەمانە دوا فیشەکەکانتن
+You are not outside|تۆ لە دەرەوە نیت
+You do not have that|ئەوەت نییە
+No bullets. Go home and buy some.|فیشەک نەماوە. بگەڕێوە ماڵەوە و هەندێک بکڕە.
+The gun is too hot. Wait a moment.|چەکەکە زۆر گەرم بووە. کەمێک چاوەڕێ بکە.

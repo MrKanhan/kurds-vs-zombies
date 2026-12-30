@@ -1,0 +1,63 @@
+You are not outside|تۆ لە دەرەوە نیت
+Go back to your base first|یەکەم جار بگەڕێوە بنکەکەت
+You already have one|یەکێکت هەیە
+You need 30 scrap and a fuel can to start it|بۆ خستنەگەڕی ٣٠ ئاسن و گاڵۆنێک سووتەمەنیت پێویستە
+Nothing is here|هیچ لێرە نییە
+Your car is fine|ئۆتۆمبێلەکەت باشە
+It is burnt out. Repair it in your base.|سووتاوە. لە بنکەکەت چاکی بکەرەوە.
+Go to your car first|یەکەم جار بڕۆ بۆ لای ئۆتۆمبێلەکەت
+More is only possible in your base|زیاتر تەنها لە بنکەکەت دەکرێت
+You need scrap|ئاسنت پێویستە
+The car is gone|ئۆتۆمبێلەکە نەماوە
+The tank is full|تانکییەکە پڕە
+The trunk is full|سندوقی ئۆتۆمبێلەکە پڕە
+Your bag is full|جانتاکەت پڕە
+Gun pickup|پیکاپی چەکدار
+Jeep|جیپ
+Motorbike|ماتۆڕسکیل
+Strong, with a big gun and a large trunk.|بەهێز، چەکێکی گەورە و سندوقێکی گەورەی هەیە.
+Four seats. Climbs almost everything.|چوار کورسی. نزیکەی بەسەر هەموو شتێکدا سەردەکەوێت.
+Fast and quiet. Two seats, almost no trunk.|خێرا و بێدەنگ. دوو کورسی، سندوقی زۆر بچووکە.
+Handbrake|برێکی دەست
+Horn|هۆڕن
+Car|ئۆتۆمبێل
+Fuel|سووتەمەنی
+Car health|تەندروستی ئۆتۆمبێل
+Refuel|سووتەمەنی تێبکە
+Load a fuel can|گاڵۆنێک سووتەمەنی باربکە
+Trunk|سندوق
+Your cars|ئۆتۆمبێلەکانت
+In use|بەکاردێت
+In your yard|لە حەوشەکەتە
+Burnt out|سووتاوە
+The trunk is empty.|سندوقەکە بەتاڵە.
+Your bag is empty.|جانتاکەت بەتاڵە.
+Put everything in|هەمووی تێبخە
+Take everything out|هەمووی دەربهێنە
+Go to your car to open the trunk.|بڕۆ لای ئۆتۆمبێلەکەت بۆ کردنەوەی سندوقەکە.
+You can change or buy a car in your base.|لە بنکەکەت دەتوانیت ئۆتۆمبێل بگۆڕیت یان بکڕیت.
+Your car is destroyed|ئۆتۆمبێلەکەت تێکشکا
+The tank is empty|تانکییەکە بەتاڵە
+Everything from the trunk is in your bag now|هەموو شتەکانی سندوقەکە ئێستا لە جانتاکەتدان
+Tank filled up|تانکییەکە پڕکرایەوە
+Car repaired|ئۆتۆمبێلەکە چاککرایەوە
+The car stands in your yard|ئۆتۆمبێلەکە لە حەوشەکەت وەستاوە
+The can is in the trunk|گاڵۆنەکە لە سندوقەکەدایە
+Get out first|یەکەم جار دابەزە
+Slow down first|یەکەم جار خاوی بکەرەوە
+This seat is taken|ئەم کورسییە گیراوە
+Take your things out of the wreck|شتەکانت لە ئۆتۆمبێلە سووتاوەکە دەربهێنە
+The wreck is empty|ئۆتۆمبێلە سووتاوەکە بەتاڵە
+Start it: 30 scrap and a fuel can|بیخەرە گەڕ: ٣٠ ئاسن و گاڵۆنێک سووتەمەنی
+This car is yours now. Your old one is driven home.|ئەم ئۆتۆمبێلە ئێستا هی تۆیە. کۆنەکەت دەبرێتەوە ماڵەوە.
+Your car|ئۆتۆمبێلەکەت
+Car of a clan mate|ئۆتۆمبێلی هاوپەیمانێکی کلان
+Your burnt car|ئۆتۆمبێلە سووتاوەکەت
+A car without an owner|ئۆتۆمبێلێکی بێ خاوەن
+Get in|سەرکەوە
+Take|بیبە
+Only the owner can drive|تەنها خاوەنەکەی دەتوانێت لێیبخوڕێت
+Only clan mates can get in|تەنها هاوڕێیانی کلان دەتوانن سەربکەون
+The car is too fast|ئۆتۆمبێلەکە زۆر خێرایە
+km|کم
+km/h|کم/کاتژمێر

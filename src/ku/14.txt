@@ -1,0 +1,43 @@
+Common air drop|سندوقی ئاسمانیی ئاسایی
+Good air drop|سندوقی ئاسمانیی باش
+Rare air drop|سندوقی ئاسمانیی دەگمەن
+Epic air drop|سندوقی ئاسمانیی نایاب
+Royal air drop|سندوقی ئاسمانیی شاهانە
+Legend air drop|سندوقی ئاسمانیی ئەفسانەیی
+Common air drop near you|سندوقی ئاسمانیی ئاسایی لە نزیکتە
+Good air drop near you|سندوقی ئاسمانیی باش لە نزیکتە
+Rare air drop near you|سندوقی ئاسمانیی دەگمەن لە نزیکتە
+Epic air drop near you|سندوقی ئاسمانیی نایاب لە نزیکتە
+Royal air drop near you|سندوقی ئاسمانیی شاهانە لە نزیکتە
+Legend air drop near you|سندوقی ئاسمانیی ئەفسانەیی لە نزیکتە
+Common|ئاسایی
+Good|باش
+Rare|دەگمەن
+Epic|نایاب
+Royal|شاهانە
+Legend|ئەفسانەیی
+Somebody opened it first|کەسێک پێش تۆ کردییەوە
+Somebody opened the air drop|کەسێک سندوقە ئاسمانییەکەی کردەوە
+Get out of the car first|سەرەتا لە ئۆتۆمبێلەکە دابەزە
+You are not outside|تۆ لە دەرەوە نیت
+Nothing is here|لێرە هیچ نییە
+It is still falling|هێشتا دادەبەزێت
+Too far away|زۆر دوورە
+It is empty|بەتاڵە
+Hold still until it is open|مەجووڵێ تا دەکرێتەوە
+Your bag is full|جانتاکەت پڕە
+You moved. Open it again.|جووڵایت. دووبارە بیکەرەوە.
+Opening. Hold still.|دەکرێتەوە. مەجووڵێ.
+Your bag is full. The rest stays in the crate.|جانتاکەت پڕە. ئەوەی دەمێنێتەوە لە سندوقەکەدا دەبێت.
+Bring it home to keep it.|بیهێنەوە ماڵەوە تا ببێتە هی خۆت.
+Take the rest|ئەوەی ماوە هەڵبگرە
+From air drops|لە سندوقە ئاسمانییەکان
+New gun: {}|چەکی نوێ: {}
+New for your car: {}|نوێ بۆ ئۆتۆمبێلەکەت: {}
+Engine part|پارچەی بزوێنەر
+Bigger fuel tank|تانکی سووتەمەنیی گەورەتر
+Steel plates|پلێتی پۆڵا
+Bigger trunk|سندوقی گەورەتری ئۆتۆمبێل
+Gun mount|بنکەی چەک
+m|م
+km|کم

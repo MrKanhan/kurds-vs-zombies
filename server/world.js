@@ -1,6 +1,6 @@
 // The whole game world: accounts, the shared map, market, clans, raids, rallies, seasons. It knows nothing about the host:
 // `sql` runs a query and returns rows, `conns()` lists open connections, each with .id, .send(text), .close(), .save()
-import {G,FRESH} from './rules.gen.js';
+import {G,FRESH} from './rules.gen.js';import {PARTS} from './ops.gen.js';
 import {scrypt,timingSafeEqual,randomBytes} from 'node:crypto';import {Buffer} from 'node:buffer';
 const MIN=6e4,H=36e5,D=24*H,CYC=24,SEASON=30*D,SHIELD=8*H,CID=['duhok','erbil','slemani'],HIDE=3*H;
 const pickR=L=>L[Math.random()*L.length|0],hex=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -11,7 +11,7 @@ const pwMake=async s=>{const t=randomBytes(16);return t.toString('hex')+':'+(awa
 /* letters of any alphabet, digits and single spaces: safe to show anywhere */
 const cleanName=(s,min,max)=>{s=String(s??'').normalize('NFKC').replace(/\s+/g,' ').trim();if([...s].length<min)throw 'Pick a longer name';if([...s].length>max||!/^[\p{L}\p{M}\p{N}]+(?: [\p{L}\p{M}\p{N}]+)*$/u.test(s))throw 'Use only letters and numbers';return s};
 export class World{
-  constructor({sql,conns,scale=1,later,now=()=>Date.now()}){Object.assign(this,{sql,conns,scale,later,now});this.pl=new Map();this.idx=new Map();this.on=new Map();this.ral=new Map();this.rid=0;this.wt=0;this.ipn=new Map();this.try=new Map();this.hn=0;
+  constructor({sql,conns,scale=1,later,now=()=>Date.now(),npcRaid=0}){Object.assign(this,{sql,conns,scale,later,now,npcRaid});this.pl=new Map();this.idx=new Map();this.on=new Map();this.ral=new Map();this.rid=0;this.wt=0;this.ipn=new Map();this.try=new Map();this.hn=0;
     sql('CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v TEXT) WITHOUT ROWID');sql('CREATE TABLE IF NOT EXISTS players(id INTEGER PRIMARY KEY,k TEXT UNIQUE,ln TEXT UNIQUE,s TEXT,d TEXT)');sql('CREATE TABLE IF NOT EXISTS logins(id INTEGER PRIMARY KEY,pw TEXT)');sql('CREATE TABLE IF NOT EXISTS sessions(h TEXT PRIMARY KEY,id INTEGER,t INTEGER) WITHOUT ROWID');sql('CREATE TABLE IF NOT EXISTS clans(id INTEGER PRIMARY KEY,ln TEXT UNIQUE,d TEXT)');sql('CREATE TABLE IF NOT EXISTS offers(id INTEGER PRIMARY KEY,d TEXT)');
     const get=(k,v)=>{const r=sql('SELECT v FROM meta WHERE k=?',k);return r.length?JSON.parse(r[0].v):v};
     this.gov=get('gov',Object.fromEntries(CID.map(c=>[c,{pid:0,name:'',tax:8,vault:5000,laws:{curfew:0,truce:0,bounty:0}}])));this.dead=get('dead',{});this.season=get('season',null);if(!this.season){this.season={n:1,t0:this.now()};this.put('season')}
@@ -25,7 +25,7 @@ export class World{
   clanView(p){const c=p.clan&&this.clans.get(p.clan);return c?{n:c.n,tag:c.tag,l:c.l,c:c.c,i:c.i,xp:c.xp,own:c.lead==p.id?1:0,help:p.help||0,gift:p.gifts||0}:null}
   /* open a player's game, let time pass, run f, close it again. If f throws, nothing is changed */
   run(p,f){const g=this.gov[p.city],mine=g.pid==p.id,cv=this.clanView(p),gv={on:mine?p.city:0,tax:g.tax,vault:g.vault,laws:{...g.laws}},now=this.now(),c0=p.clan&&this.clans.get(p.clan);
-    G.load(p.st,{scale:this.scale,clock:this.clock(),season:this.sday(),name:p.name,clan:cv,gov:gv});G.time((now-p.t)/1000);const day=Math.floor(now/D),wk=Math.floor((day+3)/7);if(p.day!=day)G.day();if(p.wk!=wk)G.week();
+    G.load(p.st,{scale:this.scale,clock:this.clock(),season:this.sday(),name:p.name,clan:cv,gov:gv});G.time((now-p.t)/1000);const day=Math.floor(now/D),wk=Math.floor((day+3)/7);if(p.day!=day)G.day(day);if(p.wk!=wk)G.week();
     const cl=cv&&JSON.stringify([cv.xp,cv.l]);const r=f?.(G.S,gv);p.st=G.save();p.t=now;p.day=day;p.wk=wk;if(cv){p.help=cv.help;p.gifts=cv.gift;if(cl!=JSON.stringify([cv.xp,cv.l])){c0.xp=cv.xp;c0.l=cv.l;this.saveClan(c0);this.pushClan(c0)}}
     if(mine){Object.assign(g,G.gov());if(gv.touch)this.put('gov')}
     const i=this.idx.get(p.id);Object.assign(i,{pow:G.power(),hall:G.hall_(),loot:G.loot(),hunt:p.st.s.hunt,wk,lead:G.lead(),last:now,sh:p.sh||0,clan:p.clan||0,name:p.name,city:p.city,slot:p.slot});p.dirty=1;this.later();return r}
@@ -80,7 +80,7 @@ export class World{
 }
 const PUBLIC=new Set(['hello','join','check','login']),QUIET=new Set(['world','market','clans','chat','rl','sig','vjoin','vleave','raid','road','rally','rjoin','rleave','rgo','night']);
 async function JOIN(c,x){const n=cleanName(x.n,3,14),ln=n.toLowerCase(),pw=x.p==null?null:cleanPw(x.p);if(pw&&pw.toLowerCase()==ln)throw 'The password must not be your name';if(this.sql('SELECT id FROM players WHERE ln=?',ln)[0])throw 'This name is taken';if(c.ip)this.tries('ip'+c.ip,30);const ph=pw&&await this.hash(()=>pwMake(pw)),key=newKey(),k=await hex(key),now=this.now();if(['caravan','governor','leader','member','officer'].includes(ln))throw 'This name is taken';const ip=c.ip||'';const q=(this.ipn.get(ip)||[]).filter(t=>now-t<H);if(ip&&q.length>=20)throw 'Too many new players from here. Try later.';if(this.sql('SELECT id FROM players WHERE ln=?',ln)[0])throw 'This name is taken';q.push(now);this.ipn.set(ip,q);
-    const used=new Set([...this.idx.values()].map(i=>i.slot)),cnt=Object.fromEntries(CID.map(c=>[c,0]));for(const i of this.idx.values())cnt[i.city]++;const low=Math.min(...CID.map(c=>cnt[c])),city=pickR(CID.filter(c=>cnt[c]==low)),free=G.PINS.filter(q=>q.t=='base'&&!used.has(q.id)&&q.zm<1e8),mid=free.filter(q=>q.c==city&&q.zm>200),near=free.filter(q=>q.c==city),s=pickR(mid.length?mid:near.length?near:free);if(!s)throw 'The map is full';
+    const used=new Set([...this.idx.values()].map(i=>i.slot)),cnt=Object.fromEntries(CID.map(c=>[c,0]));for(const i of this.idx.values())cnt[i.city]++;const low=Math.min(...CID.map(c=>cnt[c])),city=pickR(CID.filter(c=>cnt[c]==low)),free=G.PINS.filter(q=>q.t=='base'&&!used.has(q.id)&&q.zm<1e8&&!q.wv),mid=free.filter(q=>q.c==city&&q.zm>200),near=free.filter(q=>q.c==city),s=pickR(mid.length?mid:near.length?near:free);if(!s)throw 'The map is full';
     let town='',bd=1e9;for(const r of Object.values(G.ROADS))for(const t of r.s){const d=Math.hypot(t[2]-s.x,t[3]-s.y);if(d<bd){bd=d;town=t[0]}}const st=JSON.parse(JSON.stringify(FRESH));Object.assign(st.s,{city:s.c,town});st.hm=[s.x,s.y];const p={name:n,city:s.c,slot:s.id,sh:now+D,st,t:now,created:now,clan:0,log:[]};
     const id=this.sql('INSERT INTO players(k,ln,s,d) VALUES(?,?,?,?) RETURNING id',k,ln,'{}',JSON.stringify(p))[0].id;p.id=id;if(ph)this.sql('INSERT INTO logins(id,pw) VALUES(?,?)',id,ph);this.pl.set(id,p);this.idx.set(id,{id,name:n,city:s.c,slot:s.id});const r=this.login(c,p,{x:s.x,y:s.y,c:s.c,t:town});this.flush();this.all({t:'world'});return{...r,k:key}}
 const OPS={
@@ -97,7 +97,7 @@ const OPS={
   /* ---- my base ---- */
   act(p,x,c){let ui;this.run(p,(S,gv)=>{ui=G.act(x.n,x.a,c);if(['law','tax','vault'].includes(x.n))gv.touch=1});return ui?.slice(0,6)},
   tick(p){this.run(p)},
-  night(p,x){const cl=this.clock();if(!(cl>=12||cl<1.5*Math.max(1,this.scale/8)))return;const cy=this.cyc()-(cl<12?1:0);if(p.nk?.c!=cy)p.nk={c:cy,n:0};this.run(p,()=>{p.nk.n+=G.night(x,Math.max(0,G.nightMax()-p.nk.n))})},
+  night(p,x){const cl=this.clock();if(!(cl>=12||cl<1.5*Math.max(1,this.scale/8))){/* by day only bullets shot on a walk count */if(p.st?.wk?.run&&+x.a>0)this.run(p,()=>{G.night({a:+x.a},0)});return}const cy=this.cyc()-(cl<12?1:0);if(p.nk?.c!=cy)p.nk={c:cy,n:0};this.run(p,()=>{p.nk.n+=G.night(x,Math.max(0,G.nightMax()-p.nk.n))})},
   hall(p){const cy=this.cyc();if(p.hf==cy)return;p.hf=cy;this.run(p,()=>G.hall())},
   dawn(p,x){const cy=this.cyc();if(this.clock()>=12||p.dc==cy)return;if(this.now()-p.since<G.DAYMIN/2*MIN/this.scale)return;p.dc=cy;const n=this.now();if(p.clan)p.help=Math.min(8,this.members(p.clan).filter(i=>i.id!=p.id&&n-i.last<D).length);this.run(p,()=>G.dawn(x.g,x.al))},
   /* ---- the shared map ---- */
@@ -135,3 +135,5 @@ const OPS={
 };
 World.prototype.timer=function(){clearTimeout(this.tm);const L=[...this.ral.values()].filter(r=>r.open);if(!L.length)return;this.tm=setTimeout(()=>{const n=this.now();for(const r of L)if(r.open&&r.end<=n&&this.ral.has(r.id))this.go(r);this.timer()},Math.max(50,Math.min(...L.map(r=>r.end))-this.now()+30))};
 const fl0=World.prototype.flush;World.prototype.flush=function(){fl0.call(this);if(this.cdirty){for(const i of this.cdirty)if(this.clans.has(i))this.saveClan(this.clans.get(i));this.cdirty=null}};
+
+for(const f of PARTS)f(World,OPS,QUIET);

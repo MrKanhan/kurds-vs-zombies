@@ -1,0 +1,2 @@
+/* ---------- walking, rules: throw something out of the bag of the trip. It only takes away, so nothing can be won with it ---------- */
+WKACT.wytoss=(e,k,n)=>{const r=WS.run;if(!r)throw 'You are not outside';if(typeof k!='string'||!Object.hasOwn(r.bag,k)||!(r.bag[k]>0))throw 'You do not have that';n=Math.max(1,Math.min(r.bag[k],Math.floor(+n)||1));r.bag[k]-=n;if(!(r.bag[k]>0))delete r.bag[k];return n};

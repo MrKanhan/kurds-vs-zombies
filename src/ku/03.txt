@@ -1,0 +1,16 @@
+BAKERY|نانەواخانە
+PHARMACY|دەرمانخانە
+MARKET|بازاڕ
+TEA HOUSE|چایخانە
+PHONES|مۆبایل
+CLOTHES|جلوبەرگ
+BUTCHER|قەسابخانە
+RESTAURANT|چێشتخانە
+BARBER|سەرتاشخانە
+FRUIT|میوە و سەوزە
+GOLDSMITH|زێڕنگەر
+BOOKS|کتێبخانە
+BLACKSMITH|ئاسنگەر
+GARAGE|گەراج
+SCHOOL|قوتابخانە
+HOTEL|هوتێل

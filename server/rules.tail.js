@@ -16,6 +16,7 @@ const GUARD={up:()=>sel&&!(sel.up>0),rush:()=>sel?.up>0,fix1:()=>sel,fix:()=>1,f
     return own(B,g.k)&&B[g.k].cost>0&&!['wall','gate'].includes(g.k)&&built(g.k)<(B[g.k].max||1+HOP())}};
 function finish(dt){for(const b of HOME.b)if(b.up>0&&(b.up-=dt)<=0){b.up=0;b.l++;b.max=B[b.k].hp*(1+(b.l-1)*.35);b.hp=b.max;if(b.k=='house')S.cap+=6}}
 export const G={
+  walk:(n,a,e)=>wkAct(n,a,e),WS,wkPlan,wkFind,wkNode,wk:WKSV,
   DAYMIN,CITY,PINS,U,Z,B,TEAM,ITEM,ROADS,RW,HERO,LINESTART:0,
   load(st,e){UI=[];sel=ghost=roadC=raid=null;S.speed=e.scale;S.clock=e.clock;S.season=e.season;S.name=e.name;unpackState(st);clan=e.clan||null;Object.assign(gov,{on:e.gov.on,tax:e.gov.tax,vault:e.gov.vault,laws:e.gov.laws});HOME.fx=[];HOME.u=[];return S},
   save:packState,ui:()=>UI,gov:()=>({tax:gov.tax,vault:gov.vault,laws:gov.laws}),
@@ -23,9 +24,9 @@ export const G={
   act(n,a,c){if(!own(GUARD,n)||!Array.isArray(a)||a.length>3||a.some(v=>v!=null&&typeof v!='string'&&typeof v!='number'))throw 'Not allowed';c=c||{};sel=HOME.b.find(b=>b.id==c.sel)||null;ghost=c.gh?{k:c.gh.k,x:c.gh.x,y:c.gh.y,f:c.gh.f}:null;hsel=String(c.hs);bsel=String(c.bs);roadC=own(RS,c.rc)?c.rc:null;
     if(!GUARD[n](...a))throw 'Not possible now';A[n](...a);if(n=='place'&&ghost?.from)A.unplace();if(['rush','useb'].includes(n))finish(.02);return UI},
   /* a report from the night: zombies shot k {kind: n}, bullets a, damage h [[building, health]] */
-  night(r,left){let n=0;if(r.k)for(const k in r.k){if(!own(Z,k)||!own(U,k))continue;const q=Math.max(0,Math.min(left-n,r.k[k]|0));n+=q;const boss=U[k].c>=400;if(boss&&S.day%30)continue;S.coins+=q*killPay(k,Math.ceil(nightLv()/3));S.kills+=q;if(q)track('kill',q)}
+  night(r,left){let n=0;if(r.k)for(const k in r.k){if(!own(Z,k)||!own(U,k))continue;const q=Math.max(0,Math.min(left-n,r.k[k]|0));n+=q;const boss=U[k].c>=400;if(boss&&S.day%30)continue;S.coins+=q*wj_pay(k,Math.ceil(nightLv()/3));const m=wj_part(q);S.kills+=m;if(m)track('kill',m)}
     if(r.a>0)S.ammo=Math.max(0,S.ammo-Math.min(3000,+r.a));if(Array.isArray(r.h))for(const[id,h]of r.h.slice(0,200)){const b=HOME.b.find(b=>b.id==id);if(b&&h>=0&&h<b.hp)b.hp=+h}return n},
-  nightMax:()=>nightTotal()+40,
+  nightMax:()=>nightTotal()+90,
   hall(){if(HOME.b.some(b=>b.k=='hq'&&b.hp>b.max*.05))return;HOME.b.find(b=>b.k=='hq').hp=0;hallFell()},
   dawn(g,al){S.sent={...S.def};const a={};for(const k in S.def)a[k]=Math.max(0,al?.[k]|0);dawnSum(Math.max(0,g|0),a);S.sent=null},
   power:()=>calcPower(),hall_:()=>HOP(),loot:()=>Math.round(Math.min(S.coins*.15,1500*HOP())),need:(k,n)=>k in ITEM&&have(k)>=n,full:k=>k=='ammo'&&S.ammo>=S.maxAmmo,give,gain,track:k=>track(k),isNight,lead:()=>S.team[0]||'rifle',S,
@@ -38,5 +39,5 @@ export const G={
   canStop:(c,i)=>own(ROADS,c)&&Number.isInteger(i)&&i>=0&&i<10&&i<=nextStop(c),stop:(c,i)=>{const q=stopInfo(c,i);return{nm:q.nm,l:q.L,n:q.n}},
   roadPay(c,i,h,s){if(h!=null){const m=RADAR[h];return roadSum(null,0,m,s,{rew:m.r,nm:m.n},0)}return roadSum(c,i,null,s,stopInfo(c,i),0)},
   roadShare(q,s){return roadSum(null,0,{ral:1},s,q,1)},stopQ:(c,i)=>{const q=stopInfo(c,i);return{rew:q.rew,nm:q.nm}},huntOk:h=>own(RADAR,h)&&RADAR[h].t=='hunt'&&!RADAR[h].st,huntL:h=>RADAR[h].l,
-  day(){Object.assign(DAY,{p:{},done:{},pts:0,ch:0})},week(){S.hunt=0;S.hc=0},pay:(c)=>{if(S.coins<c)throw 'Not enough coins';S.coins-=c},nestKills:l=>40+l*8
+  day(d){Object.assign(DAY,{d,p:{},done:{},pts:0,ch:0})},week(){S.hunt=0;S.hc=0},pay:(c)=>{if(S.coins<c)throw 'Not enough coins';S.coins-=c},nestKills:l=>40+l*8
 };

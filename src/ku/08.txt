@@ -1,0 +1,113 @@
+Bandage|برینپێچ
+Stops the bleeding and heals a little.|خوێنبەربوون دەوەستێنێت و کەمێک چارەسەر دەکات.
+Rope|گوریس
+Twisted from fiber. Holds things together.|لە ڕیشاڵ بادراوە. شتەکان پێکەوە دەبەستێتەوە.
+Packed meal|ژەمی پێچراوە
+Fills you up on a long way.|لە ڕێگای دووردا تێرت دەکات.
+Noise bottle|بوتڵی دەنگ
+Throw it. The dead go to the noise.|فڕێی بدە. مردووەکان بەرەو دەنگەکە دەچن.
+Wood torch|مەشخەڵی دار
+Put it down. The dead stay away from the fire.|دایبنێ. مردووەکان لە ئاگرەکە دوور دەکەونەوە.
+Door lock|قفڵی دەرگا
+Keeps strangers out of your door.|ناهێڵێت نامۆ لە دەرگاکەتەوە بێنە ژوورەوە.
+Repair kit|کەلوپەلی چاککردنەوە
+Repairs half of your car.|نیوەی ئۆتۆمبێلەکەت چاک دەکاتەوە.
+Workbench kit|پارچەکانی مێزی کار
+A workbench you can take with you.|مێزێکی کار کە دەتوانیت لەگەڵ خۆت بیبەیت.
+Wall kit|پارچەکانی دیوار
+A wall that is quick to put up.|دیوارێک کە زوو دادەمەزرێت.
+Door kit|پارچەکانی دەرگا
+A door that is quick to put up.|دەرگایەک کە زوو دادەمەزرێت.
+Health points|خاڵی تەندروستی
+Running|ڕاکردن
+Speed of running|خێرایی ڕاکردن
+Strength|هێز
+Harder hits, # more bag places|لێدانی بەهێزتر، # جێگای زیاتر لە جانتا
+Quiet steps|هەنگاوی بێدەنگ
+How far your steps are heard|دەنگی هەنگاوەکانت تا چەند دوور دەبیسترێت
+Steady hands|دەستی جێگیر
+How much the gun shakes|چەکەکە چەند دەلەرزێت
+First aid|فریاگوزاری
+Healing by medicine|چارەسەر بە دەرمان
+Backpack|جانتای پشت
+Places in the bag|جێگا لە جانتا
+Damage you take|ئەو زیانەی پێت دەگات
+Engine|بزوێنەر
+Top speed|بەرزترین خێرایی
+Fuel tank|تانکی سووتەمەنی
+How far you get with a full tank|بە تانکی پڕەوە تا چەند دەڕۆیت
+Car armor|زرێی ئۆتۆمبێل
+What the car can take|بەرگەگرتنی ئۆتۆمبێل
+Trunk|سندوقی ئۆتۆمبێل
+Places in the trunk|جێگا لە سندوقی ئۆتۆمبێل
+Mounted gun|ڕەشاشی سەر ئۆتۆمبێل
+Damage of the mounted gun|زیانی ڕەشاشی سەر ئۆتۆمبێل
+Not enough coins|سکەی پێویستت نییە
+You do not have enough of it|بڕی پێویستت لێی نییە
+Only in your own base|تەنها لە بنکەی خۆت
+You need a point. Go out and gain experience.|خاڵێکت پێویستە. بڕۆ دەرەوە و ئەزموون کۆ بکەرەوە.
+Only in your base or at your workbench|تەنها لە بنکەکەت یان لای مێزی کارەکەت
+Your bag is full|جانتاکەت پڕە
+You are not outside|تۆ لە دەرەوە نیت
+You do not have that|ئەوەت نییە
+Not allowed|ڕێگەپێدراو نییە
+Go to your car first|سەرەتا بچۆ لای ئۆتۆمبێلەکەت
+Your car is fine|ئۆتۆمبێلەکەت باشە
+Your car is repaired|ئۆتۆمبێلەکەت چاک کرایەوە
+You are hungry. Eat something.|برسیت. شتێک بخۆ.
+You are tired. Sleep at home or drink tea.|ماندوویت. لە ماڵەوە بخەوە یان چا بخۆرەوە.
+Hungry|برسی
+Tired|ماندوو
+You got # point for upgrades|# خاڵت بۆ پەرەپێدان دەست کەوت
+New place: {}|شوێنی نوێ: {}
+Upgrades|پەرەپێدانەکان
+You|تۆ
+Car|ئۆتۆمبێل
+Experience|ئەزموون
+Points|خاڵ
+Kill, open boxes, find new places and come home with goods to get points.|زۆمبی بکوژە، سندوق بکەرەوە، شوێنی نوێ بدۆزەرەوە و بە کاڵاوە بگەڕێوە ماڵ تا خاڵ بەدەست بهێنیت.
+You can upgrade only in your own base. Here you see what to look for.|تەنها لە بنکەی خۆت دەتوانیت پەرە پێ بدەیت. لێرە دەبینیت بەدوای چیدا بگەڕێیت.
+Needs # point|# خاڵی دەوێت
+Upgrade · # point|پەرەپێدان · # خاڵ
+Craft|دروستکردن
+You can make everything here.|لێرە دەتوانیت هەموو شتێک دروست بکەیت.
+Simple things anywhere. The others in your base or at your workbench.|شتە سادەکان لە هەر شوێنێک. ئەوانی تر لە بنکەکەت یان لای مێزی کارەکەت.
+Make|دروستی بکە
+At your base|لە بنکەکەت
+Goes straight to your guns.|ڕاستەوخۆ دەچێتە چەکەکانتەوە.
+Hatchet|تەور
+Cuts trees faster.|درەخت خێراتر دەبڕێت.
+Pickaxe|پاچ
+Breaks rock faster.|بەرد خێراتر دەشکێنێت.
+Rest|پشوو
+Use something|شتێک بەکاربهێنە
+Heal|چارەسەر
+Eat|بخۆ
+Throw|فڕێدان
+Torch|مەشخەڵ
+You have no medicine|دەرمانت نییە
+You are healthy|تەندروستیت باشە
+You are not hungry|برسی نیت
+You are not tired|ماندوو نیت
+{}: {}|{}: {}
++# {}|+# {}
+From kills, chests and your base.|لە کوشتن، سندوق و بنکەکەتەوە.
+From shelves in houses and your farm.|لە ڕەفەی خانووەکان و کێڵگەکەتەوە.
+From crates and car trunks.|لە سندوقە دارینەکان و سندوقی ئۆتۆمبێلەکانەوە.
+From crates. You can also make bullets.|لە سندوقە دارینەکانەوە. دەشتوانیت فیشەک دروست بکەیت.
+From chests in houses.|لە سندوقی ناو خانووەکانەوە.
+Melt it from iron ore, or find it in crates.|لە کانزای ئاسن بیتوێنەرەوە، یان لە سندوقە دارینەکاندا بیدۆزەرەوە.
+From crates in houses.|لە سندوقە دارینەکانی ناو خانووەکانەوە.
+From shelves, or make it from bandages.|لە ڕەفەکانەوە، یان لە برینپێچ دروستی بکە.
+From car trunks.|لە سندوقی ئۆتۆمبێلەکانەوە.
+Fiber|ڕیشاڵ
+Wood|دار
+Stone|بەرد
+Iron ore|کانزای ئاسن
+From trees. For walls and floors.|لە درەختەوە. بۆ دیوار و زەوی.
+From rocks. For strong walls.|لە بەردەوە. بۆ دیواری بەهێز.
+From dark rocks. Melts into steel.|لە بەردی تۆخەوە. دەتوێتەوە و دەبێتە پۆڵا.
+From bushes. For ropes and bandages.|لە دەوەنەوە. بۆ گوریس و برینپێچ.
+Heals deep wounds.|برینی قووڵ چارەسەر دەکات.
+For the best upgrades.|بۆ باشترین پەرەپێدانەکان.
+It is burnt out. Repair it in your base.|سووتاوە. لە بنکەکەت چاکی بکەرەوە.

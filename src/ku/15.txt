@@ -1,0 +1,75 @@
+Foundation|بناغە
+Wall with door|دیواری دەرگادار
+Wall with window|دیواری پەنجەرەدار
+Half wall|نیوە دیوار
+Stairs|پلیکانە
+Floor or roof|نهۆم یان سەربان
+Ladder|پەیژە
+Spikes|داری نووکتیژ
+Sandbags|کیسەی خۆڵ
+Car gate|دەروازەی ئۆتۆمبێل
+Storage box|سندوقی کۆگا
+Campfire|ئاگردان
+Bed roll|جێگای خەو
+Workbench|مێزی کار
+Watch platform|بورجی چاودێری
+Auto gun|چەکی خۆکار
+Wood|دار
+Stone|بەرد
+Steel|پۆڵا
+Turn|بیسووڕێنە
+Climb|سەربکەوە
+Stop|وەستان
+Pick up|هەڵیبگرەوە
+Repair all|هەمووی چاک بکەرەوە
+Repair and change|چاککردنەوە و گۆڕین
+Look at a piece|سەیری پارچەیەک بکە
+Here you repair it, make it stronger or pick it up.|لێرە چاکی دەکەیتەوە، بەهێزتری دەکەیت یان هەڵیدەگریتەوە.
+This belongs to somebody else|ئەمە هی کەسێکی ترە
+It is locked|داخراوە
+Locked|داخراو
+Open the door|دەرگاکە بکەرەوە
+Close the door|دەرگاکە دابخە
+Open the box|سندوقەکە بکەرەوە
+Auto gun: # of # bullets|چەکی خۆکار: # لە # فیشەک
+Load|پڕی بکە
+Work|کار بکە
+Sleep|بخەوە
+Sleep until you are rested|بخەوە تا ماندوویەتیت دەڕوات
+Climb the ladder|بە پەیژەکەدا سەربکەوە
+You cannot sleep now. The dead are near.|ئێستا ناتوانیت بخەویت. مردووەکان نزیکن.
+You slept well. You are rested.|باش خەوتیت. ماندوویەتیت نەما.
+Tap something to move it.|دەست لە شتێک بدە بۆ گواستنەوەی.
+In the box|لە سندوقەکەدا
+In your bag|لە جانتاکەتدا
+The box is empty.|سندوقەکە بەتاڵە.
+Your bag is empty.|جانتاکەت بەتاڵە.
+The camp is repaired|کەمپەکە چاک کرایەوە
+Your camp|کەمپی تۆ
+Clan camp|کەمپی تاقم
+Your camp is under attack|هێرش کراوەتە سەر کەمپەکەت
+You found: {}|دۆزیتەوە: {}
+The ground is too steep|زەوییەکە زۆر لێژە
+It needs walls to rest on|دیواری دەوێت لەسەری دابنیشێت
+It needs something to stand on|شتێکی دەوێت لەسەری ڕابوەستێت
+Something is in the way|شتێک لە ڕێگادایە
+Steel needs a workbench in this camp|پۆڵا مێزی کاری لەم کەمپەدا دەوێت
+Empty the box first|سەرەتا سندوقەکە بەتاڵ بکە
+It is gone|نەماوە
+No bullets. Go home and buy some.|فیشەک نەما. بڕۆ ماڵەوە و بکڕە.
+Nothing is broken|هیچ شتێک نەشکاوە
+Somebody is standing there|کەسێک لەوێ وەستاوە
+Something rests on it. Take that first.|شتێکی لەسەرە. سەرەتا ئەوە هەڵبگرەوە.
+The box is full|سندوقەکە پڕە
+The gun is full|چەکەکە پڕە
+This cannot be made stronger|ئەمە لەوە بەهێزتر ناکرێت
+Too close to a camp of somebody else|زۆر نزیکە لە کەمپی کەسێکی تر
+Too close to a base|زۆر نزیکە لە بنکەیەک
+You are not outside|تۆ لە دەرەوە نیت
+You can have 3 camps. Take one down first.|دەتوانیت ٣ کەمپت هەبێت. سەرەتا یەکێکیان هەڵبگرەوە.
+You do not have that|ئەوەت نییە
+You have built all you can. Take something down first.|ئەوەی بتوانیت دروستت کردووە. سەرەتا شتێک هەڵبگرەوە.
+Your bag is full|جانتاکەت پڕە
+Air drops land here|سندوقی ئاسمانی لێرە دادەبەزێت
+Not in the middle of a town|لە ناوەڕاستی شار نابێت
+Not on a road|لەسەر ڕێگا نابێت
