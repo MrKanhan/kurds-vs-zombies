@@ -1,0 +1,12 @@
+Teleport|گواستنەوەی خێرا
+Towns|شارۆچکەکان
+Choose a place. If nothing hits you for # seconds, you appear at a random spot there. Your car comes along when it stands close to you.|شوێنێک هەڵبژێرە. ئەگەر بۆ # چرکە هیچ شتێک لێت نەدات، لە شوێنێکی هەڕەمەکی لەوێ دەردەکەویت. ئۆتۆمبێلەکەشت لەگەڵت دێت ئەگەر لە نزیکت وەستابێت.
+You were hit. The teleport stopped.|لێت درا. گواستنەوەکە وەستا.
+Teleport stopped|گواستنەوەکە وەستێنرا
+Choose a place first|سەرەتا شوێنێک هەڵبژێرە
+Wait until the time is up|چاوەڕێ بکە تا کاتەکە تەواو دەبێت
+No free place there. Try again.|لەوێ شوێنی بەتاڵ نییە. دووبارە هەوڵ بدە.
+Somebody sits in your car|کەسێک لە ئۆتۆمبێلەکەتدا دانیشتووە
+You are back at your base|گەڕایتەوە بنکەکەت
+You are in {}|تۆ لە {}یت
+Teleport to {}|گواستنەوە بۆ {}

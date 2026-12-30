@@ -81,7 +81,7 @@ const wj_share=g=>{const o=new T3.BufferGeometry();for(const k in g.attributes)o
 function wj_key(k,sd,lo){const N=wj_K[k]?.n||1,v=N>1?(sd*7919%1)*N|0:0,key=wj_nm[k]?.[v*2+lo]||(wj_nm[k]??=[...Array(N*2)].map((_,i)=>k+(i>1?'~'+(i>>1):'')+(i%2?'.':'')))[v*2+lo];if(wj_gc[key])return key;if(!wj_q.includes(key))wj_q.push(key);const L=wj_nm[k];return wj_gc[L[lo]]?L[lo]:wj_gc[L[1-lo]]?L[1-lo]:key}
 const wj_nm={};let wj_qt=0;
 /* builds at most one body every few frames. In the evening and at the start of a walk the common ones are asked for in good time */
-let wj_ev=0;function wj_build(){if(++wj_qt%7)return;if(!wj_ev&&mode=='home'&&S.clock>8){wj_ev=1;wj_early(Object.keys(wj_from).filter(k=>wj_from[k]<=nightLv()),1)}const k=wj_q.shift();if(k)wj_geo(k)}
+let wj_ev=0;function wj_build(){if(++wj_qt%7||wl_fast())return;if(!wj_ev&&mode=='home'&&S.clock>8){wj_ev=1;wj_early(Object.keys(wj_from).filter(k=>wj_from[k]<=nightLv()),1)}const k=wj_q.shift();if(k)wj_geo(k)}
 function wj_early(kinds,lo){for(const k of kinds)for(let v=0;v<(wj_K[k]?.n||1);v++){const key=k+(v?'~'+v:'')+(lo?'.':'');if(!wj_gc[key]&&!wj_q.includes(key))wj_q.push(key)}}
 /* ---- movement and colour in the shader. iB: x number of this zombie, y way of moving (0: a living unit, nothing changes), z how far it has fallen, w how freely its clothes are coloured ---- */
 const wj_VH=`

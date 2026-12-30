@@ -1,0 +1,10 @@
+/* teleport: the list of places and the ring that counts */
+.wt_l{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin:8px 0 12px}
+.wt_b{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:48px;padding:6px 12px;border:0;border-radius:12px;background:rgba(0,0,0,.3);color:#fff;font:inherit;text-align:start;cursor:pointer}
+.wt_b b{font-weight:700}.wt_b small{opacity:.75}.wt_b.c{background:#17505f}.wt_b.h{background:#2f7a43}.wt_b:active{filter:brightness(1.25)}
+#wt_ring{position:absolute;left:50%;top:27%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:6px 8px 6px 6px;border-radius:32px;background:rgba(10,16,18,.72);color:#fff;font-weight:600;font-size:13px;white-space:nowrap;z-index:6}
+#wt_ring[hidden]{display:none}#wt_ring i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:conic-gradient(#7fe3ff calc(var(--p,0)*360deg),rgba(255,255,255,.18) 0)}
+#wt_ring i b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#10191c;font-style:normal;font-size:17px;font-variant-numeric:tabular-nums}
+#wt_ring button{min-height:44px;padding:0 16px;pointer-events:auto}
+#wt_fl{position:absolute;inset:0;background:#dff7ff;pointer-events:none;animation:wt_fl .9s ease-out forwards;z-index:7}@keyframes wt_fl{to{opacity:0}}
+/* six buttons beside the big map also fit on a low screen */@media(max-height:420px){.wy_mb{gap:4px;top:calc(8px + var(--st))}.wy_mb .x{margin-bottom:2px}}

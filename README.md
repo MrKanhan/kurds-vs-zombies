@@ -24,7 +24,7 @@ It is a 3D game that runs in the browser, in English and Central Kurdish (Sorani
 - **Trade** on a market where players sell to each other.
 - **Join a clan** with text chat, voice rooms and rallies, where 2 to 5 players fight the same battle together.
 - **Free the quest roads**, 30 real towns on the way to the three cities.
-- **Go out yourself.** Press Explore to leave your base on foot or by car, in first or third person. Search ruined towns, climb, hide, chop wood, mine rock, build a camp, and open air drops. What you carry is yours only when you are home again.
+- **Go out yourself.** Press Explore to leave your base on foot or by car, in first or third person. Search ruined towns, climb, hide, chop wood, mine rock, build a camp, and open air drops, or teleport to a city or town of your choice (ten seconds without being hit, then a random spot there). What you carry is yours only when you are home again.
 - **Play with touch controls like a mobile shooter.** Move with the left thumb, look, aim and fire with the right, switch between first and third person with one button, and drag every button to the place and size you like. Keyboard and mouse work too.
 - **Meet people who look like Kurdistan.** Villagers, fighters and heroes have their own faces and wear Kurdish clothes: shal u shapik, a wound sash, a jamana turban, long bright dresses.
 - **Meet other players outside.** Fight them, or let clan mates ride in your car and use its gun. New players cannot be hurt by other players for 24 hours.
