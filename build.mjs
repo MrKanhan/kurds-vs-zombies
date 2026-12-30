@@ -3,7 +3,7 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 const R=path.dirname(fileURLToPath(import.meta.url)),d=p=>path.join(R,'src',p),txt=p=>fs.readFileSync(d(p),'utf8').replace(/\r\n/g,'\n'),b64=p=>fs.readFileSync(d(p)).toString('base64');
 /* the live address of the game server, for the phone apps. The web version always uses the address it was opened from */
 const HOST=process.env.KVZ_HOST??JSON.parse(fs.readFileSync(path.join(R,'app.json'),'utf8')).server;
-const FILES=['lib/noise.js','lib/meshopt.js','core.js','sound.js','gfx.js','models.js','models2.js','zeds.js','sim.js','scene.js','map3d.js','intro.js','ui.js','more.js','road.js','lang.js','walkplan.js','walkrules.js'];
+const FILES=['lib/noise.js','lib/meshopt.js','core.js','sound.js','gfx.js','models.js','models2.js','kb_men.js','zeds.js','kb_move.js','sim.js','scene.js','map3d.js','intro.js','ui.js','more.js','road.js','lang.js','walkplan.js','walkrules.js'];
 const ls=p=>fs.readdirSync(d(p)).sort(),WR=ls('.').filter(f=>/^wr_\w+\.js$/.test(f)),WKF=['wk_land.js','wk_flora.js','wk_town.js','wk_me.js','wk_gun.js','wk_car.js','wk_zed.js','wk_base.js','wk_gear.js','wk_net.js'];
 /* rules of the walk: wr_*.js, for the page and the server. Parts of the walk: wk_*.js. Server parts: server/wo_*.js. They are found by their names */
 FILES.push(...WR,'state.js','net.js','walk.js',...WKF,...ls('.').filter(f=>/^wk_\w+\.js$/.test(f)&&!WKF.includes(f)));

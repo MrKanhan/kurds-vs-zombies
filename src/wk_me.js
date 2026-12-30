@@ -139,23 +139,14 @@ wkMod({name:'me',start(){const p=wkPu(),me=WK.me,I_=WK.in;Object.assign(p,{hide:
       if((I_.fire||K.Fire)&&!wkUiOpen())wkShoot()}
     const ins=wkInside();me.inside=ins?1:0;const V_=Math.hypot(me.vx,me.vz);let hd=0;for(const c of WK.ch.values())if(c.hide)for(const q of c.hide)if(Math.hypot(wkX(me.x)-q[0],wkZ(me.z)-q[1])<q[2]&&Math.abs(me.y+WK.oy-q[3])<1.2)hd=1;me.hidden=me.crouch&&hd&&V_<.5?1:0;
     Object.assign(p,{x:me.x,y:me.z,py:me.y-(me.crouch?.12:0),mv:V_>.3?1:0,hide:WK.view=='1'?1:0});p.t+=dt*Math.max(.3,V_*.75);p.atk=Math.max(0,p.atk-dt*6);if(!me.climb)p.fa=weW(p.fa+weW(me.yaw-p.fa)*(1-Math.exp(-dt*(WK.aim>.3?30:14))));else if(me.climb.k=='l')p.fa=weW(p.fa+weW(Math.atan2(-me.climb.n[0],-me.climb.n[1])-p.fa)*Math.min(1,dt*14))},
-  draw(){let e=$('#wehid');const w=$('#wk');if(!e&&w){e=document.createElement('div');e.id='wehid';w.insertBefore(e,w.firstChild)}if(e){const o=WK.me.hidden&&!WK.me.dead?'on':'';if(e.className!=o)e.className=o}const b=$('#weaimb');if(b){if(b.parentNode.id=='wkmore'){$('#wkacts').append(b,$('#wesideb'))}const o=!!(WK.in.aim||WK.in.pa);if(b.classList.contains('on')!=o)b.classList.toggle('on',o)}}});
+  draw(){let e=$('#wehid');const w=$('#wk');if(!e&&w){e=document.createElement('div');e.id='wehid';w.insertBefore(e,w.firstChild)}if(e){const o=WK.me.hidden&&!WK.me.dead?'on':'';if(e.className!=o)e.className=o}const b=$('#weaimb');if(b){const o=!!(WK.in.aim||WK.in.pa);if(b.classList.contains('on')!=o)b.classList.toggle('on',o)}}});
 Object.assign(A,{weaim(){},weside(){WK.sh=-(WK.sh||1);WK.sa=1;wkHud()}});
-/* the aim button: hold it to aim, or tap it to keep aiming until the next tap. The finger on it also turns your head */
-{let id=null,o=null,t=0,was=0;document.addEventListener('pointerdown',e=>{if(!WK.on||!e.target.closest?.('#weaimb'))return;e.preventDefault();startSound();id=e.pointerId;o=pt(e);t=performance.now();was=WK.in.aim;WK.in.aim=1},true);
-  addEventListener('pointermove',e=>{if(e.pointerId!==id||!o)return;const n=pt(e);if(Math.hypot(n[0]-o[0],n[1]-o[1])>14)t=0;WK.in.lx+=(n[0]-o[0])*.0062;WK.in.ly+=(n[1]-o[1])*.0052;o=n});
-  for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{if(e.pointerId!==id)return;id=o=null;WK.in.aim=performance.now()-t<260?was?0:1:0})}
 /* the window loses the keyboard: nothing stays pressed */
 function weBlur(){const I_=WK.in;I_.keys={};I_.fire=I_.mr=I_.gas=I_.brake=0;if(document.hidden)I_.aim=0}
 /* the mouse, while the picture holds it: left shoots, right aims, the wheel button changes the shoulder */
 function weMouse(e){const d=e.type=='mousedown',I_=WK.in;if(!d){if(e.button==0)I_.fire=0;if(e.button==2)I_.mr=0;return}if(document.pointerLockElement!=cv||wkUiOpen())return;if(e.button==0)I_.fire=1;else if(e.button==2)I_.mr=1;else if(e.button==1){e.preventDefault();A.weside()}}
 /* keyboard and mouse */
-function wkKey(e){const d=e.type=='keydown';if(/INPUT|TEXTAREA/.test(document.activeElement?.tagName))return;const k=e.code;WK.in.keys[k]=d;if(['Space','ArrowUp','ArrowDown','Tab'].includes(k))e.preventDefault();if(!d||e.repeat)return;
+function wkKey(e){const d=e.type=='keydown';if(/INPUT|TEXTAREA/.test(document.activeElement?.tagName))return;const k=e.code;if(kh_e&&d){if(k=='Escape')kh_open(0);return}WK.in.keys[k]=d;if(['Space','ArrowUp','ArrowDown','Tab'].includes(k))e.preventDefault();if(!d||e.repeat)return;
   if(k=='Escape'&&wkUiOpen())return wkPanel(null);if(!$('#modal').hidden)return;
   const f={Space:wkJump,KeyC:()=>A.wkcrouch(),KeyE:()=>A.wkuse(),KeyF:()=>A.wkride(),KeyX:()=>A.wkseat(),KeyV:()=>A.wkview(),KeyB:()=>A.wkbag(),KeyI:()=>A.wkbag(),KeyG:()=>A.wkgear(),KeyP:()=>A.wkprofile(),KeyQ:()=>wkNextGun(1),KeyH:()=>A.wkmed(),KeyY:()=>A.weside()}[k];if(f){startSound();f()}}
 const wkNextGun=d=>{const L=Object.keys(guns).filter(k=>guns[k].own),i=L.indexOf(S.weapon);const k=L[(i+d+L.length)%L.length];if(k&&k!=S.weapon){A.equip(k);snd('reload',.7);WK.me.cool=.4;wkHud()}};
-/* a finger or the mouse on the picture turns your head. On a computer a click takes hold of the mouse */
-const wkP=new Map();let wkMd=0;
-function wkDown(e){if(e.pointerType=='mouse'){if(document.pointerLockElement==cv)return;if(!wkUiOpen()&&!WK.me.dead)try{cv.requestPointerLock()?.catch?.(()=>{})}catch{}}wkP.set(e.pointerId,pt(e))}
-addEventListener('pointermove',e=>{if(!WK.on)return;if(document.pointerLockElement==cv){WK.in.lx+=e.movementX*.0023;WK.in.ly+=e.movementY*.0021;return}const o=wkP.get(e.pointerId);if(!o)return;const n=pt(e);wkP.set(e.pointerId,n);WK.in.lx+=(n[0]-o[0])*.0062;WK.in.ly+=(n[1]-o[1])*.0052});
-for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{wkP.delete(e.pointerId)});

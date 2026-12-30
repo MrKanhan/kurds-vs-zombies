@@ -11,7 +11,8 @@ It is a 3D game that runs in the browser, in English and Central Kurdish (Sorani
 | ![Night attack](docs/night.jpg) | ![Raiding another player's base](docs/raid.jpg) |
 | ![Player market](docs/market.jpg) | ![Two clan members in one rally](docs/rally.jpg) |
 | ![Guest, register or log in](docs/title.jpg) | ![The game in Kurdish](docs/kurdish.jpg) |
-| ![The shared map](docs/map.jpg) | |
+| ![The shared map](docs/map.jpg) | ![Exploring your own base on foot](docs/explore.jpg) |
+| ![Searching a ruined town](docs/town.jpg) | |
 
 ## What you can do
 
@@ -24,6 +25,8 @@ It is a 3D game that runs in the browser, in English and Central Kurdish (Sorani
 - **Join a clan** with text chat, voice rooms and rallies, where 2 to 5 players fight the same battle together.
 - **Free the quest roads**, 30 real towns on the way to the three cities.
 - **Go out yourself.** Press Explore to leave your base on foot or by car, in first or third person. Search ruined towns, climb, hide, chop wood, mine rock, build a camp, and open air drops. What you carry is yours only when you are home again.
+- **Play with touch controls like a mobile shooter.** Move with the left thumb, look, aim and fire with the right, switch between first and third person with one button, and drag every button to the place and size you like. Keyboard and mouse work too.
+- **Meet people who look like Kurdistan.** Villagers, fighters and heroes have their own faces and wear Kurdish clothes: shal u shapik, a wound sash, a jamana turban, long bright dresses.
 - **Meet other players outside.** Fight them, or let clan mates ride in your car and use its gun. New players cannot be hurt by other players for 24 hours.
 - **Watch the computer castles.** They gather, grow, raid each other and may attack you.
 - **Take the castle.** After 30 days, the strongest player in each city governs it.
@@ -35,7 +38,7 @@ The game is in development. The public server runs on Cloudflare: https://kurds-
 | Part | State |
 |---|---|
 | Web version and game server | Working, tested locally with two players |
-| Android app (APK) | Builds. Not yet tested on a real phone |
+| Android app (APK) | Builds and runs on an Android phone. Tested on one phone model so far |
 | iPhone app (IPA) | Builds unsigned on GitHub. Installing it on an iPhone needs an Apple Developer account |
 | Public server | Running, on Cloudflare |
 
@@ -116,6 +119,7 @@ Run the tests with `npm test`. Every new English text needs a line `English|Kurd
 - Some explore mode ideas: Game prompt copied from 3dai.in: https://vi3w.in/guides/zombie-survival-game-ai-prompt
 - Character bodies: made from the MakeHuman base mesh, CC0.
 - Hero, zombie, weapon, item, castle and story pictures: AI-generated with Qwen-Image and FLUX.1-schnell (both Apache-2.0), 13 of them drawn again with SDXL Lightning and Juggernaut XL. Models, seeds and prompts are in [art/CREDITS.md](art/CREDITS.md).
+- Faces, cloth, leaves, grass and flowers: AI-generated with Juggernaut XL, then cut and fitted by scripts in `tools/`.
 
 Details are in [src/LICENSES.md](src/LICENSES.md).
 

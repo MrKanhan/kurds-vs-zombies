@@ -1,0 +1,20 @@
+Shoot left|تەقەی چەپ
+Change buttons|دوگمەکان بگۆڕە
+Buttons|دوگمەکان
+Driving|لێخوڕین
+On the car gun|لەسەر چەکی ئۆتۆمبێل
+Size|قەبارە
+See-through|ڕوونی
+Smaller|بچووکتر
+Bigger|گەورەتر
+Reset|وەک سەرەتا
+Saved|هەڵگیرا
+Red ones lie on each other|ئەوانەی سوورن کەوتوونەتە سەر یەک
+Drag a button to its new place. Tap it for size.|دوگمەیەک ڕابکێشە بۆ شوێنی نوێ. بۆ قەبارە دەستی لێ بدە.
+Look speed while aiming|خێرایی سەیرکردن لە کاتی نیشانگرتندا
+Aim button|دوگمەی نیشانگرتن
+Tap or hold|لێدان یان دابگرتن
+Tap|لێدان
+Hold|دابگرتن
+Push the stick far up. Up to the mark, and you run on by yourself.|گۆچانەکە زۆر بۆ سەرەوە بدە. تا نیشانەکە، ئەوسا خۆت بەردەوام ڕادەکەیت.
+Hold it and slide to look around while you walk on|دایبگرە و پەنجەت بخلیسکێنە بۆ بینینی دەوروبەر لە کاتی ڕۆیشتندا

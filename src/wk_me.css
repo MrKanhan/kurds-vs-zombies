@@ -1,3 +1,2 @@
-/* walking: the aim button beside the shoot button, the other shoulder next to it, and dark edges while you are hidden */
-#weaimb{inset-inline-end:160px;bottom:66px}#wesideb{inset-inline-end:220px;bottom:66px}
+/* walking: dark edges while you are hidden */
 #wehid{inset:0;opacity:0;pointer-events:none!important;background:radial-gradient(ellipse at center,transparent 42%,rgba(4,12,10,.72));transition:opacity .5s}#wehid.on{opacity:1}

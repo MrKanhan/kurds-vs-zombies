@@ -47,7 +47,7 @@ let wx_land=null,mapOn=0,pinM=[],castM=[],clouds=[],homeM=null,pinDrop=null,glow
 const WX_GL=`float hvn1(ivec2 p){int h=p.x*374761393+p.y*668265263;h=(h^int(uint(h)>>13u))*1274126177;return float(uint(h^int(uint(h)>>16u)))/4294967296.;}
 float hvn(vec2 p){vec2 i=floor(p),f=fract(p);ivec2 q=ivec2(i);f=f*f*(3.-2.*f);return mix(mix(hvn1(q),hvn1(q+ivec2(1,0)),f.x),mix(hvn1(q+ivec2(0,1)),hvn1(q+ivec2(1,1)),f.x),f.y);}
 `;
-const LANDV=`varying vec3 vWp;`,LANDF=`precision highp sampler2DArray;varying vec3 vWp;uniform sampler2D uProv,uShd;uniform sampler2DArray uTA,uTN;uniform highp sampler2D uRd,uSt;uniform float uT,uNight,uOut,uW,uHm,uCl;${WX_GL}
+const LANDV=`varying vec3 vWp;`,LANDF=`precision highp sampler2DArray;varying vec3 vWp;uniform sampler2D uProv,uShd;uniform sampler2DArray uTA,uTN,uKG;uniform highp sampler2D uRd,uSt;uniform float uT,uNight,uOut,uW,uHm,uCl;${WX_GL}
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.545);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}`;
 const mapU={uProv:{value:texOf('mapp',0,0,4)},uOut:{value:0},uW:{value:500},uHm:{value:MD.hmax},uShd:{value:null},uCl:{value:.3},uRd:{value:null},uSt:{value:null},uMx:{value:0},...uni};
@@ -59,9 +59,9 @@ function a9_bake(){const n=LOWQ?256:512,st=(HN-1)/(n-1),d=new Uint8Array(n*n*4),
   // soften the shadow edges a little
   {const b=new Uint8Array(n*n);for(let p=0;p<2;p++){for(let j=0;j<n;j++)for(let i=0;i<n;i++){const jm=Math.max(0,j-1),jp=Math.min(n-1,j+1),im=Math.max(0,i-1),ip=Math.min(n-1,i+1);b[j*n+i]=(d[(j*n+i)*4]*4+d[(j*n+im)*4]+d[(j*n+ip)*4]+d[(jm*n+i)*4]+d[(jp*n+i)*4])/8}for(let k=0;k<n*n;k++)d[k*4]=b[k]}}
   const t=new T3.DataTexture(d,n,n,T3.RGBAFormat);t.minFilter=t.magFilter=T3.LinearFilter;t.needsUpdate=true;mapU.uShd.value=t}
-function landMat(opt,outer){const m=new T3.MeshStandardMaterial({roughness:.94,metalness:0,...opt});m.onBeforeCompile=s=>{Object.assign(s.uniforms,mapU,{uOut:{value:outer==1?1:0}});
+function landMat(opt,outer){const m=new T3.MeshStandardMaterial({roughness:.94,metalness:0,...opt});m.onBeforeCompile=s=>{kt_ground();Object.assign(s.uniforms,mapU,kt_gu,{uOut:{value:outer==1?1:0}});
     s.vertexShader=LANDV+'\n'+(outer==2?WX_VH:'')+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n'+(outer==2?WX_VP:'')+'vWp=transformed;').replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n'+(outer==2?WX_VN:''));if(outer==2)s.fragmentShader='#define WXF\nvarying vec3 vNg;\n'+s.fragmentShader;
-    s.fragmentShader=LANDF+'\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+    s.fragmentShader=(kt_gu.uKG.value?'#define KTG\n':'')+LANDF+'\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
 float wat=uOut>.5?0.:sampledDiffuseColor.a,rdm=0.;${WX_G0}vec2 puv=(vWp.xz*20.+80.)/1000.;vec4 pv=uOut>.5?vec4(1.,0.,0.,1.):texture2D(uProv,puv);float bd=pv.r*16.,ins=smoothstep(.485,.515,pv.b);
 vec3 pc=pv.g<.17?vec3(.7):pv.g<.5?vec3(.45,.9,.36):pv.g<.83?vec3(1.,.76,.2):vec3(1.,.4,.3);
 float dn=ns(vWp.xz*17.)*.55+ns(vWp.xz*53.)*.45,day=1.-uNight;
@@ -92,6 +92,8 @@ if(uOut<.5){float sl=1.-nO.y,hg=vWp.y/uHm;wb=texture2D(map,vMapUv,3.).a;vec3 sat
     // fine grain so the ground stays sharp close up, and dark dots of scrub on the dry slopes
     float gn=(ns(dq*2.9)-.5)*.5+(ns(dq*8.3)-.5)*.34+(ns(dq*23.)-.5)*.24,scr=smoothstep(.57,.74,ns(dq*1.7+3.)*.55+ns(dq*4.9)*.45)*(1.-rk*.5)*(1.-veg*.6);
     diffuseColor.rgb=sat*mix(vec3(1.),dt,dz)*(1.+gn*.95*dz2);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.42,.52,.34),scr*.75*dz);}
+  /* close up the green is the olive of a dry mountain pasture, and the photographs of the meadow and the soil take over from the paint of the satellite picture */
+  float ko=smoothstep(300.,70.,uW)*(1.-wat);{float l=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(diffuseColor.rgb,(l*.8+.022)*mix(vec3(1.3,1.08,.72),vec3(1.12,1.2,.5),veg),ko*mix(.35,.72,veg)*(1.-rk*.6));}
   ${WX_G2}
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.9,.96)*(.9+.2*dn),snow);
   // banks: damp dark earth right at the water, reeds and green a little further out
@@ -128,6 +130,12 @@ const hgt=g=>{g.computeBoundingBox();return g.boundingBox.max.y};
 const OSC=w=>Math.min(1,.2*Math.max(1,Math.pow(w/90,.75)));let OS=1,OSB=1,OSK=1,OSF=1;
 /* closer than 44 the pictures of things shrink with the view, until they are as large as the real ones. OSF = that share, OSB = home and goods, OSK = castles */
 function mapScales(){const f=OSF=Math.min(1,mv.w/44);OS=OSC(mv.w);OSB=Math.max(OS,.3);OSK=Math.max(OS,.42);if(f<1){OS*=f;OSB*=f**1.55;OSK*=Math.max(.07,f**1.7)}}
+/* The woods seen from high up: not in DEC, for there are tens of thousands. [x, y, height, widest view, picture, tint, how broad, height of the land] for each, sorted into squares of 20, so a look at the map only reads the squares in view */
+const KTW=new Map(),KT_C=20;let kt_wm=null;
+function kt_wood(x,y,h,zm,v,t,w){const k=(x/KT_C|0)+(y/KT_C|0)*64;let L=KTW.get(k);if(!L)KTW.set(k,L=[]);L.push(x,y,h,zm,kt_ly(v,t),t,w,-1)}
+function kt_wfill(wdk,x0,x1,y0,y1){if(!kt_wm){msc.add(kt_wm=kt_cards(LOWQ?5000:14000))}let n=0;const M=kt_wm.instanceMatrix.array,C_=kt_wm.instanceColor.array,cap=kt_wm.instanceMatrix.count,w=mv.w;if(wdk>0)for(let j=Math.max(0,y0/KT_C|0);j<=y1/KT_C;j++)for(let i=Math.max(0,x0/KT_C|0);i<=x1/KT_C;i++){const L=KTW.get(i+j*64);if(!L)continue;for(let k=0;k<L.length&&n<cap;k+=8){const zm=L[k+3];if(w>zm*1.1)continue;const x=L[k],y=L[k+1];if(x<x0||x>x1||y<y0||y>y1)continue;let h0=L[k+7];if(h0==-1)h0=L[k+7]=mh0(x,y);const f=wdk*OS*L[k+2]/2*sst(zm*1.1,zm*.92,w),t=L[k+5],g=.72+t*.42;
+      kt_put(M,C_,n++,Q(x),(wx_mx>0?mh(x,y):h0)-.012*OS,Q(y),f*(1+L[k+6]),f*(.92+t*.2),L[k+4],g*(.94+t*.12),g,g*.86)}}
+  kt_wm.count=n;kt_wm.visible=n>0;kt_wm.instanceMatrix.needsUpdate=kt_wm.instanceColor.needsUpdate=true}
 const DEC=[],PDEC=[],DIM={};let decK='',decV=0;
 const decG=k=>{const a=k.split('|');return a[0]=='rub'?rubG[1]:geo(a[0],a[1],+a[2]||1)};
 function decMesh(k,n){let D=DIM[k];if(D&&D.cap>=n)return D;if(D){msc.remove(D.im);D.im.dispose()}const g=decG(k),im=new T3.InstancedMesh(g,MAT,n);im.castShadow=im.receiveShadow=true;im.frustumCulled=false;im.count=0;msc.add(im);return DIM[k]={im,cap:n,h:hgt(g)}}
@@ -139,7 +147,7 @@ function decFill(){const k=[mv.x*4|0,mv.y*4|0,mv.w*8|0,decV,roadC||'',VW/VH*50|0
   const LL=[...(wdk>0?[DEC]:[]),PDEC,wx_BD];for(const L of LL)for(const d of L)cnt[d.g]=(cnt[d.g]||0)+1;for(const g in cnt)decMesh(g,cnt[g]);for(const g in DIM)DIM[g].im.count=0;a9_pb.length=0;const pvs=lerp(.86,.7,sst(200,900,mv.w));
   for(const L of LL)for(const d of L){if(mv.w>d.zm*1.1||d.x<x0||d.x>x1||d.y<y0||d.y>y1||roadC&&d.pin||d.pin&&!wx_pinOk(d.p))continue;const D=DIM[d.g],im=D.im,f=d.f||(L==DEC?wdk:1)*OS*(d.n?d.s/D.h:d.s)*sst(d.zm*1.1,d.zm*.92,mv.w)*(d.pin?pvs:1),i=im.count++;if(d.pin)a9_pb.push(d.x,d.y,f*1.75);
     _q.setFromAxisAngle(UP,d.a);_m.compose(V(Q(d.x)-d.o*f,d.f?mh(d.hx,d.hy):(wx_mx>0?wx_hd(d):mh0(d.x,d.y))-.012*OS,Q(d.y)-d.o*f),_q,V(f*(1+d.w),f,f*(1+d.w)));im.setMatrixAt(i,_m);im.setColorAt(i,_c.setHex(d.c))}
-  for(const g in DIM){const im=DIM[g].im;im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true}}
+  kt_wfill(wdk,x0,x1,y0,y1);for(const g in DIM){const im=DIM[g].im;im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true}}
 /* a soft dark patch on the ground under each thing that stands on the map, so it sits on the land. One mesh for all of them */
 let a9_bl=null,a9_bn=0;const a9_pb=[];
 function a9_blobs(){const c=mk(64,64),g=c.getContext('2d'),gr=g.createRadialGradient(32,32,3,32,32,32);gr.addColorStop(0,'rgba(8,10,16,.8)');gr.addColorStop(.5,'rgba(8,10,16,.42)');gr.addColorStop(1,'rgba(8,10,16,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);
@@ -149,11 +157,13 @@ function buildMap(){mapOn=1;const ltex=texOf('mapc');heights(ltex);a9_bake();a9_
   const land=new T3.Mesh(gridGeo(LOWQ?200:320,MX0,MW,(x,y)=>mh(x,y),.7),landMat({map:ltex,normalMap:texOf('mapn',0),normalMapType:T3.ObjectSpaceNormalMap}));land.receiveShadow=true;msc.add(land);wx_land=land;wx_build(ltex);
   const inC=(x,y)=>x>MX0+12&&x<MX0+MW-12&&y>MX0+12&&y<MX0+MW-12,out=new T3.Mesh(gridGeo(184,-500,1840,(x,y,i,j)=>inC(x,y)?-1.2:(x>=MX0&&x<=MX0+MW&&y>=MX0&&y<=MX0+MW?mh(x,y):OHM[j*185+i])-.012,1.5),landMat({map:texOf('mapo')},1));out.receiveShadow=true;msc.add(out);
   const r=rng(9),spots=[...Object.values(CITY).map(c=>[c.x,c.y,24]),...SPOTS.map(p=>[p.x,p.y,11]),...SITES.map(p=>[p.x,p.y,7]),...PINS.filter(p=>p.zm>1e8).map(p=>[p.x,p.y,7])];for(const k in ROADS)for(const q of ROADS[k].s)spots.push([q[2],q[3],7]);
-  const busy=(x,y,m=1)=>spots.some(q=>Math.hypot(q[0]-x,q[1]-y)<q[2]*m),tc=t=>_c.setRGB(.62+t*.16,.5+t*.13,.45,T3.SRGBColorSpace).getHex();
-  MD.trees.forEach(([a,b,s],i)=>{const x=a/10,y=b/10;if(LOWQ&&i%2||busy(x,y))return;const t=r();dec(DEC,i%3?'i|tree0':'i|tree1',x,y,s/100*.3,r()*6,0,tc(t),0,t*.35,1)});
+  const busy=(x,y,m=1)=>spots.some(q=>Math.hypot(q[0]-x,q[1]-y)<q[2]*m),/* pines stand together, poplars by the rivers, olives low in the west, the rest is oak */pk=(x,y,t)=>vn(x*.045+9,y*.045)>.66?1:wm(WMASK,x+3,y)>40||wm(WMASK,x-3,y+3)>40?2:t>.86?3:0;
+  MD.trees.forEach(([a,b,s],i)=>{const x=a/10,y=b/10;if(LOWQ&&i%2||busy(x,y))return;const t=r();r();kt_wood(x,y,s/100*.3,1e9,pk(x,y,t),t,t*.3)});
   // woods that only show from close: more trees where the satellite picture is green
   {const near=new Map(),nk=(x,y)=>(x>>3)+(y>>3)*512;for(const p of PINS){const k=nk(p.x,p.y);near.get(k)?.push(p)||near.set(k,[p])}const hit=(x,y)=>{for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const L=near.get(nk(x+i*8,y+j*8));if(L)for(const p of L)if(Math.hypot(p.x-x,p.y-y)<2.6)return 1}return 0};
-    const wood=(n,zm,sz)=>{for(let i=0,k=0;i<n*14&&k<n;i++){const x=20+r()*820,y=10+r()*740,g=wm(GMASK,x,y)/255;if(r()>g*g*1.5||waterAt(x,y)||busy(x,y,.42)||hit(x,y))continue;const t=r();dec(DEC,k%3?'i|tree0':'i|tree1',x,y,sz*(.7+r()*.6),r()*6,zm,tc(t),0,t*.35,1);k++}};wood(LOWQ?2500:6000,330,.3);wood(LOWQ?5000:16000,125,.27)}
+    const wood=(n,zm,sz)=>{for(let i=0,k=0;i<n*14&&k<n;i++){const x=20+r()*820,y=10+r()*740,g=wm(GMASK,x,y)/255;if(r()>g*g*1.5||waterAt(x,y)||busy(x,y,.42)||hit(x,y))continue;const t=r(),z=sz*(.7+r()*.6);r();kt_wood(x,y,z,zm,pk(x,y,t),t,t*.3);k++}};wood(LOWQ?2500:6000,330,.3);wood(LOWQ?5000:16000,125,.27);
+    /* and thick woods where it is greenest, with glades between them: their own dice, so the houses stay where they are */
+    const r2=rng(4711);for(let i=0,k=0;i<9e4&&k<(LOWQ?2500:11000);i++){const x=20+r2()*820,y=10+r2()*740,g=wm(GMASK,x,y)/255;if(g<.42||vn(x*.13+3,y*.13)*.65+vn(x*.41,y*.41+8)*.35<.6-g*.16||waterAt(x,y)||busy(x,y,.42)||hit(x,y))continue;const t=r2();kt_wood(x,y,.25*(.7+r2()*.7),k%3?150:250,pk(x,y,t),t,t*.35);k++}}
   // towns: a few houses round each name, and streets of houses round the three castles. They show from close
   {const hc=[0xf4efe6,0xe6d8bf,0xd8c6a6,0xcfd2d2,0xece2d0,0xc9b79a];const ring=(x,y,n,r0,r1,zm,s)=>{for(let i=0,k=0;i<n*8&&k<n;i++){const a=r()*6.283,d=r0+Math.sqrt(r())*(r1-r0),px=x+Math.cos(a)*d,py=y+Math.sin(a)*d*.8;if(waterAt(px,py)||spots.some(q=>q[0]!=x&&Math.hypot(q[0]-px,q[1]-py)<q[2]*.5))continue;const l=1+(r()*3|0);dec(DEC,'b|house|'+l,px,py,s*(.8+r()*.4),0,zm,hc[r()*6|0],1);k++}};
     for(const t of[...TOWN,...TOWN2])ring(t[1],t[2]+1,LOWQ?6:15,1.4,7.5,170,.2);for(const k in ROADS)ROADS[k].s.forEach((q,i)=>{if(i<9&&!TOWN.some(t=>t[0]==q[0]))ring(q[2],q[3],LOWQ?5:12,2.6,7.5,170,.2)});

@@ -16,7 +16,8 @@ export default function(World,OPS,QUIET){
   /* a walker: x,z,y place, a,p where they look, s bits (1 crouching, 2 at the wheel, 4 moving, 8 shooting, 16 hidden), g gun, see: who is near,
      c: their own car [x,z,y,angle,speed,gun level,gun angle], cr: who sits in it [driver, gunner, beside], seat: {d: whose car, i: which seat},
      vw: whom this phone was told about and when, oq: places waiting to be sent, h: the last second of places, gone: the connection was lost in a fight and the body still stands there */
-  const full=(w,id,q)=>{const o=w.get(id);return{t:'w',id,n:o.name,x:q.x,z:q.z,y:q.y,a:q.a,p:q.p,s:q.s&32735,g:q.g,c:q.c,r:q.seat?[q.seat.d,q.seat.i]:0,mt:0,pr:w.wq_prot(o,q),b:q.gone?1:0,m:q.tm|0,cl:o.clan||0}};
+  /* how good the vest and the helmet are: only for how somebody looks */const gear=o=>['vest','helm'].map(k=>Math.max(0,Math.min(10,o.st.wk?.l?.[k]|0)));
+  const full=(w,id,q)=>{const o=w.get(id);return{t:'w',id,n:o.name,x:q.x,z:q.z,y:q.y,a:q.a,p:q.p,s:q.s&32735,g:q.g,c:q.c,r:q.seat?[q.seat.d,q.seat.i]:0,mt:0,pr:w.wq_prot(o,q),b:q.gone?1:0,m:q.tm|0,cl:o.clan||0,ge:gear(o)}};
   const tell=(w,to,id,q,f=full(w,id,q))=>{const r=w.get(to);const{cl,...m}=f;m.mt=cl&&cl==r.clan?1:0;w.send(to,m)};
   /* who is near is looked up once a second or after a few steps. In a crowd a phone hears of the nearest only; clan mates and people in the same car come first */
   const show=(w,rid,r)=>{const me=w.get(rid);let L=[...r.see];if(L.length>CROWD){const k=id=>{const o=w.wk.get(id);return Math.hypot(o.x-r.x,o.z-r.z)-(r.cr.includes(id)||o.cr.includes(rid)?1e4:me.clan&&w.idx.get(id)?.clan==me.clan?1e3:0)-(r.vw.has(id)?6:0)};L=L.map(id=>[k(id),id]).sort((a,b)=>a[0]-b[0]).slice(0,CROWD).map(q=>q[1])}

@@ -118,7 +118,7 @@ if(iB.y>.5){vMt=mt;vP=position;vNo=normal;vFl=iA.w;transformed=wjp(position);vWs
 float L=.42+.75*wjh(11.);if(M==25||M==7)vWj=z>.15?vec4(mix(wjc(wjh(12.),.12),vec3(.1,.13,.19),step(.6,wjh(13.)))*(.3+.55*wjh(14.)),iB.w):vec4(wjc(wjh(15.),.16+.3*wjh(21.)*wjh(22.))*L*vec3(1.05,1.,.9),iB.w);
 else if(M==16)vWj=vec4(mix(vec3(.022,.017,.014),wjh(16.)>.8?vec3(.2,.19,.18):vec3(.13,.07,.035),wjh(17.)),iB.w);
 else if(M==21)vWj=z>.3?vec4(0.,0.,0.,-1.):vec4(mix(vec3(.82,.98,.8),mix(vec3(1.12,.92,.84),vec3(.78,.76,.95),wjh(18.)),wjh(19.))*(.85+.65*wjh(20.)),2.);else vWj=vec4(0.);}
-else{vWs=0.;vWj=vec4(0.);
+else{vWs=0.;vWj=vec4(iB.x,0.,0.,0.);
 `,
 wj_FC=`{vec3 c=diffuseColor.rgb;
 if(vWs>1.){if(vWj.w>1.5)c*=vWj.rgb;else if(vWj.w>0.){float l=dot(c,vec3(.3,.55,.15));c=mix(c,vWj.rgb*(l*3.4+.012),vWj.w);}
@@ -132,7 +132,7 @@ float wh=smoothstep(.5,.98,vP.y)*smoothstep(1.13,1.02,vP.y)*smoothstep(-.05,.12,
 c*=1.+.9*uNight*smoothstep(10.,26.,length(vViewPosition));}
 `;
 for(const mat of[RIGM,RIGD]){const f=mat.onBeforeCompile;mat.wj0=f;/* people (wk_body.js) use the shader without the zombie moves */mat.onBeforeCompile=s=>{f(s);let v=s.vertexShader;v=v.replace('void main() {',wj_VH+'void main() {').replace('objectNormal=sway()*bone()*objectNormal;','objectNormal=wjN()*objectNormal;').replace('#ifdef RIG\nif(bw.y>0.)',wj_VP+'if(bw.y>0.)').replace('vFl=iA.w;\n#endif','vFl=iA.w;}\n#endif');s.vertexShader=v;
-  if(mat===RIGM)s.fragmentShader='varying vec4 vWj;varying float vWs;\n'+s.fragmentShader.replace('{vec3 c=diffuseColor.rgb;',wj_FC).replace('ns(q*9.+2.)','ns(q*9.+2.+vWs)').replace('ns(q*23.+vP.y*3.)','ns(q*23.+vP.y*3.+vWs)').replace('else if(M==21){float l','else if(M==21&&vWj.w>-.5){float l').replace('ns(q*11.+9.)','ns(q*11.+9.+vWs)').replace('totalEmissiveRadiance+=vec3(1.,.85,.7)*vFl*.75;','totalEmissiveRadiance+=vec3(1.,.85,.7)*vFl*(vWs>1.?.4:.75);if(vWj.w<-.5)totalEmissiveRadiance+=diffuseColor.rgb*(.05+uNight*(.5+3.5*smoothstep(5.,26.,length(vViewPosition))));')}}
+  if(mat===RIGM)s.fragmentShader='varying vec4 vWj;varying float vWs;\n'+s.fragmentShader.replace('/*kbf*/','if(vWj.y>.5)fi=floor(vWj.y-.5);').replace('/*kbs*/','if(M==15&&vWs<1.&&vWj.x>0.)diffuseColor.rgb*=mix(vec3(.8,.74,.7),vec3(1.08,1.07,1.05),fract(vWj.x*57.3));').replace('/*kbt*/','if(kbL<2&&vWj.x>0.)b*=(.7+.6*fract(vWj.x*7.13))*mix(vec3(1.16,1.,.76),vec3(.86,1.,1.2),fract(vWj.x*31.7));').replace('{vec3 c=diffuseColor.rgb;',wj_FC).replace('ns(q*9.+2.)','ns(q*9.+2.+vWs)').replace('ns(q*23.+vP.y*3.)','ns(q*23.+vP.y*3.+vWs)').replace('else if(M==21){float l','else if(M==21&&vWj.w>-.5){float l').replace('ns(q*11.+9.)','ns(q*11.+9.+vWs)').replace('totalEmissiveRadiance+=vec3(1.,.85,.7)*vFl*.75;','totalEmissiveRadiance+=vec3(1.,.85,.7)*vFl*(vWs>1.?.4:vWj.y>.5?.28:.75);if(vWj.w<-.5)totalEmissiveRadiance+=diffuseColor.rgb*(.05+uNight*(.5+3.5*smoothstep(5.,26.,length(vViewPosition))));')}}
 /* ---- drawing one zombie. u: the unit, f: how far it has fallen (0..1) ---- */
 const wj_V1=V(0,0,0),wj_V2=V(0,0,0),wj_Q=new T3.Quaternion(),wj_X=V(1,0,0);
 function wj_put(k,x,y,z,a,ph,mv,atk,fl,tilt,s,scene,set,u,f){const sd=u.wj??=.001+Math.random()*.998,K=wj_K[k],far=LOWQ?7:15,lo=set===inst&&(!rgH||Math.abs(x-eye.position.x)+Math.abs(z-eye.position.z)>far)?1:0,key=wj_key(k,sd,lo),n=set[key]??=crowd(scene,key);if(n.count>=MAXU)return;

@@ -5,12 +5,12 @@ const WB_TX={tree:['Chop the tree','Chop'],dead:['Chop the dead tree','Chop'],ro
 const wb_snd=(k,alt,v)=>snd(CUE[k]?k:alt,v);
 /* ---- tools: head up, blade to +z, the grip at 0 (drawn one unit higher, because the material darkens what is near the ground) ---- */
 const wb_tg={};
-function wb_toolG(k,l,arm){return wb_tg[k+l+(arm?'a':'')]??=(()=>{const m=new Model(),Y=1,W=['#8a6a45','#8a6a45','#7a5230','#5f3f28','#3a2a22'][l],M=['','#8b8880','#7f8489','#c3cdd3','#dfe8ec'][l],mt=l==1?RK:MT,st=(p,d,b)=>{m.at(0,0,0,0,-Math.PI/2,0);m.ext(p.map(([x,y])=>[x,y+Y]),-d/2,d,M,mt,b);m.o()};
+function wb_toolG(k,l,arm){return wb_tg[k+l+(arm?'a'+weMe():'')]??=(()=>{const m=new Model(),Y=1,W=['#8a6a45','#8a6a45','#7a5230','#5f3f28','#3a2a22'][l],M=['','#8b8880','#7f8489','#c3cdd3','#dfe8ec'][l],mt=l==1?RK:MT,st=(p,d,b)=>{m.at(0,0,0,0,-Math.PI/2,0);m.ext(p.map(([x,y])=>[x,y+Y]),-d/2,d,M,mt,b);m.o()};
   if(l){if(k=='ax'){m.rod([0,Y-.09,0],[0,Y+.44,.012],.017,W,WD,.014,8);m.rod([0,Y-.1,0],[0,Y-.07,0],.022,W,WD,.02,8);st(l==1?[[-.05,.33],[.04,.32],[.13,.27],[.155,.35],[.13,.43],[.03,.41],[-.05,.4]]:[[-.045,.34],[.03,.345],[.1,.29],[.15,.27],[.165,.36],[.15,.45],[.1,.43],[.03,.405],[-.045,.41]],l==1?.045:.032,.008)}
     else{m.rod([0,Y-.1,0],[0,Y+.52,0],.018,W,WD,.016,8);if(l==1){for(const s of[-1,1])m.rod([0,Y+.47,s*.01],[0,Y+.41,s*.25],.036,M,RK,.008,6)}else for(const s of[-1,1]){m.rod([0,Y+.48,0],[0,Y+.465,s*.13],.024,M,MT,.02,6);m.rod([0,Y+.465,s*.13],[0,Y+.4,s*.27],.02,M,MT,.004,6)}}
     if(l<3)for(let i=0;i<5;i++)m.rod([-.022,Y+(k=='ax'?.33:.43)+i*.018,-.02],[.022,Y+(k=='ax'?.34:.44)+i*.018,.024],.007,'#b7a06c',CL,.007,4);if(l==4)m.cyl(0,Y+.02,0,.021,.021,.05,C.gold,MT,8)}
   /* seen from your own eyes there is also a hand and a sleeve */
-  if(arm){m.ball(0,Y,.005,.043,'#c98f68',SK,1.15,1.1,10);for(let i=0;i<4;i++)m.rod([-.03,Y-.035+i*.023,.03],[.034,Y-.03+i*.023,.028],.012,'#c98f68',SK,.011,6);m.rod([.004,Y-.03,-.02],[.04,Y-.2,-.2],.034,'#c98f68',SK,.04,9);m.rod([.03,Y-.15,-.15],[.1,Y-.42,-.42],.052,'#8a7850',CL,.07,10)}
+  if(arm){m.at(0,Y,0);wf_grip(m,[.05,0,.016,.016,0],-1,0,0,[-.16,-.46,-.24]);m.o();return wf_done(m)}
   return m.done()})()}
 /* how high the arm is during a blow: lift, strike, a very short stop in the wood, back */
 const wb_arc=t=>t<.26?lerp(.35,2.15,sst(0,.26,t)):t<WB_HIT?lerp(2.15,.5,((t-.26)/(WB_HIT-.26))**2):t<.41?.5:lerp(.5,.35,(t-.41)/(WB_SW-.41));
@@ -68,7 +68,7 @@ function wb_pose(a,t){const u=a.u;if(wb_body(u)){if(a.m)a.m.visible=false;/* a n
   const s=uScale(u.k),sh=J.shR,h=J.handR,k=-u.atk*1.1;a.m.visible=!u.hide;a.m.matrix.makeTranslation(u.x,u.py,u.y).multiply(wb_m1.makeRotationY(u.fa)).multiply(wb_m1.makeScale(s,s,s)).multiply(wb_m1.makeTranslation(...sh)).multiply(wb_m1.makeRotationX(k)).multiply(wb_m1.makeTranslation(h[0]-sh[0],h[1]-sh[1],h[2]-sh[2])).multiply(wb_m1.makeRotationX(2.21)).multiply(wb_m2.makeTranslation(0,-1,0));a.m.matrixWorldNeedsUpdate=true}
 const wb_off=a=>{if(a.m)scn.remove(a.m);a.m=null;if(a.u.k=='none'&&a.k0){a.u.k=a.k0;a.k0=0}};
 /* the tool as you see it yourself */
-function wb_eye(on,t){const I=wb_I;if(!on){if(I.e)I.e.visible=false;return}const id=(I.k||'ax')+(I.k?I.lv:0);if(!I.e||I.eid!=id){if(I.e)eye.remove(I.e);I.e=new T3.Mesh(wb_toolG(I.k||'ax',I.k?I.lv:0,1),MAT);I.eid=id;I.e.frustumCulled=false;eye.add(I.e)}if(wkGun)wkGun.visible=false;const k=t<0?.45:I.k?wb_arc(t):.45+.7*Math.sin(Math.min(1,t/WB_SW)*3.14),w=(k-.5)/1.65,m=I.e.matrix;I.e.visible=true;I.e.matrixAutoUpdate=false;
+function wb_eye(on,t){const I=wb_I;if(!on){if(I.e)I.e.visible=false;return}const id=(I.k||'ax')+(I.k?I.lv:0);if(!I.e||I.eid!=id){if(I.e)eye.remove(I.e);I.e=new T3.Mesh(wb_toolG(I.k||'ax',I.k?I.lv:0,1),wf_M);I.eid=id;I.e.frustumCulled=false;eye.add(I.e)}if(wkGun)wkGun.visible=false;const k=t<0?.45:I.k?wb_arc(t):.45+.7*Math.sin(Math.min(1,t/WB_SW)*3.14),w=(k-.5)/1.65,m=I.e.matrix;I.e.visible=true;I.e.matrixAutoUpdate=false;
   /* lifted over the shoulder, then through the middle of the picture */
   m.makeTranslation(lerp(.13,.3,w)+Math.sin(wkBob*.8)*.01,lerp(-.3,-.12,w),lerp(-.52,-.4,w)).multiply(wb_m1.makeRotationZ(lerp(.42,-.12,w))).multiply(wb_m1.makeRotationX(lerp(-1.02,.62,w))).multiply(wb_m1.makeRotationY(Math.PI)).multiply(wb_m1.makeScale(.92,.92,.92)).multiply(wb_m2.makeTranslation(0,-1,0));I.e.matrixWorldNeedsUpdate=true}
 /* ---- other players ---- */

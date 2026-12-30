@@ -14,5 +14,3 @@
 .whk>.b{min-height:40px;font-size:18px;padding:3px 10px 5px;white-space:normal}.whk>.b.dim{opacity:.85}
 .whu{margin-top:12px;border-top:1px solid rgba(255,255,255,.2);padding-top:10px}.whu h3{margin:8px 0 0;font:19px/1 var(--fd)}.whbs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.whb small{font-size:12px}.whb .r{background:linear-gradient(#a8d8ff,#4a8fd0)}.whb.low u{background:linear-gradient(#ff8a6a,#d8301f)}
 #whsur{inset-inline-start:12px;top:70px;display:flex;gap:6px;pointer-events:none!important}#whsur span{display:flex;align-items:center;gap:4px;padding:2px 9px 2px 4px;border-radius:10px;background:rgba(120,30,16,.72)}#whsur span[hidden]{display:none}#whsur img{width:22px;height:22px;object-fit:contain}#whsur b{font-size:12px}
-/* when the row of small buttons stands under the health (wk_gear.js), the signs go below it */
-#wy_quick~#whsur{top:calc(24px + var(--t)*2 + var(--st));inset-inline-start:auto;left:calc(12px + var(--sl))}

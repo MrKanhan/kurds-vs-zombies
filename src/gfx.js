@@ -3,13 +3,13 @@
    for people and zombies, the body part it belongs to. The shader paints bricks,
    planks and roof tiles, lights windows at night and moves arms and legs. */
 const T3=THREE,V=(x,y,z)=>new T3.Vector3(x,y,z);
-const uni={uNight:{value:0},uT:{value:0},uTA:{value:null},uTN:{value:null},uDA:{value:0},tISh:{value:null},uIS:{value:new T3.Vector2(1,0)},uWA:{value:null},uWN:{value:null},uWz:{value:0}};
+const uni={uNight:{value:0},uT:{value:0},uTA:{value:null},uTN:{value:null},uDA:{value:0},tISh:{value:null},uIS:{value:new T3.Vector2(1,0)},uWA:{value:null},uWN:{value:null},uWz:{value:0},uKB:{value:null},uKP:{value:null}};
 const LOWQ=(navigator.deviceMemory||8)<=3||/Android/.test(navigator.userAgent)&&(navigator.hardwareConcurrency||8)<=4;
 /* pictures and data made outside the game (textures, heights, models) are packed into the page */
 const ASSET={/*@@assets*/},DATA={/*@@data*/},IMGS={},TEXQ=[];
 /* small textures for the interface (planks turned on their side, plaster, cloth), handed to the stylesheet as variables */
 function uiSkin(){const mk=(k,rot)=>{const s=256,c=document.createElement('canvas');c.width=c.height=s;const g=c.getContext('2d');if(rot){g.translate(s,0);g.rotate(Math.PI/2)}g.drawImage(IMGS[k],0,0,s,s);return'url('+c.toDataURL('image/jpeg',.86)+')'},st=document.documentElement.style;try{st.setProperty('--woodh',mk('t_wood',1));st.setProperty('--plaster',mk('t_plaster'));st.setProperty('--cloth',mk('t_cloth'))}catch(e){}}
-function loadImgs(onp){const ks=Object.keys(ASSET).filter(k=>ASSET[k].startsWith('data:image')&&!/^[vw]_/.test(k));let n=0;return Promise.all(ks.map(k=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>{IMGS[k]=i;onp&&onp(++n/ks.length);r()};i.src=ASSET[k]}))).then(()=>{for(const[t,k]of TEXQ){t.image=IMGS[k];t.needsUpdate=true}uni.uTA.value=texArr('t_',1);uni.uTN.value=texArr('n_',0);uiSkin()})}
+function loadImgs(onp){const ks=Object.keys(ASSET).filter(k=>ASSET[k].startsWith('data:image')&&!/^(?:[vw]|kw)_/.test(k));let n=0;return Promise.all(ks.map(k=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>{IMGS[k]=i;onp&&onp(++n/ks.length);r()};i.src=ASSET[k]}))).then(()=>{for(const[t,k]of TEXQ){t.image=IMGS[k];t.needsUpdate=true}uni.uTA.value=texArr('t_',1);uni.uTN.value=texArr('n_',0);uni.uKB.value=kb_tex();uiSkin()})}
 /* the painted surfaces, as two stacks of pictures: colour, and bumps with their hollows */
 const TXL=['stone','plaster','wood','roof','cloth','leaf','grass','dirt','cobble','rock'];
 function texArr(pre,srgb){const N=TXL.length,S=LOWQ?256:512,d=new Uint8Array(S*S*4*N),c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d',{willReadFrequently:true});TXL.forEach((k,i)=>{g.clearRect(0,0,S,S);g.drawImage(IMGS[pre+k],0,0,S,S);d.set(g.getImageData(0,0,S,S).data,i*S*S*4)});const t=new T3.DataArrayTexture(d,S,S,N);t.format=T3.RGBAFormat;t.type=T3.UnsignedByteType;t.wrapS=t.wrapT=T3.RepeatWrapping;t.minFilter=T3.LinearMipmapLinearFilter;t.magFilter=T3.LinearFilter;t.generateMipmaps=true;t.anisotropy=LOWQ?2:4;if(srgb)t.colorSpace=T3.SRGBColorSpace;t.needsUpdate=true;return t}
@@ -83,7 +83,7 @@ if(M==13)return t>.7&&distance(c,vec3(.332,.275,.188))<.03?14.:-1.;if(M==14)retu
 #endif
 `,wz_VP=`
 #ifdef USE_COLOR
-{int M=int(mt+.5);vLy=wzPick(M,color.rgb,normal);if(M>=30)vMt=wzB[M-30];vec3 s=vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));
+{int M=int(mt+.5);if(M>49)M=7;vLy=wzPick(M,color.rgb,normal);if(M>=30)vMt=wzB[M-30];if(mt>49.5)vLy=-1.;vec3 s=vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));
 #ifdef USE_INSTANCING
 s*=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
 #endif
@@ -168,31 +168,75 @@ const wz_LK=`
 *(1.-wzn)
 #endif
 `;
-const VHEAD=wz_VH+`attribute float mt;varying float vMt;varying vec3 vP,vNo;
+const VHEAD=wz_VH+`#ifdef KBC
+attribute vec3 kuv;varying highp vec3 vKb;
+#endif
+attribute float mt;varying float vMt;varying vec3 vP,vNo;
 #ifdef RIG
 uniform float uT;attribute vec4 bn;attribute vec4 bw;attribute vec4 iA;varying float vFl;
 mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
 mat3 rz(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}
-mat3 bone(){float b=bn.x,s=sin(iA.x),m=iA.y,k=iA.z,w=1.-bw.x;if(b<.5)return mat3(1.);if(b<1.5)return rx((s*.32*m-k*1.1)*w);if(b<2.5)return rx((-s*.32*m-k*.8)*w);if(b<3.5)return rx(s*.75*m*w);if(b<4.5)return rx(-s*.75*m*w);if(b<5.5)return rz(sin(iA.x*.5)*.13*w)*rx(k*.25*w);if(b<6.5)return rx(-k*.08*w);if(b<7.5)return rx(iA.x*1.6);if(b>8.5)return rz(sin(uT*7.+iA.x)*.5*sign(bn.y));float c=cos(uT*38.),q=sin(uT*38.);return mat3(c,0.,-q,0.,1.,0.,q,0.,c);}
+mat3 bone(){float b=bn.x,s=sin(iA.x),m=iA.y,k=iA.z,w=1.-bw.x;if(b<.5)return mat3(1.);if(b<1.5)return rx((s*.32*m-k*1.1)*w);if(b<2.5)return rx((-s*.32*m-k*.8)*w);if(b<3.5)return rx(s*.58*m*w);if(b<4.5)return rx(-s*.58*m*w);if(b<5.5)return rz(sin(iA.x*.5)*.13*w)*rx(k*.25*w);if(b<6.5)return rx(-k*.08*w);if(b<7.5)return rx(iA.x*1.6);if(b>8.5)return rz(sin(uT*7.+iA.x)*.5*sign(bn.y));float c=cos(uT*38.),q=sin(uT*38.);return mat3(c,0.,-q,0.,1.,0.,q,0.,c);}
 mat3 sway(){return rz(sin(iA.x)*.07*iA.y)*rx(.06*iA.y);}
 #endif
 `;
 const VPOS=`#include <begin_vertex>
 vMt=mt;vP=position;vNo=normal;
+#ifdef KBC
+vKb=kuv;
+#endif
 #ifdef RIG
 if(bw.y>0.){float kn=(bn.x<3.5?max(0.,-cos(iA.x)):max(0.,cos(iA.x)))*iA.y*1.1*bw.y;vec3 kp=vec3(transformed.x,bw.z,bw.w);transformed=rx(kn)*(transformed-kp)+kp;}
 transformed=bone()*(transformed-bn.yzw)+bn.yzw;if(bn.x>5.5&&bn.x<6.5)transformed.z-=iA.z*.1*(1.-bw.x);transformed=sway()*transformed;transformed.y+=abs(sin(iA.x))*.05*iA.y;vFl=iA.w;
 #endif
 `+wz_VP;
 const FHEAD=`precision highp sampler2DArray;`+wz_FH+`varying float vMt;varying vec3 vP,vNo;uniform float uNight,uT,uDA;uniform sampler2D tISh;uniform vec2 uIS;uniform sampler2DArray uTA,uTN;
+#ifdef KBC
+varying highp vec3 vKb;uniform sampler2DArray uKB;
+#define KBSP .08
+#define KBN kbN
+#define KBDF .35
+#else
+#define KBSP 1.
+#define KBN 1.
+#define KBDF .9
+#endif
 #ifdef RIG
 varying float vFl;
 #endif
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.545);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 `;
+/* the woven, printed and netted cloths of the people (kb_men.js): colour of the thread from the vertex, pattern and folds from the picture */
+const KB_COL=`if(kbL==7){/* fz: centimetres to the front, fx: to the side, fy: decimetres above 1.5 m */highp float fi=floor(vKb.z*16.),fz=fract(vKb.z*16.)*20.-10.,fy=2.05-1.9*vKb.y,ku=vKb.x>1.5?vKb.x-2.:vKb.x,fx=abs(ku-.5)*19.;/*kbf*/float fk=smoothstep(3.8,5.9,fx),fq=smoothstep(.2*fk-.1,.2+.42*fk,vNo.z);
+diffuseColor.rgb*=mix(vec3(1.),texture(uKB,vec3(clamp(vec2(ku,vKb.y),.004,.996),7.+fi)).rgb*4.,fq);
+bool f1=fi==1.;float ear=smoothstep(7.4,7.75,fx)*smoothstep(3.2,2.2,abs(fz+1.)),sd=1.-fq*(1.-smoothstep(5.,6.6,fx)),
+/* short hair at the temples, over the ears and down to the nape */
+ln=1.89-.5*smoothstep(5.5,2.,fz)-.75*smoothstep(2.,-3.,fz)-.34*exp(-(fz-1.1)*(fz-1.1)*1.6),hn=ns(vec2(fz*3.4+fy*6.,fy*5.))-.5,ha=smoothstep(-.1-.12*smoothstep(-1.,-4.,fz),.1+.08*smoothstep(-1.,-4.,fz),fy-ln+.08*hn)*max(sd,smoothstep(1.86,1.96,fy)),
+/* the beard goes on from the picture along the jaw and up into the hair */
+bs=f1||fi==3.||fi==8.||fi==10.?1.:fi==2.?.42:fi==14.?.3:fi==12.||fi==4.?.16:0.,
+be=smoothstep(-1.1,2.,fz+.6*hn+1.6*smoothstep(.75,1.1,fy))*smoothstep(.02,.5,fy-.3*smoothstep(4.5,-.5,fz)+.1*hn)*(1.-smoothstep(-.12,.1,fy-.95-.5*smoothstep(2.6,.4,fz)+.2*smoothstep(3.,6.,fz)))*max(sd,.9*smoothstep(.6,.2,vNo.z))*bs;
+float hs=ns(vec2(fz*2.6+fy*5.,fy*4.)),hm=max(ha,be)*(1.-ear)*(.9+.1*hs);if(vKb.x>1.5)hm=1.-fq*smoothstep(.22,.42,fy);if(!gl_FrontFacing)hm=0.,diffuseColor.rgb*=.45;
+diffuseColor.rgb=mix(diffuseColor.rgb,(f1?vec3(.36,.34,.31):vec3(.03,.022,.018))*(.7+.6*hs),hm);
+/* the ear: a hollow, a fold and a warm edge */
+kbN=gl_FrontFacing?1.-smoothstep(6.4,7.1,fx)*smoothstep(3.2,2.2,abs(fz+1.)):0.;if(ear>.0){sR=.9;vec2 e=vec2((fy-1.15)*3.4,(fz+1.2+(fy-1.12)*2.2)/1.8);float r=length(e);diffuseColor.rgb*=mix(vec3(1.),mix(vec3(.4,.27,.23),vec3(1.05,.92,.88),smoothstep(.35,.8,r)-.35*smoothstep(.14,.0,abs(r-.86))),ear);}}
+else if(kbL==9){/* worn brass and bronze */float w=ns(q*38.),v=ns(q*9.+3.);tl=-1.;diffuseColor.rgb*=(.55+.6*v)*(.8+.3*w);sR=.52+.24*v-.08*w;sMt=.72;}
+else if(kbL==8){float a=atan(abs(vP.x),vP.z+.01)*22.+vP.y*7.;diffuseColor.rgb*=.4+.95*ns(vec2(a,vP.y*9.))+.75*ns(vec2(a*2.9,vP.y*22.))*ns(vec2(a*.4,vP.y*5.));tm=0.;tk=.12;}
+else if(kbL>=0){vec3 b=diffuseColor.rgb,k=texture(uKB,vec3(vKb.xy,float(kbL))).rgb;float kl=dot(k,vec3(.3,.59,.11));
+if(kbL<2)b*=k.r*2.5;
+else if(kbL==2||kbL==5){float d=smoothstep(.03,.2,kl);b=mix(b*(.75+3.*kl),k*1.15,d);}
+else if(kbL==3)b=mix(b,vec3(.66,.63,.56),smoothstep(.1,.5,k.g));
+else if(kbL==4){float g=clamp((max(k.r,max(k.g,k.b))-min(k.r,min(k.g,k.b)))*3.-.25,0.,1.);b=mix(b*(.55+1.1*kl),k*1.25,g);sR=mix(sR,.35,g);sMt=.6*g;}
+else b=k*mix(vec3(1.),b*2.,.5);
+/*kbt*/
+diffuseColor.rgb=b*mix(.3,1.,vKb.z);tm=0.;tk=.22;}
+/*kbs*/`;
 const FCOL=`#include <color_fragment>
-int M=int(vMt+.5);vec3 an=abs(vNo);vec2 q=an.y>.7?vP.xz:(an.x>an.z?vP.zy:vP.xy);float fw=max(fwidth(q.x),fwidth(q.y));
+int M=int(vMt+.5);
+#ifdef KBC
+float kbN=1.;int kbL=int(vMt+.5)-50;if(kbL>=0)M=kbL==7?15:kbL==9?0:7;
+#endif
+vec3 an=abs(vNo);vec2 q=an.y>.7?vP.xz:(an.x>an.z?vP.zy:vP.xy);float fw=max(fwidth(q.x),fwidth(q.y));
 float sR=roughness,sMt=metalness;vec3 sE=vec3(0.),tx=vec3(.526); // a2: this pixel's roughness, metalness, own light, and its painted-surface colour
 `+wz_F0+`float tl=-1.,tk=1.,tm=1.;vec2 tq=q; // which painted surface, how deep its bumps, how much of its colour, and where on it
 #ifndef RIG
@@ -224,6 +268,9 @@ float a3b=(st>.5?st:dw>.5?dw*(1.-st):(1.-dw)*(1.-st))*2.-1.;tl=st>.5?9.:dw>.5?7.
 else if(M==12){tl=7.;tq=vP.xz/3.7;tk=1.1;}
 else if(M==13){tl=8.;tq=vP.xz/4.4;tk=1.3;}
 else if(M==14){tl=9.;tq=q/3.;tk=1.3;}
+#ifdef KBC
+`+KB_COL+`
+#endif
 `+wz_COL+`if(tl>=0.&&tm>0.){tx=texture(uTA,vec3(tq,tl)).rgb;diffuseColor.rgb*=mix(vec3(1.),tx*1.9,tm);}
 #ifdef RIG
 if(M==6)sR=.36,sMt=.82;else if(M==15)sR=.58;else if(M==16)sR=.45;else if(M==9)sR=.16;else if(M==3)sR=.6;else if(M==2)sR=.7;
@@ -314,15 +361,17 @@ roughnessFactor=mix(roughnessFactor,.96,a8du);metalnessFactor*=1.-a8du;
 #endif
 `,a8_LIT=`
 #ifdef RIG
-{vec3 a8V=normalize(vViewPosition);float a8f=pow(1.-clamp(dot(normal,a8V),0.,1.),3.),a8up=clamp(inverseTransformDirection(normal,viewMatrix).y*.6+.55,0.,1.);
+{vec3 a8V=normalize(vViewPosition);float a8f=pow(1.-clamp(dot(normal,a8V),0.,1.),3.)*KBN,a8up=clamp(inverseTransformDirection(normal,viewMatrix).y*.6+.55,0.,1.);
 vec3 a8sky=mix(vec3(.62,.78,1.)*.55,vec3(.35,.5,1.)*.3,uNight);
-if(M!=10)reflectedLight.indirectSpecular+=a8sky*a8f*a8up;
-if(M!=10)reflectedLight.indirectDiffuse+=material.diffuseColor*a8sky*(.22+(M==7||M==25?.9:.3)*a8f);
-if(M==15){reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(.5,.14,.08)*(.12+.3*a8f)*(1.-.5*uNight);
+if(M!=10)reflectedLight.indirectSpecular+=a8sky*a8f*a8up*(M==7?KBSP:1.);
+if(M!=10)reflectedLight.indirectDiffuse+=material.diffuseColor*a8sky*(.22+(M==25?.9:M==7?KBDF:.3)*a8f);
+if(M==15){reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(.4,.16,.1)*(.1+.2*a8f)*(1.-.5*uNight);
 #if NUM_DIR_LIGHTS>0
-float a8d=dot(normal,directionalLights[0].direction);reflectedLight.directDiffuse+=diffuseColor.rgb*directionalLights[0].color*vec3(.6,.17,.08)*smoothstep(-.45,.15,a8d)*(1.-smoothstep(0.,.6,a8d))*.3;
+float a8d=dot(normal,directionalLights[0].direction);reflectedLight.directDiffuse+=diffuseColor.rgb*directionalLights[0].color*vec3(.6,.22,.12)*smoothstep(-.35,.15,a8d)*(1.-smoothstep(0.,.55,a8d))*.17;
 #endif
 }}
 #endif
 `;
 {const f=RIGM.onBeforeCompile;RIGM.onBeforeCompile=s=>{f(s);s.fragmentShader=s.fragmentShader.replace('#include <alphamap_fragment>',a8_COL+'#include <alphamap_fragment>').replace('#include <normal_fragment_begin>',a8_MAT+'#include <normal_fragment_begin>').replace('#include <aomap_fragment>',a8_LIT+'#include <aomap_fragment>')};if(LOWQ)RIGM.defines.A8LOW=1}
+/* the cloth of the people is only in the shader that draws people */
+RIGM.defines.KBC=1;
