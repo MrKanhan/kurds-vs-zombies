@@ -83,7 +83,7 @@ if(M==13)return t>.7&&distance(c,vec3(.332,.275,.188))<.03?14.:-1.;if(M==14)retu
 #endif
 `,wz_VP=`
 #ifdef USE_COLOR
-{int M=int(mt+.5);if(M>49)M=7;vLy=wzPick(M,color.rgb,normal);if(M>=30)vMt=wzB[M-30];if(mt>49.5)vLy=-1.;vec3 s=vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));
+{int M=int(mt+.5);bool kf=M==60;if(M>49)M=7;vLy=wzPick(M,color.rgb,normal);if(M>=30)vMt=wzB[M-30];if(mt>49.5)vLy=-1.;if(kf){vMt=4.;vLy=12.4;}vec3 s=vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));
 #ifdef USE_INSTANCING
 s*=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
 #endif
@@ -137,11 +137,16 @@ wzg=mix(mix(ga,gb,dw),gr,st)*wzn*(1.-sn*.8);wzr=.94;}
 #endif
 `,wz_COL=`
 #ifndef WZOFF
+
+#ifdef A2LO
+if(fract(vLy)>.3){tl=-1.;tm=0.;}else // surface 60 on a weak phone: the colour alone, no picture
+#endif
 if(uWz>.5&&vLy>=0.&&M!=11){int l=int(vLy+.5);vec3 w=wzW(normalize(an)),c;wzTri(vLy,wzS[l],vWp,wzx,wzy,w,c,wzg,wzr);
 #ifndef A2LO
 /* one step from the wall: grain on top */
-if(wzd<8.&&(l<=7||l==12||l==13)&&l!=2){vec3 e,g2;float r2,nd=1.-smoothstep(3.,8.,wzd);wzTri(12.,.61,vWp,wzx,wzy,w.y>.5?vec3(0.,1.,0.):w.x>w.z?vec3(1.,0.,0.):vec3(0.,0.,1.),e,g2,r2);c*=mix(1.,.45+e.g*1.53,nd);wzg+=g2*nd*.38;}
+if(wzd<8.&&fract(vLy)<.3&&(l<=7||l==12||l==13)&&l!=2){vec3 e,g2;float r2,nd=1.-smoothstep(3.,8.,wzd);wzTri(12.,.61,vWp,wzx,wzy,w.y>.5?vec3(0.,1.,0.):w.x>w.z?vec3(1.,0.,0.):vec3(0.,0.,1.),e,g2,r2);c*=mix(1.,.45+e.g*1.53,nd);wzg+=g2*nd*.38;}
 #endif
+if(fract(vLy)>.3){c=mix(vec3(.36),c,.2);wzg*=.09;} // surface 60: smooth plaster, the grain of 42 made weak
 if(l==14||l==15)diffuseColor.rgb=c*(l==15?1.:.8);
 else if(l==8||l==9||l==19){float ch=smoothstep(.05,.2,max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b)))*(M==0?0.:M==6?.4:1.);diffuseColor.rgb=mix(diffuseColor.rgb*c/.42,c*min(.5,dot(diffuseColor.rgb,vec3(.9))),ch);wzm=ch;}
 else diffuseColor.rgb*=mix(vec3(1.),c/.36,M==0?.6:l==17?.55:1.);

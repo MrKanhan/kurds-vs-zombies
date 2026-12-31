@@ -27,6 +27,8 @@ It is a 3D game that runs in the browser, in English and Central Kurdish (Sorani
 - **Go out yourself.** Press Explore to leave your base on foot or by car, in first or third person. Search ruined towns, climb, hide, chop wood, mine rock, build a camp, and open air drops, or teleport to a city or town of your choice (ten seconds without being hit, then a random spot there). What you carry is yours only when you are home again.
 - **Play with touch controls like a mobile shooter.** Move with the left thumb, look, aim and fire with the right, switch between first and third person with one button, and drag every button to the place and size you like. Keyboard and mouse work too.
 - **Meet people who look like Kurdistan.** Villagers, fighters and heroes have their own faces and wear Kurdish clothes: shal u shapik, a wound sash, a jamana turban, long bright dresses.
+- **Walk through the cities.** Erbil, Duhok and Sulaymaniyah have their own streets and colours, with a citadel, mosques, covered bazaars, office towers, hotels and schools. Go in, climb the stairs and look out from the roof. Zombies follow you up. The cities are drawn for the game and are not copies of real maps.
+- **Meet the people of the computer castles.** Some attack when you come close, some only when you attack them, some gather, and some run away.
 - **Meet other players outside.** Fight them, or let clan mates ride in your car and use its gun. New players cannot be hurt by other players for 24 hours.
 - **Watch the computer castles.** They gather, grow, raid each other and may attack you.
 - **Take the castle.** After 30 days, the strongest player in each city governs it.

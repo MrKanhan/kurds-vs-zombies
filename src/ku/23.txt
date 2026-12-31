@@ -1,0 +1,12 @@
+Erbil Office Tower|تاوەری نووسینگەکانی هەولێر
+Erbil Grand Mosque|مزگەوتی گەورەی هەولێر
+Erbil Covered Bazaar|بازاڕی سەرداپۆشراوی هەولێر
+Fountain Square|گۆڕەپانی فوارەکان
+Duhok Grand Mosque|مزگەوتی گەورەی دهۆک
+Duhok Covered Bazaar|بازاڕی سەرداپۆشراوی دهۆک
+Duhok Hotel|هوتێلی دهۆک
+Duhok City School|قوتابخانەی شاری دهۆک
+Sulaymaniyah Grand Mosque|مزگەوتی گەورەی سلێمانی
+Sulaymaniyah Covered Bazaar|بازاڕی سەرداپۆشراوی سلێمانی
+Sulaymaniyah Hotel|هوتێلی سلێمانی
+Sulaymaniyah City School|قوتابخانەی شاری سلێمانی

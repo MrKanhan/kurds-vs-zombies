@@ -35,7 +35,8 @@ function wkH(wx,wz){let h=wa_dry(wx,wz);wa_sw=wa_sr=wa_sd=1e9;let n=wa_at(wx,wz)
   const s=wa_sw;if(s<150&&kb>0){const L=lv/lw;let q;if(s<=0)q=L-wa_deep(s);else{const H1=lerp(Math.max(h,L+.6),h,sst(24,120,s)),b=sst(0,Math.max(14,Math.min(150,Math.abs(H1-L)*2.9)),s);q=L+(H1-L)*b+.2*Math.min(s,2.5)*(1-b)}h=lerp(h,q,kb)}
   let a=0,b=0,k=0;for(let i=0;i<n;i++){const r=wa_R[i],t=r.c.k;if(t=='s'){if(r.d<r.w*2.2&&s>0){h-=(.5+r.w*.15)*(1-sst(r.w*.35,r.w*2.2,r.d))*Math.min(1,(r.i+r.t)/4)*sst(0,20,s)*kb;if(r.s<wa_sd)wa_sd=r.s}}}
   if(kb>0){const P_=wa_P;P_.length=0;for(let i=0;i<n;i++){const r=wa_R[i],t=r.c.k;if(t=='a'||t=='d')P_.push(r.c,r.i,r.t,r.d,r.w,r.s)}for(let i=0;i<P_.length;i+=6){if(P_[i+5]<wa_sr)wa_sr=P_[i+5];const Q=wa_prof(P_[i]),y=lerp(Q[P_[i+1]],Q[P_[i+1]+1],P_[i+2]),S=lerp(1.2,Math.max(6,Math.min(70,Math.abs(h-y)*2.2)),sst(2,16,s)),z=1-sst(P_[i+4]+.4,P_[i+4]+.4+S,P_[i+3]);if(z<=0)continue;const q=z*z/(1+P_[i+3]*P_[i+3]);a+=y*q;b+=q;if(z>k)k=z}
-    if(b>0)h=lerp(h,a/b,k*kb)}
+    /* the hill of the citadel is not cut by the road: it climbs to the gate */
+    if(b>0){const q=WDP[0],d=(wx-q.x)**2+(wz-q.z)**2;h=lerp(h,a/b,k*kb*(d<4356?sst(46,66,Math.sqrt(d)):1))}}
   else wa_sr=1e9;if(kb<.5)wa_sw=wa_sd=1e9;return h}
 /* ---- what the ground is made of ----
    Five close-up pictures drawn once by the graphics chip: 0 soil, 1 dry grass, 2 river stones, 3 rock, 4 asphalt. The fourth channel is how high each point stands, so the light finds the bumps */
