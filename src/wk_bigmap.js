@@ -15,7 +15,7 @@ nO=normalize(mix(nO,normalize(vNg),smoothstep(56.,30.,uW)));
 #endif`;
 /* fields with furrows and hedges, darker ground under the woods, dusty ground and streets in the towns */
 const WX_G2=`/* the three cities grow a little around their middle when you are far away (kc_E in wk_kcity.js), and their streets with them */
-vec4 rt=texture2D(uRd,puv);tb=rt.b;tk=smoothstep(330.,230.,uW);vec2 cdq=dq;float ce=1.;for(int i=0;i<3;i++){vec2 o=(dq-uKc[i].xy)/uKc[i].zw;float l=14.-length(o);if(l>-5.){tb=l;tk=1.;cdq=uKc[i].xy+o;ce=uKc[i].z;}}
+vec4 rt=texture2D(uRd,puv);tb=rt.b;tk=smoothstep(330.,230.,uW);vec2 cdq=dq;float ce=1.;/* written out three times: a loop over the list crashes some graphics drivers */${[0,1,2].map(i=>`{vec2 o=(dq-uKc[${i}].xy)/uKc[${i}].zw;float l=14.-length(o);if(l>-5.){tb=l;tk=1.;cdq=uKc[${i}].xy+o;ce=uKc[${i}].z;}}`).join('')}
 float town=smoothstep(-.4,.4,tb+(ns(cdq*1.3)-.5)*1.5)*tk;twn=town;
 if(uW<130.){float fk=smoothstep(125.,60.,uW),fl=smoothstep(.2,.07,sl)*(1.-wat),fz=ns(dq*.11+7.)*.65+ns(dq*.37)*.35;
   if(wnk2>.01){vec3 g3=mix(texture(uTA,vec3(dq/.23+.3,7.)).rgb,texture(uTA,vec3(dq/.19,6.)).rgb,veg);g3=mix(g3,texture(uTA,vec3(dq/.47,9.)).rgb,rk);diffuseColor.rgb*=mix(1.,.45+1.9*dot(g3,vec3(.3,.5,.2)),wnk2*.8);

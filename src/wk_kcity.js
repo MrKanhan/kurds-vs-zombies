@@ -3,7 +3,7 @@
    All corners are in world units around the middle of the town. Far away the shader lets a city grow a little around its middle and makes it taller, so it stays readable; closer than 80 everything has its true place.
    The special places (WDP in wr_place.js) are drawn with the very builders of the walk (WDB), so a new kind needs nothing here ---------- */
 const KC_N=10,kc_hd=Array.from({length:KC_N},()=>new T3.Vector3()),kc_U={kcMx:{value:0},kcVs:{value:1},kcY:{value:1},kcHd:{value:kc_hd},kcW:mapU.uW,kcNt:uni.uNight},kc_g1={value:1},kc_g2={value:0};
-const KC_V=`attribute vec3 aH;attribute vec4 aF;varying vec4 vF;varying vec2 vQ;uniform float kcMx,kcVs,kcY,kcG;uniform vec3 kcHd[${KC_N}];\n`,KC_VP=`vec3 transformed=position;{vec2 w=(modelMatrix*vec4(position.x,0.,position.z,1.)).xz*20.;float k=1.;for(int i=0;i<${KC_N};i++){float r=kcHd[i].z;if(r>0.)k=min(k,smoothstep(r*.94,r*1.06,distance(w,kcHd[i].xy)));}
+const KC_V=`attribute vec3 aH;attribute vec4 aF;varying vec4 vF;varying vec2 vQ;uniform float kcMx,kcVs,kcY,kcG;uniform vec3 kcHd[${KC_N}];\n`,KC_VP=`vec3 transformed=position;{vec2 w=(modelMatrix*vec4(position.x,0.,position.z,1.)).xz*20.;float k=1.;${Array.from({length:KC_N},(_,i)=>`{float r=kcHd[${i}].z;if(r>0.)k=min(k,smoothstep(r*.94,r*1.06,distance(w,kcHd[${i}].xy)));}`).join('')}
 transformed.y=mix(aH.x,aH.y,kcMx)*kcVs+(aH.z+(position.y-aH.z)*kcG)*kcY/600.*k-(1.-k)*.02;}\n`;
 /* windows, doors, shutters and stains, painted by numbers. vF: x bays along the wall, y storeys, z door bay + a random part, w kind: 0 plain, 1 windows, 2 shop below, 3 roof, 4 bare wall, 5 garage */
 const KC_F=`varying vec4 vF;varying vec2 vQ;uniform float kcW,kcNt,kcA;float kcL=0.;

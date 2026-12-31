@@ -1,10 +1,13 @@
 // Starts the installed app on a connected phone or emulator, joins as a guest and takes pictures: node tools/android-check.mjs
 import {execFileSync} from 'node:child_process';import fs from 'node:fs';import WebSocket from 'ws';
 const APP='com.mrkanhan.kurdsvszombies',adb=(...a)=>execFileSync('adb',a,{maxBuffer:1<<26}),wait=ms=>new Promise(r=>setTimeout(r,ms)),shot=n=>{fs.mkdirSync('dist/android',{recursive:true});fs.writeFileSync(`dist/android/${n}.png`,adb('exec-out','screencap','-p'))};
-adb('logcat','-c');adb('shell','am','start','-n',APP+'/.MainActivity');let ws,id=0;const got=new Map();
-for(let i=0;i<60&&!ws;i++){await wait(2000);try{const pid=String(adb('shell','pidof',APP)).trim();adb('forward','tcp:9333','localabstract:webview_devtools_remote_'+pid);const t=(await(await fetch('http://127.0.0.1:9333/json')).json()).find(t=>t.type=='page');if(!t)continue;ws=await new Promise((ok,no)=>{const w=new WebSocket(t.webSocketDebuggerUrl);w.on('open',()=>ok(w)).on('error',no)})}catch{}}
+adb('logcat','-c');adb('shell','settings','put','global','hide_error_dialogs','1');adb('shell','am','start','-n',APP+'/.MainActivity');let ws,id=0;const got=new Map();
+/* the page of the app can be replaced while the phone starts it: connect again, and stop at once when the phone itself is gone */
+async function connect(){ws=null;for(let i=0;i<60&&!ws;i++){await wait(2000);try{const pid=String(adb('shell','pidof',APP)).trim();adb('forward','tcp:9333','localabstract:webview_devtools_remote_'+pid);const t=(await(await fetch('http://127.0.0.1:9333/json')).json()).find(t=>t.type=='page');if(!t)continue;ws=await new Promise((ok,no)=>{const w=new WebSocket(t.webSocketDebuggerUrl);w.on('open',()=>ok(w)).on('error',no)})}catch{}}
+  if(!ws)return;ws.on('message',m=>{m=JSON.parse(m);got.get(m.id)?.(m);got.delete(m.id)});ws.on('close',()=>{try{adb('get-state')}catch{console.log('The phone itself shut down');process.exit(1)}const w=[...got.values()];got.clear();connect().then(()=>w.forEach(f=>f({})))})}
+await connect();
 if(!ws){shot('failed');console.log(String(adb('logcat','-d')).split('\n').slice(-150).join('\n'));throw Error('The app did not start')}
-ws.on('message',m=>{m=JSON.parse(m);got.get(m.id)?.(m)});const ev=s=>new Promise(r=>{const n=++id;got.set(n,m=>r(m.result?.result?.value));ws.send(JSON.stringify({id:n,method:'Runtime.evaluate',params:{expression:s,returnByValue:true}}))});
+const ev=s=>new Promise(r=>{const n=++id;if(ws?.readyState!=1)return setTimeout(r,1000);got.set(n,m=>r(m.result?.result?.value));ws.send(JSON.stringify({id:n,method:'Runtime.evaluate',params:{expression:s,returnByValue:true}}))});
 const until=async(what,s,sec)=>{for(const t=Date.now();Date.now()-t<sec*1e3;await wait(1000))if(await ev(s))return console.log('ok  ',what);shot('failed');console.log(String(adb('logcat','-d')).split('\n').filter(l=>/Capacitor|chromium/.test(l)).slice(-60).join('\n'));throw Error('Not reached: '+what)};
 const tap=s=>ev(`document.querySelector(${JSON.stringify(s)}).click()`);
 await until('the game loads',`!document.getElementById('load')&&!!document.querySelector('#tlogo')`,180);console.log(await ev('location.href+" "+innerWidth+"x"+innerHeight+" "+navigator.userAgent'));
